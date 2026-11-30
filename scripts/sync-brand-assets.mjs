@@ -95,14 +95,14 @@ async function writeOgImage() {
     <svg width="${OG_WIDTH}" height="${OG_HEIGHT}" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style="stop-color:#05070f"/>
-          <stop offset="45%" style="stop-color:#0a1a3a"/>
-          <stop offset="100%" style="stop-color:#020617"/>
+          <stop offset="0%" style="stop-color:#1a3a6e"/>
+          <stop offset="45%" style="stop-color:#0f2a55"/>
+          <stop offset="100%" style="stop-color:#0a1a38"/>
         </linearGradient>
       </defs>
       <rect width="100%" height="100%" fill="url(#bg)"/>
       <text x="600" y="500" text-anchor="middle" fill="#F5E6A8" font-family="Georgia, Times, serif" font-size="40" font-weight="700">KOBE Corporation</text>
-      <text x="600" y="545" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-family="Arial, Helvetica, sans-serif" font-size="24">Build Your Own Legacy</text>
+      <text x="600" y="545" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="Arial, Helvetica, sans-serif" font-size="24">Build Your Own Legacy</text>
     </svg>
   `)
 

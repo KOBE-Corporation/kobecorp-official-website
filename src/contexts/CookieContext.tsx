@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useState } from 'react'
 import type { ReactNode } from 'react'
 
 export type CookiePreferences = {
@@ -44,24 +44,35 @@ function readStoredPreferences(): CookiePreferences | null {
   }
 }
 
-export function CookieProvider({ children }: { children: ReactNode }) {
-  const [hasConsented, setHasConsented] = useState(false)
-  const [showBanner, setShowBanner] = useState(false)
-  const [settingsMode, setSettingsMode] = useState(false)
-  const [preferences, setPreferences] = useState<CookiePreferences>(defaultCookiePreferences)
-  const [ready, setReady] = useState(false)
-
-  useEffect(() => {
-    const stored = readStoredPreferences()
-    if (stored) {
-      setPreferences(stored)
-      setHasConsented(true)
-      setShowBanner(false)
-    } else {
-      setShowBanner(true)
+function getInitialCookieState() {
+  if (typeof window === 'undefined') {
+    return {
+      preferences: defaultCookiePreferences,
+      hasConsented: false,
+      showBanner: false,
     }
-    setReady(true)
-  }, [])
+  }
+  const stored = readStoredPreferences()
+  if (stored) {
+    return {
+      preferences: stored,
+      hasConsented: true,
+      showBanner: false,
+    }
+  }
+  return {
+    preferences: defaultCookiePreferences,
+    hasConsented: false,
+    showBanner: true,
+  }
+}
+
+export function CookieProvider({ children }: { children: ReactNode }) {
+  const initial = getInitialCookieState()
+  const [hasConsented, setHasConsented] = useState(initial.hasConsented)
+  const [showBanner, setShowBanner] = useState(initial.showBanner)
+  const [settingsMode, setSettingsMode] = useState(false)
+  const [preferences, setPreferences] = useState<CookiePreferences>(initial.preferences)
 
   const savePreferences = useCallback((prefs: CookiePreferences) => {
     const finalPrefs = { ...prefs, necessary: true }
@@ -104,10 +115,6 @@ export function CookieProvider({ children }: { children: ReactNode }) {
     setShowBanner(false)
     setSettingsMode(false)
   }, [hasConsented, savePreferences])
-
-  if (!ready) {
-    return <>{children}</>
-  }
 
   return (
     <CookieContext.Provider
