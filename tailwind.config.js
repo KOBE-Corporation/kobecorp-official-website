@@ -11,29 +11,29 @@ export default {
         display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
-        // Bleu primaire raffiné (plus professionnel)
+        // Bleu métallique du logo KOBE 2026
         brand: {
-          50: '#f0f7ff',
-          100: '#e0efff',
-          200: '#b8dfff',
-          300: '#7cc2ff',
-          400: '#3b9eff',
-          500: '#0a7aff', // Bleu principal - Plus profond et professionnel
-          600: '#0066e6',
-          700: '#0052cc',
-          800: '#003d99',
-          900: '#002966',
+          50: '#eef5ff',
+          100: '#d9e9ff',
+          200: '#b3d3ff',
+          300: '#7ab3ff',
+          400: '#3d8fff',
+          500: '#0b5cff', // Bleu principal logo
+          600: '#0847db',
+          700: '#0636ad',
+          800: '#05267a',
+          900: '#04184d',
         },
-        // Orange accent (nouveau - énergique et moderne)
+        // Or métallique (accent logo)
         accent: {
-          50: '#fff7ed',
-          100: '#ffedd5',
-          200: '#fed7aa',
-          300: '#fdba74',
-          400: '#fb923c',
-          500: '#f97316', // Orange principal
-          600: '#ea580c',
-          700: '#c2410c',
+          50: '#fbf7e8',
+          100: '#f5ebc4',
+          200: '#ead78a',
+          300: '#dfc04f',
+          400: '#d4af37',
+          500: '#c9a227', // Or principal
+          600: '#a8841c',
+          700: '#866616',
         },
         // Gris neutre épuré (raffiné)
         neutral: {

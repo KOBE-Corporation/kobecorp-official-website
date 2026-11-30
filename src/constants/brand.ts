@@ -1,6 +1,6 @@
-/** Assets brand KOBE Corporation — logos 1.1 + OG Meta
+/** Assets brand KOBE Corporation — logo bleu/or 2026 + OG Meta
  *
- * Priorité : logo AVEC fond (full). Le nbg est réservé aux besoins spécifiques.
+ * Priorité : logo AVEC fond (full). Favicon = symbole seul (/logo/icon.png → /favicon.png).
  */
 
 /** Logo avec fond noir — usage officiel prioritaire (UI, favicon, header/footer) */

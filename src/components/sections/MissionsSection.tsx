@@ -37,7 +37,7 @@ function MissionsSection() {
     >
       {/* Atmosphere légère sur toute la section */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(10,122,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(10,122,255,0.06)_1px,transparent_1px)] bg-[size:32px_32px]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(11,92,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,92,255,0.06)_1px,transparent_1px)] bg-[size:32px_32px]"
         aria-hidden="true"
       />
       <div

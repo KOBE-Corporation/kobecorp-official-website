@@ -12,7 +12,7 @@ import sharp from 'sharp'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const publicDir = path.resolve(__dirname, '../public')
 const logoPath = path.join(publicDir, 'logo', 'full.png')
-const faviconPngPath = path.join(publicDir, 'favicon.png')
+const faviconPngPath = path.join(publicDir, 'logo', 'icon.png')
 
 const OG_WIDTH = 1200
 const OG_HEIGHT = 630
@@ -38,7 +38,7 @@ async function generateOgImage() {
     <svg width="${OG_WIDTH}" height="${OG_HEIGHT}" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style="stop-color:#0a7aff"/>
+          <stop offset="0%" style="stop-color:#0b5cff"/>
           <stop offset="55%" style="stop-color:#0369a1"/>
           <stop offset="100%" style="stop-color:#0f172a"/>
         </linearGradient>

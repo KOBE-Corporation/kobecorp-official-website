@@ -1,5 +1,7 @@
 /**
- * Régénère favicon / logo-nom / apple-touch / og à partir de public/logo/full.png
+ * Régénère favicon / logo-nom / apple-touch / og
+ * - favicon* depuis public/logo/icon.png (symbole seul)
+ * - logo-nom / og depuis public/logo/full.png
  */
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -8,6 +10,7 @@ import sharp from 'sharp'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const publicDir = path.resolve(__dirname, '../public')
 const fullLogo = path.join(publicDir, 'logo', 'full.png')
+const iconLogo = path.join(publicDir, 'logo', 'icon.png')
 
 const OG_WIDTH = 1200
 const OG_HEIGHT = 630
@@ -47,24 +50,24 @@ async function writeLogoNom() {
 }
 
 async function writeFaviconVariants() {
-  await writePng(fullLogo, 'favicon.png', 192, 'cover')
-  await writePng(fullLogo, 'favicon-32.png', 32, 'cover')
-  await writePng(fullLogo, 'apple-touch-icon.png', 180, 'cover')
+  // Favicon = symbole seul (icon.png)
+  await writePng(iconLogo, 'favicon.png', 192, 'cover')
+  await writePng(iconLogo, 'favicon-32.png', 32, 'cover')
+  await writePng(iconLogo, 'apple-touch-icon.png', 180, 'cover')
 
-  // PNG served as .ico (modern browsers)
-  await sharp(fullLogo)
+  await sharp(iconLogo)
     .resize(48, 48, { fit: 'cover', background: { r: 0, g: 0, b: 0, alpha: 1 } })
     .png()
     .toFile(path.join(publicDir, 'favicon.ico'))
   console.log('✓ favicon.ico (48×48)')
 
-  await sharp(fullLogo)
+  await sharp(iconLogo)
     .resize(192, 192, { fit: 'cover', background: { r: 0, g: 0, b: 0, alpha: 1 } })
     .webp({ quality: 90 })
     .toFile(path.join(publicDir, 'favicon.webp'))
   console.log('✓ favicon.webp (192×192)')
 
-  await sharp(fullLogo)
+  await sharp(iconLogo)
     .resize(192, 192, { fit: 'cover', background: { r: 0, g: 0, b: 0, alpha: 1 } })
     .avif({ quality: 65 })
     .toFile(path.join(publicDir, 'favicon.avif'))
@@ -81,14 +84,14 @@ async function writeOgImage() {
     <svg width="${OG_WIDTH}" height="${OG_HEIGHT}" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style="stop-color:#0a0a0a"/>
-          <stop offset="55%" style="stop-color:#111827"/>
+          <stop offset="0%" style="stop-color:#05070f"/>
+          <stop offset="45%" style="stop-color:#0a1a3a"/>
           <stop offset="100%" style="stop-color:#020617"/>
         </linearGradient>
       </defs>
       <rect width="100%" height="100%" fill="url(#bg)"/>
-      <text x="600" y="500" text-anchor="middle" fill="white" font-family="Georgia, Times, serif" font-size="42" font-weight="700">KOBE Corporation</text>
-      <text x="600" y="545" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-family="Arial, Helvetica, sans-serif" font-size="24">Build Your Own Legacy</text>
+      <text x="600" y="500" text-anchor="middle" fill="#F5E6A8" font-family="Georgia, Times, serif" font-size="40" font-weight="700">KOBE Corporation</text>
+      <text x="600" y="545" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-family="Arial, Helvetica, sans-serif" font-size="24">Build Your Own Legacy</text>
     </svg>
   `)
 
@@ -115,7 +118,7 @@ async function main() {
   await writeFaviconVariants()
   await writeLogoNom()
   await writeOgImage()
-  console.log('Brand assets synchronisés depuis logo/full.png')
+  console.log('Brand assets synchronisés (full + icon favicon)')
 }
 
 main().catch((error) => {

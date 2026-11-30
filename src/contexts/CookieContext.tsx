@@ -1,17 +1,18 @@
-import { createContext, useContext, useState, useEffect } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
 export type CookiePreferences = {
-  necessary: boolean // Toujours true, nécessaire au fonctionnement
-  preferences: boolean // Pour sauvegarder les préférences (langue, etc.)
-  analytics: boolean // Pour les statistiques (futur)
-  marketing: boolean // Pour le marketing (futur)
+  necessary: boolean
+  preferences: boolean
+  analytics: boolean
+  marketing: boolean
 }
 
 interface CookieContextType {
   preferences: CookiePreferences
   hasConsented: boolean
   showBanner: boolean
+  settingsMode: boolean
   acceptAll: () => void
   rejectAll: () => void
   savePreferences: (prefs: CookiePreferences) => void
@@ -24,76 +25,88 @@ const CookieContext = createContext<CookieContextType | undefined>(undefined)
 const COOKIE_CONSENT_KEY = 'kobe-cookie-consent'
 const COOKIE_PREFERENCES_KEY = 'kobe-cookie-preferences'
 
-const defaultPreferences: CookiePreferences = {
-  necessary: true, // Toujours activé
+export const defaultCookiePreferences: CookiePreferences = {
+  necessary: true,
   preferences: false,
   analytics: false,
   marketing: false,
 }
 
+function readStoredPreferences(): CookiePreferences | null {
+  try {
+    const consent = localStorage.getItem(COOKIE_CONSENT_KEY)
+    const savedPrefs = localStorage.getItem(COOKIE_PREFERENCES_KEY)
+    if (consent !== 'true' || !savedPrefs) return null
+    const prefs = JSON.parse(savedPrefs) as CookiePreferences
+    return { ...defaultCookiePreferences, ...prefs, necessary: true }
+  } catch {
+    return null
+  }
+}
+
 export function CookieProvider({ children }: { children: ReactNode }) {
   const [hasConsented, setHasConsented] = useState(false)
   const [showBanner, setShowBanner] = useState(false)
-  const [preferences, setPreferences] = useState<CookiePreferences>(defaultPreferences)
+  const [settingsMode, setSettingsMode] = useState(false)
+  const [preferences, setPreferences] = useState<CookiePreferences>(defaultCookiePreferences)
+  const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    // Vérifier si l'utilisateur a déjà donné son consentement
-    const consent = localStorage.getItem(COOKIE_CONSENT_KEY)
-    const savedPrefs = localStorage.getItem(COOKIE_PREFERENCES_KEY)
-
-    if (consent === 'true' && savedPrefs) {
-      try {
-        const prefs = JSON.parse(savedPrefs) as CookiePreferences
-        setPreferences({ ...defaultPreferences, ...prefs, necessary: true })
-        setHasConsented(true)
-        setShowBanner(false)
-      } catch {
-        // Si erreur de parsing, réinitialiser
-        setShowBanner(true)
-      }
+    const stored = readStoredPreferences()
+    if (stored) {
+      setPreferences(stored)
+      setHasConsented(true)
+      setShowBanner(false)
     } else {
-      // Pas de consentement encore donné
       setShowBanner(true)
     }
+    setReady(true)
   }, [])
 
-  const savePreferences = (prefs: CookiePreferences) => {
-    // Toujours activer les cookies nécessaires
+  const savePreferences = useCallback((prefs: CookiePreferences) => {
     const finalPrefs = { ...prefs, necessary: true }
     setPreferences(finalPrefs)
-    localStorage.setItem(COOKIE_CONSENT_KEY, 'true')
-    localStorage.setItem(COOKIE_PREFERENCES_KEY, JSON.stringify(finalPrefs))
+    try {
+      localStorage.setItem(COOKIE_CONSENT_KEY, 'true')
+      localStorage.setItem(COOKIE_PREFERENCES_KEY, JSON.stringify(finalPrefs))
+    } catch {
+      // stockage indisponible (mode privé strict, etc.)
+    }
     setHasConsented(true)
     setShowBanner(false)
+    setSettingsMode(false)
+  }, [])
 
-    // Si les préférences sont désactivées, nettoyer les données correspondantes
-    if (!finalPrefs.preferences) {
-      // Garder la langue mais on pourrait nettoyer d'autres préférences
-      // localStorage.removeItem('kobe-language') // On garde la langue car c'est essentiel
-    }
-  }
-
-  const acceptAll = () => {
-    const allAccepted: CookiePreferences = {
+  const acceptAll = useCallback(() => {
+    savePreferences({
       necessary: true,
       preferences: true,
       analytics: true,
       marketing: true,
-    }
-    savePreferences(allAccepted)
-  }
+    })
+  }, [savePreferences])
 
-  const rejectAll = () => {
-    // Seulement les cookies nécessaires
-    savePreferences(defaultPreferences)
-  }
+  const rejectAll = useCallback(() => {
+    savePreferences(defaultCookiePreferences)
+  }, [savePreferences])
 
-  const openSettings = () => {
+  const openSettings = useCallback(() => {
+    setSettingsMode(true)
     setShowBanner(true)
-  }
+  }, [])
 
-  const closeSettings = () => {
+  const closeSettings = useCallback(() => {
+    if (!hasConsented) {
+      // Première visite : fermer = essentiels seulement (choix explicite)
+      savePreferences(defaultCookiePreferences)
+      return
+    }
     setShowBanner(false)
+    setSettingsMode(false)
+  }, [hasConsented, savePreferences])
+
+  if (!ready) {
+    return <>{children}</>
   }
 
   return (
@@ -102,6 +115,7 @@ export function CookieProvider({ children }: { children: ReactNode }) {
         preferences,
         hasConsented,
         showBanner,
+        settingsMode,
         acceptAll,
         rejectAll,
         savePreferences,

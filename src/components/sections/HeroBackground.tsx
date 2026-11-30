@@ -26,7 +26,7 @@ export const HeroBackground = forwardRef<HTMLElement, HeroBackgroundProps>(
           style={{ zIndex: 0 }}
           aria-hidden="true"
         >
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(10,122,255,0.15)_1px,transparent_1px),linear-gradient(to_bottom,rgba(10,122,255,0.15)_1px,transparent_1px)] bg-[size:40px_40px]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(11,92,255,0.15)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,92,255,0.15)_1px,transparent_1px)] bg-[size:40px_40px]" />
 
           {/* 2 formes max pour la perf */}
           <div

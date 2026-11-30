@@ -357,7 +357,7 @@ function About() {
               className="absolute top-0 left-0 w-full transition-all duration-2000"
               style={{
                 height: historyVisible ? '100%' : '0%',
-                backgroundColor: '#0a7aff', // bg-brand-500
+                backgroundColor: '#0b5cff', // bg-brand-500
                 transitionDelay: '300ms',
               }}
             />

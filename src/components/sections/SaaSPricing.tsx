@@ -27,7 +27,7 @@ function getPlanTone(plan: PricingPlan) {
   if (plan.highlighted) {
     return {
       card:
-        'border-brand-300 bg-gradient-to-b from-brand-50/60 via-white to-white shadow-[0_18px_50px_-20px_rgba(10,122,255,0.45)] ring-1 ring-brand-300/40',
+        'border-brand-300 bg-gradient-to-b from-brand-50/60 via-white to-white shadow-[0_18px_50px_-20px_rgba(11,92,255,0.45)] ring-1 ring-brand-300/40',
       badge: 'bg-brand-500 text-white',
       priceBox: 'bg-brand-500 text-white',
       checkIcon: 'text-brand-500',
@@ -170,7 +170,7 @@ export function SaaSPricing() {
         }`}
         aria-hidden="true"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(10,122,255,0.10),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(11,92,255,0.10),transparent_55%)]" />
         <div className="absolute left-0 top-1/4 h-44 w-44 rounded-full border border-brand-200/60" />
         <div className="absolute right-8 bottom-12 h-32 w-32 rounded-2xl border border-brand-200/50" />
       </div>
