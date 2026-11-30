@@ -95,9 +95,9 @@ async function writeOgImage() {
     <svg width="${OG_WIDTH}" height="${OG_HEIGHT}" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style="stop-color:#1a3a6e"/>
-          <stop offset="45%" style="stop-color:#0f2a55"/>
-          <stop offset="100%" style="stop-color:#0a1a38"/>
+          <stop offset="0%" style="stop-color:#2f5fad"/>
+          <stop offset="45%" style="stop-color:#1e4580"/>
+          <stop offset="100%" style="stop-color:#163566"/>
         </linearGradient>
       </defs>
       <rect width="100%" height="100%" fill="url(#bg)"/>

@@ -23,14 +23,14 @@ const Footer = memo(function Footer() {
           {/* Colonne 1: À Propos */}
           <div className="lg:col-span-2">
             <NavLink to={lp('/')} className="mb-4 inline-flex items-center gap-3 transition-transform duration-200 hover:scale-105 focus:outline-none rounded-lg">
-              <div className="flex h-20 w-20 shrink-0 items-center justify-center bg-transparent transition-all duration-200 hover:scale-105 sm:h-24 sm:w-24">
+              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-[22%] bg-black shadow-md ring-1 ring-black/10 transition-all duration-200 hover:scale-105 sm:h-24 sm:w-24">
                 <OptimizedImage
                   src={BRAND_IMAGE_PATH}
                   alt={`${companyInfo.name} - ${companyInfo.slogan}`}
                   width={96}
                   height={96}
                   priority="low"
-                  className="h-full w-full rounded-lg object-contain"
+                  className="h-full w-full object-cover"
                 />
               </div>
               <div>
