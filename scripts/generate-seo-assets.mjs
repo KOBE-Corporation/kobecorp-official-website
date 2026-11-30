@@ -27,25 +27,39 @@ async function exists(filePath) {
   }
 }
 
-async function generateOgImage() {
-  const logo = await sharp(logoPath)
-    .resize(LOGO_SIZE, LOGO_SIZE, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+async function roundedLogo(size, radius) {
+  const resized = await sharp(logoPath)
+    .resize(size, size, { fit: 'cover', background: { r: 0, g: 0, b: 0, alpha: 1 } })
     .png()
     .toBuffer()
+  const mask = Buffer.from(`
+    <svg width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${size}" height="${size}" rx="${radius}" ry="${radius}" fill="#fff"/>
+    </svg>
+  `)
+  return sharp(resized)
+    .composite([{ input: mask, blend: 'dest-in' }])
+    .png()
+    .toBuffer()
+}
+
+async function generateOgImage() {
+  const radius = Math.round(LOGO_SIZE * 0.22)
+  const logo = await roundedLogo(LOGO_SIZE, radius)
 
   // Fond dégradé brand (approximation via SVG)
   const background = Buffer.from(`
     <svg width="${OG_WIDTH}" height="${OG_HEIGHT}" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style="stop-color:#0b5cff"/>
-          <stop offset="55%" style="stop-color:#0369a1"/>
-          <stop offset="100%" style="stop-color:#0f172a"/>
+          <stop offset="0%" style="stop-color:#05070f"/>
+          <stop offset="45%" style="stop-color:#0a1a3a"/>
+          <stop offset="100%" style="stop-color:#020617"/>
         </linearGradient>
       </defs>
       <rect width="100%" height="100%" fill="url(#bg)"/>
-      <text x="600" y="480" text-anchor="middle" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700">KOBE Corporation</text>
-      <text x="600" y="530" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="Arial, Helvetica, sans-serif" font-size="26">Build Your Own Legacy</text>
+      <text x="600" y="500" text-anchor="middle" fill="#F5E6A8" font-family="Georgia, Times, serif" font-size="40" font-weight="700">KOBE Corporation</text>
+      <text x="600" y="545" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-family="Arial, Helvetica, sans-serif" font-size="24">Build Your Own Legacy</text>
     </svg>
   `)
 
@@ -54,14 +68,14 @@ async function generateOgImage() {
     .composite([
       {
         input: logo,
-        top: Math.round((OG_HEIGHT - LOGO_SIZE) / 2) - 40,
+        top: Math.round((OG_HEIGHT - LOGO_SIZE) / 2) - 50,
         left: Math.round((OG_WIDTH - LOGO_SIZE) / 2),
       },
     ])
     .png({ quality: 90, compressionLevel: 8 })
     .toFile(outPath)
 
-  console.log(`✓ og-image.png (${OG_WIDTH}×${OG_HEIGHT})`)
+  console.log(`✓ og-image.png (${OG_WIDTH}×${OG_HEIGHT}, radius=${radius})`)
   return outPath
 }
 

@@ -74,11 +74,22 @@ async function writeFaviconVariants() {
   console.log('✓ favicon.avif (192×192)')
 }
 
-async function writeOgImage() {
-  const logo = await sharp(fullLogo)
-    .resize(LOGO_SIZE, LOGO_SIZE, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+async function roundedSquare(inputBuffer, size, radius) {
+  const mask = Buffer.from(`
+    <svg width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${size}" height="${size}" rx="${radius}" ry="${radius}" fill="#fff"/>
+    </svg>
+  `)
+  return sharp(inputBuffer)
+    .resize(size, size, { fit: 'cover', background: { r: 0, g: 0, b: 0, alpha: 1 } })
+    .composite([{ input: mask, blend: 'dest-in' }])
     .png()
     .toBuffer()
+}
+
+async function writeOgImage() {
+  const radius = Math.round(LOGO_SIZE * 0.22) // ~62px sur 280
+  const logo = await roundedSquare(await sharp(fullLogo).png().toBuffer(), LOGO_SIZE, radius)
 
   const background = Buffer.from(`
     <svg width="${OG_WIDTH}" height="${OG_HEIGHT}" xmlns="http://www.w3.org/2000/svg">
@@ -106,12 +117,16 @@ async function writeOgImage() {
     ])
     .png({ compressionLevel: 8 })
     .toFile(pngOut)
-  console.log(`✓ og-image.png (${OG_WIDTH}×${OG_HEIGHT})`)
+  console.log(`✓ og-image.png (${OG_WIDTH}×${OG_HEIGHT}, radius=${radius})`)
 
   await sharp(pngOut)
     .jpeg({ quality: 88, mozjpeg: true })
     .toFile(path.join(publicDir, 'og-image.jpg'))
   console.log('✓ og-image.jpg')
+
+  await sharp(pngOut).webp({ quality: 88 }).toFile(path.join(publicDir, 'og-image.webp'))
+  await sharp(pngOut).avif({ quality: 60 }).toFile(path.join(publicDir, 'og-image.avif'))
+  console.log('✓ og-image.webp / og-image.avif')
 }
 
 async function main() {
