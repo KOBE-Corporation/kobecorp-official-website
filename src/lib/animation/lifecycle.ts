@@ -1,5 +1,6 @@
-import { useEffect, useRef, type RefObject } from 'react'
+import { useEffect, useRef, type DependencyList, type RefObject } from 'react'
 import gsap from 'gsap'
+import { ensureGsapPlugins } from './gsapSetup'
 
 /**
  * Scope GSAP lié à un élément React : kill automatique au démontage.
@@ -22,6 +23,25 @@ export function useGsapScope<T extends Element>(ref: RefObject<T | null>) {
   }, [ref])
 
   return ctxRef
+}
+
+/**
+ * Exécute un setup GSAP dans un `gsap.context` scoped, avec cleanup au démontage.
+ */
+export function useGsapContext(
+  scopeRef: RefObject<Element | null>,
+  setup: () => void,
+  deps: DependencyList = [],
+) {
+  useEffect(() => {
+    const el = scopeRef.current
+    if (!el) return
+
+    ensureGsapPlugins()
+    const ctx = gsap.context(setup, el)
+    return () => ctx.revert()
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- deps fournis par l'appelant
+  }, deps)
 }
 
 /**

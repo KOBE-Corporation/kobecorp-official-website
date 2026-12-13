@@ -1,22 +1,20 @@
+import { useEffect, useRef } from 'react'
 import { ArrowRightIcon } from '@heroicons/react/24/outline'
+import { motion, useReducedMotion } from 'motion/react'
 import { useLanguage } from '../../contexts/LanguageContext'
-import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import { Badge } from '../ui/Badge'
 import { Button } from '../ui/Button'
 import { HeroBackground } from './HeroBackground'
 import { OptimizedImage } from '../OptimizedImage'
 import { BRAND_MASCOT_PATH } from '../../constants/brand'
+import { ensureGsapPlugins, gsap, shouldSimplifyMotion } from '../../lib/animation'
 
-function SloganReveal({ text, visible }: { text: string; visible: boolean }) {
+function SloganWords({ text }: { text: string }) {
   const words = text.trim().split(/\s+/)
   return (
     <span className="inline">
       {words.map((word, i) => (
-        <span
-          key={`${word}-${i}`}
-          className={`hero-slogan-word inline-block ${visible ? 'is-visible' : ''}`}
-          style={{ transitionDelay: `${180 + i * 90}ms` }}
-        >
+        <span key={`${word}-${i}`} className="hero-slogan-word inline-block will-change-transform">
           {word}
           {i < words.length - 1 ? '\u00A0' : ''}
         </span>
@@ -27,86 +25,120 @@ function SloganReveal({ text, visible }: { text: string; visible: boolean }) {
 
 function HeroHome() {
   const { language, t } = useLanguage()
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.1 })
+  const rootRef = useRef<HTMLDivElement>(null)
+  const reduceMotion = useReducedMotion()
+  const simplify = reduceMotion || (typeof window !== 'undefined' && shouldSimplifyMotion())
+
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+
+    if (shouldSimplifyMotion()) {
+      gsap.set(root.querySelectorAll('.hero-anim'), { clearProps: 'all', opacity: 1, y: 0, scale: 1, filter: 'none' })
+      gsap.set(root.querySelectorAll('.hero-slogan-word'), {
+        clearProps: 'all',
+        opacity: 1,
+        y: 0,
+        filter: 'none',
+      })
+      return
+    }
+
+    ensureGsapPlugins()
+    const ctx = gsap.context(() => {
+      const words = root.querySelectorAll('.hero-slogan-word')
+      gsap.set(words, { opacity: 0, y: 22, filter: 'blur(5px)' })
+      gsap.set(root.querySelectorAll('.hero-anim'), { opacity: 0, y: 18 })
+      gsap.set('.hero-anim-mascot', { scale: 0.96 })
+
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+
+      tl.to('.hero-anim-badge', { opacity: 1, y: 0, duration: 0.45 }, 0.08)
+        .to(
+          words,
+          {
+            opacity: 1,
+            y: 0,
+            filter: 'blur(0px)',
+            duration: 0.62,
+            stagger: 0.09,
+          },
+          0.18,
+        )
+        .to('.hero-anim-mascot', { opacity: 1, y: 0, scale: 1, duration: 0.7 }, 0.28)
+        .to('.hero-anim-subtitle', { opacity: 1, y: 0, duration: 0.5 }, 0.55)
+        .to('.hero-anim-description', { opacity: 1, y: 0, duration: 0.5 }, 0.68)
+        .to('.hero-anim-ctas', { opacity: 1, y: 0, duration: 0.5 }, 0.8)
+    }, root)
+
+    return () => ctx.revert()
+  }, [language, t])
+
+  const motionSafe = !simplify
 
   return (
-    <HeroBackground ref={elementRef} variant="default" tone="dark" fillViewport>
-      <div className="grid w-full items-center gap-6 md:gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-12">
+    <HeroBackground variant="default" tone="dark" fillViewport>
+      <div ref={rootRef} className="grid w-full items-center gap-5 sm:gap-6 md:gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-12">
         <div className="text-center lg:text-left">
-          <div
-            className={`mb-3 flex justify-center transition-all duration-700 ease-out sm:mb-4 lg:justify-start ${
-              isVisible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-6 opacity-0 scale-95'
-            }`}
-            style={{ transitionDelay: '80ms' }}
-          >
+          <div className="hero-anim hero-anim-badge mb-2.5 flex justify-center sm:mb-4 lg:justify-start">
             <Badge
               variant="accent"
-              className="border border-accent-400/30 bg-accent-400/10 px-3 py-1.5 text-[11px] text-accent-300 shadow-none hover:shadow-none sm:text-xs"
+              className="border border-accent-400/35 bg-accent-400/10 px-3 py-1.5 text-[11px] tracking-wide text-accent-300 shadow-none hover:shadow-none sm:text-xs"
             >
               {language === 'fr' ? 'KOBE Corporation · depuis 2025' : 'KOBE Corporation · since 2025'}
             </Badge>
           </div>
 
-          <h1
-            className={`mb-3 font-display text-[1.85rem] leading-[1.12] tracking-tight text-white drop-shadow-[0_2px_18px_rgba(5,9,20,0.65)] sm:mb-4 sm:text-4xl md:text-5xl lg:text-[2.85rem] xl:text-[3.25rem]`}
-          >
-            <SloganReveal text={t('home.hero.title')} visible={isVisible} />
+          <h1 className="mb-3 font-display text-[1.9rem] font-semibold leading-[1.08] tracking-tight text-white drop-shadow-[0_2px_20px_rgba(5,9,20,0.7)] sm:mb-5 sm:text-[2.65rem] md:text-5xl lg:text-[3.05rem] xl:text-[3.45rem]">
+            <SloganWords text={t('home.hero.title')} />
           </h1>
 
-          <p
-            className={`mx-auto mb-2 max-w-xl text-sm leading-relaxed text-white/80 transition-all duration-800 ease-out sm:mb-3 sm:text-base md:text-lg lg:mx-0 ${
-              isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-            }`}
-            style={{ transitionDelay: '480ms' }}
-          >
+          <p className="hero-anim hero-anim-subtitle mx-auto mb-2 max-w-xl text-sm leading-relaxed text-white/88 sm:mb-3 sm:text-base md:text-lg lg:mx-0">
             {t('home.hero.subtitle')}
           </p>
 
-          <p
-            className={`mx-auto mb-5 max-w-xl text-xs leading-relaxed text-white/65 transition-all duration-800 ease-out sm:mb-6 sm:text-sm md:text-base lg:mx-0 ${
-              isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-            }`}
-            style={{ transitionDelay: '560ms' }}
-          >
+          <p className="hero-anim hero-anim-description mx-auto mb-5 max-w-xl text-xs leading-relaxed text-white/72 sm:mb-7 sm:text-sm md:text-base lg:mx-0">
             {t('home.hero.description')}
           </p>
 
-          <div
-            className={`flex flex-wrap justify-center gap-3 transition-all duration-800 ease-out sm:gap-4 lg:justify-start ${
-              isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-            }`}
-            style={{ transitionDelay: '640ms' }}
-          >
-            <Button
-              to="/services"
-              variant="primary"
-              size="md"
-              className="btn-premium sm:!px-8 sm:!py-4 sm:!text-base"
-              icon={<ArrowRightIcon className="h-4 w-4 sm:h-5 sm:w-5" />}
-              iconPosition="right"
+          <div className="hero-anim hero-anim-ctas flex flex-wrap justify-center gap-3 sm:gap-4 lg:justify-start">
+            <motion.div
+              whileHover={motionSafe ? { y: -2 } : undefined}
+              whileTap={motionSafe ? { scale: 0.98 } : undefined}
+              transition={{ type: 'spring', stiffness: 420, damping: 28 }}
             >
-              {t('home.hero.cta1')}
-            </Button>
-            <Button
-              to="/contact"
-              variant="secondary"
-              size="md"
-              className="hero-cta-secondary !border-white/20 !bg-white/10 hover:!border-brand-400/50 hover:!bg-white/15 sm:!px-8 sm:!py-4 sm:!text-base"
+              <Button
+                to="/services"
+                variant="primary"
+                size="md"
+                className="btn-premium hero-cta-primary sm:!px-8 sm:!py-4 sm:!text-base"
+                icon={<ArrowRightIcon className="h-4 w-4 sm:h-5 sm:w-5" />}
+                iconPosition="right"
+              >
+                {t('home.hero.cta1')}
+              </Button>
+            </motion.div>
+            <motion.div
+              whileHover={motionSafe ? { y: -2 } : undefined}
+              whileTap={motionSafe ? { scale: 0.98 } : undefined}
+              transition={{ type: 'spring', stiffness: 420, damping: 28 }}
             >
-              {t('home.hero.cta2')}
-            </Button>
+              <Button
+                to="/contact"
+                variant="secondary"
+                size="md"
+                className="hero-cta-secondary !border-white/25 !bg-white/10 hover:!border-brand-400/55 hover:!bg-white/16 focus-visible:!ring-2 focus-visible:!ring-brand-400/60 sm:!px-8 sm:!py-4 sm:!text-base"
+              >
+                {t('home.hero.cta2')}
+              </Button>
+            </motion.div>
           </div>
         </div>
 
-        <div
-          className={`flex justify-center transition-all duration-800 ease-out lg:justify-end ${
-            isVisible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-8 opacity-0 scale-95'
-          }`}
-          style={{ transitionDelay: '280ms' }}
-        >
+        <div className="hero-anim hero-anim-mascot flex justify-center lg:justify-end">
           <div className="hero-mascot-float relative">
             <div
-              className="pointer-events-none absolute inset-8 rounded-full bg-[radial-gradient(circle,rgba(0,113,252,0.28),transparent_70%)] blur-2xl"
+              className="pointer-events-none absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(0,113,252,0.32),rgba(253,192,2,0.08)_45%,transparent_72%)] blur-2xl md:inset-8"
               aria-hidden="true"
             />
             <OptimizedImage
@@ -119,7 +151,7 @@ function HeroHome() {
               width={420}
               height={450}
               priority="high"
-              className="relative h-auto w-[min(100%,200px)] object-contain drop-shadow-[0_20px_40px_rgba(0,113,252,0.28)] sm:w-[260px] md:w-[300px] lg:w-[360px] xl:w-[400px]"
+              className="relative h-auto w-[min(100%,168px)] object-contain drop-shadow-[0_22px_44px_rgba(0,113,252,0.32)] sm:w-[240px] md:w-[300px] lg:w-[360px] xl:w-[400px]"
             />
           </div>
         </div>

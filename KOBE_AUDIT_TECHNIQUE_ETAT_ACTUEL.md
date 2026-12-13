@@ -295,12 +295,118 @@ Documentée dans `src/components/motion/README.md` — **non implémentés** :
 
 ### 2.8 Prochaines étapes recommandées
 
-1. Implémenter les composants `motion/*` un par un, en partant de ScrollReveal / TextReveal.
+1. ~~Implémenter les composants `motion/*` / Hero premium~~ → **fait en Phase 3** (Hero + HexField ; composants génériques encore documentés seulement).
 2. Brancher Lenis **global** uniquement après validation mobile + `bindLenisToScrollTrigger`.
 3. Traiter la dette lint préexistante (setState-in-effect / `any`) dans une passe qualité dédiée.
 4. Remplir `.env` local (EmailJS / GA) hors scope animation.
-5. Valider perf mobile (Chrome DevTools / Lighthouse) une fois les premières animations branchées.
+5. Étendre le système d’animation aux sections suivantes (Services, Process, CTA).
 
 ---
 
-*Fin du rapport — workspace local = source de vérité. Phase 2 = préparation technique uniquement.*
+## PHASE 3 — TRANSFORMATION DU HERO ET DU FOND HEXAGONAL
+
+**Date :** 2026-12-13 (workspace local)  
+**Objectif :** signature visuelle Hero + HexField animé, sans toucher aux autres pages métier.
+
+### 3.1 Fichiers modifiés
+
+| Fichier | Nature |
+|---------|--------|
+| `src/components/sections/HexField.tsx` | Enrichissement profondeur / lumière / liens / curseur |
+| `src/components/sections/HeroBackground.tsx` | Scrim, fondu bas, ScrollTrigger scrub, Hex interactif |
+| `src/components/sections/HeroHome.tsx` | Typo, timeline GSAP, micro-interactions Motion |
+| `src/pages/Home.tsx` | Espacement transition Hero → mission |
+| `src/index.css` | Animations hex, curseur glow, a11y / low-perf |
+| `src/lib/animation/lifecycle.ts` | Ajout `useGsapContext` |
+| `src/lib/animation/index.ts` | Export `useGsapContext` |
+| `docs/phase3-screenshots/*` | Captures navigateur local |
+
+### 3.2 Composants améliorés (pas de doublons)
+
+- **HexField** — même composant (Footer `lite` inchangé dans son API)
+- **HeroBackground** / **HeroHome** — composition Accueil
+- Hooks existants conservés (`useParallax`, `useScrollAnimation` pour `#mission`)
+
+### 3.3 Animations ajoutées & techno
+
+| Élément | Techno |
+|---------|--------|
+| Révélation slogan (mots) + badge / textes / CTAs / mascotte | **GSAP** timeline |
+| Hover / tap boutons Hero | **Motion** (`motion/react`) |
+| Pulsations hex désynchronisées, sparks, particules, énergie | **CSS** + SVG |
+| Circulation lumière sur liens | SVG `animateMotion` |
+| Glow curseur + cellules proches | Pointer events + CSS vars (desktop / fine pointer) |
+| Parallaxe hex | `useParallax` existant |
+| Scrub sortie Hero (fond + contenu) | **GSAP ScrollTrigger** |
+| Entrée section mission | `useScrollAnimation` (CSS) — pas de double anim GSAP |
+
+**Three.js :** non utilisé. **Lenis global :** non activé.
+
+### 3.4 Améliorations fond hexagonal
+
+- Densité et tailles plus variées (3 profondeurs + accents cyan/or)
+- Contours bleus / cyan / or, glow sélectif, cœurs sur cellules mises en avant
+- Pulsations avec délais/durées indépendants
+- Liens + points lumineux en circulation occasionnelle
+- Particules limitées (pas de saturation)
+- Interaction curseur discrète (désactivée touch / reduced-motion / low-perf)
+- Mask Hero : respiration à gauche, réseau à droite
+
+### 3.5 Améliorations Hero
+
+- Slogan plus fort (hiérarchie `font-display`, tailles desktop/mobile)
+- Textes commerciaux **conservés** (i18n)
+- Mascotte Kobee : asset officiel, float subtil, glow radial — pas de redessin
+- Boutons : apparition GSAP + Motion hover/tap + focus visible
+- Header adaptatif nuit sur Hero (existant) validé en EN/FR
+
+### 3.6 Adaptations mobiles
+
+- Alignement `items-start` + mascotte plus compacte pour limiter la coupe viewport
+- Densité / opacity hex déjà réduites via CSS (`max-width: 767px`)
+- Interaction curseur off sur `pointer: coarse`
+
+### 3.7 Performance & a11y
+
+- `shouldSimplifyMotion` / `useReducedMotion` → révélation instantanée
+- Cleanup GSAP via `gsap.context().revert()`
+- RAF throttle sur le pointeur hex
+- Animations en opacity/transform ; blur hex far limité
+- CSS `prefers-reduced-motion` + `low-perf-mode` étendus (cursor glow / link pulse)
+
+### 3.8 Tests
+
+| Commande | Résultat |
+|----------|----------|
+| `npx tsc -b` | **exit 0** |
+| `eslint` (fichiers Phase 3 seuls) | **exit 0** |
+| `npm run lint` (projet) | **exit 1** — **23 problems (21 errors, 2 warnings)** = **identique Phase 2**, aucune nouvelle erreur dans Hex/Hero/lib |
+| `npm run build` | **exit 0** — Vite OK + prerender **18/18** |
+
+### 3.9 Captures locales
+
+| Fichier | Contenu |
+|---------|---------|
+| `docs/phase3-screenshots/phase3-hero-desktop.png` | Hero FR desktop |
+| `docs/phase3-screenshots/phase3-hero-en-desktop.png` | Hero EN — *Build Your Own Legacy* |
+| `docs/phase3-screenshots/phase3-mission-transition.png` | Transition Hero → mission |
+| `docs/phase3-screenshots/phase3-hero-mobile-en.png` | Hero EN mobile |
+| `docs/phase3-screenshots/phase3-hero-scroll.png` | Scroll bas de page (contrôle) |
+
+### 3.10 Problèmes restants / hors scope
+
+- Dette lint préexistante non traitée (volontaire)
+- Chunks `Home` / `HeroBackground` plus lourds (GSAP + Motion) — acceptable pour Phase 3 ; code-split fin possible plus tard
+- Autres pages / sections non transformées (volontaire)
+- Lenis global non branché (volontaire)
+
+### 3.11 Prochaines étapes
+
+1. Propager le langage motion aux sections Accueil (Services → CTA).
+2. Optionnel : factoriser ScrollReveal / MagneticButton dans `src/components/motion/`.
+3. Passe lint qualité + Lighthouse mobile.
+4. Lenis global uniquement après validation ScrollTrigger.
+
+---
+
+*Fin du rapport — workspace local = source de vérité. Phase 3 = Hero + HexField.*

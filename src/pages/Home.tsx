@@ -26,7 +26,8 @@ function Home() {
       {/* Hero full-bleed : premier viewport sous le header */}
       <HeroHome />
 
-      <div className="mx-auto flex max-w-7xl flex-col gap-20 px-4 py-16 sm:px-6 md:gap-24 md:py-20 lg:px-8">
+      {/* Continuité Hero → contenu (le dégradé bas du Hero assure la transition visuelle) */}
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-20 px-4 pb-16 pt-4 sm:px-6 md:gap-24 md:pb-20 md:pt-6 lg:px-8">
         <section
           id="mission"
           ref={missionRef}

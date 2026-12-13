@@ -1,177 +1,194 @@
+import { useCallback, useEffect, useId, useMemo, useRef, type CSSProperties, type PointerEvent } from 'react'
+import { shouldSimplifyMotion } from '../../lib/animation'
+
 type HexNode = {
   x: number
   y: number
   r: number
-  /** gold outline | blue outline | filled gold glow */
-  kind: 'gold' | 'blue' | 'glow'
+  kind: 'gold' | 'blue' | 'glow' | 'cyan'
   pulse?: boolean
   double?: boolean
-  /** 0 = lointain (flou/faible), 1 = milieu, 2 = premier plan */
   depth?: 0 | 1 | 2
   delay?: number
+  duration?: number
+  highlight?: boolean
 }
 
 type Spark = { x: number; y: number; delay: number; gold?: boolean }
 type Link = { a: number; b: number }
 
-/** Signature hexagonale KOBE — réseau neural, profondeur, énergie (zone texte préservée). */
-export function HexField({
-  density = 'full',
-  idPrefix = 'hex',
-  className = '',
-}: {
+type HexFieldProps = {
   density?: 'full' | 'lite'
   idPrefix?: string
   className?: string
-}) {
-  const gid = (name: string) => `${idPrefix}-${name}`
+  /** Interaction curseur (desktop) — désactivée en lite / touch / reduced-motion */
+  interactive?: boolean
+}
 
-  const hexes: HexNode[] =
-    density === 'lite'
-      ? [
-          { x: 10, y: 42, r: 5.0, kind: 'blue', depth: 1 },
-          { x: 22, y: 28, r: 4.2, kind: 'gold', pulse: true, delay: 0.4, depth: 2 },
-          { x: 34, y: 52, r: 5.5, kind: 'gold', double: true, depth: 1 },
-          { x: 48, y: 34, r: 4.0, kind: 'glow', depth: 2 },
-          { x: 60, y: 56, r: 4.8, kind: 'blue', pulse: true, delay: 1.8, depth: 1 },
-          { x: 72, y: 30, r: 5.2, kind: 'gold', depth: 2 },
-          { x: 84, y: 48, r: 4.4, kind: 'glow', pulse: true, delay: 2.6, depth: 1 },
-          { x: 94, y: 36, r: 3.8, kind: 'gold', double: true, depth: 2 },
-          { x: 16, y: 68, r: 3.4, kind: 'blue', depth: 0 },
-          { x: 88, y: 70, r: 3.6, kind: 'gold', depth: 0 },
-        ]
-      : [
-          // Profondeur 0 — grands hex lointains (droite uniquement)
-          { x: 78, y: 12, r: 7.2, kind: 'blue', depth: 0 },
-          { x: 94, y: 28, r: 6.4, kind: 'gold', depth: 0 },
-          { x: 86, y: 78, r: 6.8, kind: 'blue', depth: 0 },
-          // Profondeur 1 — réseau principal
-          { x: 58, y: 22, r: 4.2, kind: 'gold', pulse: true, delay: 0.2, depth: 1 },
-          { x: 70, y: 16, r: 5.5, kind: 'gold', double: true, depth: 1 },
-          { x: 82, y: 24, r: 4.8, kind: 'blue', depth: 1 },
-          { x: 64, y: 36, r: 3.6, kind: 'glow', depth: 1 },
-          { x: 76, y: 38, r: 5.2, kind: 'gold', pulse: true, delay: 1.4, depth: 1 },
-          { x: 88, y: 40, r: 4.0, kind: 'gold', depth: 1 },
-          { x: 56, y: 48, r: 3.4, kind: 'blue', pulse: true, delay: 2.8, depth: 1 },
-          { x: 68, y: 52, r: 4.6, kind: 'gold', double: true, depth: 1 },
-          { x: 80, y: 56, r: 5.8, kind: 'glow', pulse: true, delay: 0.9, depth: 1 },
-          { x: 92, y: 54, r: 3.8, kind: 'blue', depth: 1 },
-          { x: 60, y: 66, r: 4.4, kind: 'gold', depth: 1 },
-          { x: 74, y: 70, r: 5.0, kind: 'gold', pulse: true, delay: 2.1, depth: 1 },
-          { x: 86, y: 72, r: 3.6, kind: 'blue', depth: 1 },
-          // Profondeur 2 — accents proches
-          { x: 72, y: 30, r: 2.6, kind: 'glow', pulse: true, delay: 3.2, depth: 2 },
-          { x: 84, y: 48, r: 2.4, kind: 'gold', depth: 2 },
-          { x: 66, y: 58, r: 2.8, kind: 'blue', pulse: true, delay: 1.1, depth: 2 },
-          { x: 90, y: 64, r: 2.2, kind: 'gold', depth: 2 },
-        ]
+/** Signature hexagonale KOBE — profondeur, lumière, réseau (zone texte préservée via mask parent). */
+export function HexField({
+  density = 'full',
+  idPrefix,
+  className = '',
+  interactive = false,
+}: HexFieldProps) {
+  const reactId = useId().replace(/:/g, '')
+  const prefix = idPrefix ?? `hex-${reactId}`
+  const gid = useCallback((name: string) => `${prefix}-${name}`, [prefix])
+  const rootRef = useRef<HTMLDivElement>(null)
+  const svgRef = useRef<SVGSVGElement>(null)
+  const rafRef = useRef(0)
 
-  const links: Link[] =
-    density === 'lite'
-      ? [
-          { a: 0, b: 1 },
-          { a: 1, b: 2 },
-          { a: 2, b: 3 },
-          { a: 3, b: 4 },
-          { a: 4, b: 5 },
-          { a: 5, b: 6 },
-          { a: 6, b: 7 },
-          { a: 0, b: 8 },
-          { a: 6, b: 9 },
-          { a: 3, b: 5 },
-        ]
-      : [
-          // Indices basés sur le tableau full (depth 0 = 0..2, depth 1 = 3..15, depth 2 = 16..19)
-          { a: 3, b: 4 },
-          { a: 4, b: 5 },
-          { a: 3, b: 6 },
-          { a: 6, b: 7 },
-          { a: 7, b: 8 },
-          { a: 5, b: 8 },
-          { a: 6, b: 9 },
-          { a: 7, b: 10 },
-          { a: 8, b: 11 },
-          { a: 10, b: 11 },
-          { a: 11, b: 12 },
-          { a: 9, b: 13 },
-          { a: 10, b: 13 },
-          { a: 11, b: 14 },
-          { a: 13, b: 14 },
-          { a: 14, b: 15 },
-          { a: 7, b: 16 },
-          { a: 11, b: 17 },
-          { a: 10, b: 18 },
-          { a: 14, b: 19 },
-          { a: 0, b: 4 },
-          { a: 1, b: 5 },
-          { a: 2, b: 15 },
-        ]
+  const { hexes, links, sparks, particles } = useMemo(
+    () => buildField(density),
+    [density],
+  )
 
-  const sparks: Spark[] =
-    density === 'lite'
-      ? [
-          { x: 22, y: 28, delay: 0 },
-          { x: 48, y: 34, delay: 1.0, gold: true },
-          { x: 72, y: 30, delay: 2.0 },
-          { x: 84, y: 48, delay: 2.8, gold: true },
-          { x: 34, y: 52, delay: 1.5 },
-          { x: 94, y: 36, delay: 3.4 },
-        ]
-      : [
-          { x: 70, y: 16, delay: 0 },
-          { x: 76, y: 38, delay: 0.8, gold: true },
-          { x: 88, y: 40, delay: 1.6 },
-          { x: 68, y: 52, delay: 2.2 },
-          { x: 80, y: 56, delay: 2.8, gold: true },
-          { x: 74, y: 70, delay: 3.4 },
-          { x: 92, y: 54, delay: 1.1 },
-          { x: 58, y: 22, delay: 4.0 },
-          { x: 74.5, y: 12.5, delay: 0.4 },
-          { x: 83.5, y: 33.5, delay: 1.9, gold: true },
-          { x: 65.2, y: 47.8, delay: 3.1 },
-          { x: 90, y: 64, delay: 2.4 },
-          { x: 72, y: 30, delay: 3.8, gold: true },
-        ]
+  const enablePointer =
+    interactive && density === 'full' && typeof window !== 'undefined'
+
+  useEffect(() => {
+    if (!enablePointer) return
+    if (shouldSimplifyMotion()) return
+    if (window.matchMedia('(pointer: coarse)').matches) return
+
+    const root = rootRef.current
+    if (!root) return
+
+    // Point de départ hors zone texte (droite)
+    root.style.setProperty('--hex-mx', '72%')
+    root.style.setProperty('--hex-my', '42%')
+  }, [enablePointer])
+
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!enablePointer || shouldSimplifyMotion()) return
+    if (e.pointerType === 'touch') return
+
+    const root = rootRef.current
+    if (!root) return
+
+    cancelAnimationFrame(rafRef.current)
+    rafRef.current = requestAnimationFrame(() => {
+      const rect = root.getBoundingClientRect()
+      if (rect.width === 0 || rect.height === 0) return
+      const x = ((e.clientX - rect.left) / rect.width) * 100
+      const y = ((e.clientY - rect.top) / rect.height) * 100
+      root.style.setProperty('--hex-mx', `${x.toFixed(2)}%`)
+      root.style.setProperty('--hex-my', `${y.toFixed(2)}%`)
+
+      const svg = svgRef.current
+      if (!svg) return
+      const cells = svg.querySelectorAll<SVGGElement>('.hex-cell[data-hx]')
+      cells.forEach((cell) => {
+        const hx = Number(cell.dataset.hx)
+        const hy = Number(cell.dataset.hy)
+        const dist = Math.hypot(hx - x, hy - y)
+        const near = dist < 18
+        cell.classList.toggle('hex-cell-near', near)
+        if (near) {
+          const boost = Math.max(0, 1 - dist / 18)
+          cell.style.setProperty('--hex-near', boost.toFixed(3))
+        } else {
+          cell.style.removeProperty('--hex-near')
+        }
+      })
+    })
+  }
+
+  const onPointerLeave = () => {
+    const root = rootRef.current
+    if (!root) return
+    root.style.setProperty('--hex-mx', '72%')
+    root.style.setProperty('--hex-my', '42%')
+    const svg = svgRef.current
+    svg?.querySelectorAll<SVGGElement>('.hex-cell-near').forEach((cell) => {
+      cell.classList.remove('hex-cell-near')
+      cell.style.removeProperty('--hex-near')
+    })
+  }
 
   const renderHexGroup = (depth: 0 | 1 | 2, opacity: number) => (
-    <g opacity={opacity} className={depth === 0 ? 'hex-layer-far' : depth === 2 ? 'hex-layer-near' : 'hex-layer-mid'}>
+    <g
+      opacity={opacity}
+      className={
+        depth === 0 ? 'hex-layer-far' : depth === 2 ? 'hex-layer-near' : 'hex-layer-mid'
+      }
+    >
       {hexes
         .map((h, i) => ({ h, i }))
         .filter(({ h }) => (h.depth ?? 1) === depth)
         .map(({ h, i }) => {
           const points = hexPoints(h.x, h.y, h.r)
           const stroke =
-            h.kind === 'blue' ? `url(#${gid('stroke-blue')})` : `url(#${gid('stroke-gold')})`
+            h.kind === 'gold'
+              ? `url(#${gid('stroke-gold')})`
+              : h.kind === 'cyan'
+                ? `url(#${gid('stroke-cyan')})`
+                : `url(#${gid('stroke-blue')})`
           const fill = h.kind === 'glow' ? `url(#${gid('fill-glow')})` : 'none'
           return (
             <g
               key={`h-${i}`}
-              className={h.pulse ? 'hex-cell hex-cell-pulse' : 'hex-cell'}
-              style={h.delay != null ? { animationDelay: `${h.delay}s` } : undefined}
+              className={[
+                'hex-cell',
+                h.pulse ? 'hex-cell-pulse' : '',
+                h.highlight ? 'hex-cell-accent' : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              data-hx={h.x}
+              data-hy={h.y}
+              style={
+                {
+                  animationDelay: h.delay != null ? `${h.delay}s` : undefined,
+                  animationDuration: h.duration != null ? `${h.duration}s` : undefined,
+                } as CSSProperties
+              }
             >
               {h.double && (
                 <polygon
-                  points={hexPoints(h.x, h.y, h.r * 1.18)}
+                  points={hexPoints(h.x, h.y, h.r * 1.2)}
                   fill="none"
                   stroke={stroke}
-                  strokeWidth="0.08"
-                  strokeOpacity="0.35"
+                  strokeWidth="0.07"
+                  strokeOpacity="0.32"
                 />
               )}
               <polygon
                 points={points}
                 fill={fill}
                 stroke={stroke}
-                strokeWidth={h.kind === 'glow' ? 0.14 : density === 'lite' ? 0.26 : depth === 2 ? 0.24 : 0.18}
+                strokeWidth={
+                  h.kind === 'glow'
+                    ? 0.15
+                    : density === 'lite'
+                      ? 0.26
+                      : depth === 2
+                        ? 0.26
+                        : depth === 0
+                          ? 0.14
+                          : 0.19
+                }
               />
+              {h.highlight && (
+                <circle
+                  cx={h.x}
+                  cy={h.y}
+                  r={h.r * 0.22}
+                  fill={h.kind === 'gold' ? '#FDC002' : '#1FC3FB'}
+                  fillOpacity="0.35"
+                  className="hex-core"
+                />
+              )}
             </g>
           )
         })}
     </g>
   )
 
-  return (
+  const field = (
     <svg
+      ref={svgRef}
       className={`hex-field pointer-events-none absolute inset-0 h-full w-full ${className}`.trim()}
       viewBox="0 0 100 100"
       preserveAspectRatio="xMidYMid slice"
@@ -180,25 +197,29 @@ export function HexField({
       <defs>
         <linearGradient id={gid('stroke-gold')} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#FDCF02" stopOpacity="0.95" />
-          <stop offset="100%" stopColor="#F6A002" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#F6A002" stopOpacity="0.4" />
         </linearGradient>
         <linearGradient id={gid('stroke-blue')} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#1FC3FB" stopOpacity="0.85" />
-          <stop offset="100%" stopColor="#0071FC" stopOpacity="0.35" />
+          <stop offset="0%" stopColor="#1FC3FB" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#0071FC" stopOpacity="0.32" />
+        </linearGradient>
+        <linearGradient id={gid('stroke-cyan')} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stopColor="#01CBFD" stopOpacity="0.92" />
+          <stop offset="100%" stopColor="#0071FC" stopOpacity="0.28" />
         </linearGradient>
         <radialGradient id={gid('fill-glow')} cx="40%" cy="35%" r="70%">
-          <stop offset="0%" stopColor="#FDCF02" stopOpacity="0.55" />
-          <stop offset="55%" stopColor="#FDC002" stopOpacity="0.18" />
+          <stop offset="0%" stopColor="#FDCF02" stopOpacity="0.5" />
+          <stop offset="55%" stopColor="#FDC002" stopOpacity="0.16" />
           <stop offset="100%" stopColor="#FDC002" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={gid('energy-wave')} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#0071FC" stopOpacity="0" />
           <stop offset="35%" stopColor="#1FC3FB" stopOpacity="0.22" />
-          <stop offset="70%" stopColor="#FDC002" stopOpacity="0.28" />
+          <stop offset="70%" stopColor="#FDC002" stopOpacity="0.26" />
           <stop offset="100%" stopColor="#FDC002" stopOpacity="0" />
         </linearGradient>
-        <filter id={gid('soft-glow')} x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="0.35" result="blur" />
+        <filter id={gid('soft-glow')} x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="0.32" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
             <feMergeNode in="SourceGraphic" />
@@ -207,29 +228,29 @@ export function HexField({
       </defs>
 
       {density === 'full' && (
-        <g className="hex-energy" opacity="0.55">
+        <g className="hex-energy" opacity="0.5">
           <path
             className="hex-energy-path"
-            d="M58 54 C68 46, 78 62, 88 50 S100 42, 108 48"
+            d="M54 58 C66 48, 78 64, 90 52 S102 40, 110 46"
             fill="none"
             stroke={`url(#${gid('energy-wave')})`}
-            strokeWidth="2.2"
+            strokeWidth="2"
             strokeLinecap="round"
           />
           <path
             className="hex-energy-path hex-energy-path-delayed"
-            d="M62 66 C72 58, 82 72, 92 60 S104 52, 110 56"
+            d="M60 72 C72 62, 84 78, 96 66 S108 54, 114 58"
             fill="none"
             stroke={`url(#${gid('energy-wave')})`}
-            strokeWidth="1.1"
+            strokeWidth="1"
             strokeLinecap="round"
-            opacity="0.5"
+            opacity="0.45"
           />
         </g>
       )}
 
       {density === 'lite' && (
-        <g className="hex-energy" opacity="0.45">
+        <g className="hex-energy" opacity="0.4">
           <path
             className="hex-energy-path"
             d="M0 55 C20 42, 40 68, 60 50 S85 40, 100 55"
@@ -247,24 +268,35 @@ export function HexField({
           const to = hexes[link.b]
           if (!from || !to) return null
           return (
-            <line
-              key={`l-${i}`}
-              className="hex-link"
-              x1={from.x}
-              y1={from.y}
-              x2={to.x}
-              y2={to.y}
-              stroke="#1FC3FB"
-              strokeOpacity={density === 'lite' ? 0.28 : 0.2}
-              strokeWidth="0.12"
-            />
+            <g key={`l-${i}`}>
+              <line
+                className="hex-link"
+                x1={from.x}
+                y1={from.y}
+                x2={to.x}
+                y2={to.y}
+                stroke="#1FC3FB"
+                strokeOpacity={density === 'lite' ? 0.26 : 0.18}
+                strokeWidth="0.11"
+              />
+              {density === 'full' && i % 3 === 0 && (
+                <circle r="0.28" fill="#01CBFD" className="hex-link-pulse" opacity="0.7">
+                  <animateMotion
+                    dur={`${3.8 + (i % 4) * 0.7}s`}
+                    begin={`${(i % 5) * 0.45}s`}
+                    repeatCount="indefinite"
+                    path={`M${from.x},${from.y} L${to.x},${to.y}`}
+                  />
+                </circle>
+              )}
+            </g>
           )
         })}
       </g>
 
       <g filter={`url(#${gid('soft-glow')})`}>
-        {renderHexGroup(0, density === 'full' ? 0.28 : 0.4)}
-        {renderHexGroup(1, 0.92)}
+        {renderHexGroup(0, density === 'full' ? 0.26 : 0.38)}
+        {renderHexGroup(1, 0.9)}
         {renderHexGroup(2, 1)}
       </g>
 
@@ -275,44 +307,193 @@ export function HexField({
             className="hex-spark"
             cx={s.x}
             cy={s.y}
-            r={s.gold ? 0.42 : 0.36}
+            r={s.gold ? 0.4 : 0.34}
             fill={s.gold ? '#FDC002' : '#1FC3FB'}
-            style={{ animationDelay: `${s.delay}s` }}
+            style={{ animationDelay: `${s.delay}s`, animationDuration: `${4.2 + (i % 4) * 0.6}s` }}
           />
         ))}
       </g>
 
       {density === 'full' && (
         <g className="hex-particles">
-          {[
-            [62, 28],
-            [78, 22],
-            [90, 34],
-            [70, 46],
-            [84, 50],
-            [66, 62],
-            [88, 66],
-            [56, 40],
-            [94, 48],
-            [72, 78],
-            [80, 18],
-            [92, 72],
-          ].map(([x, y], i) => (
+          {particles.map(([x, y], i) => (
             <circle
               key={`p-${i}`}
               className="hex-particle"
               cx={x}
               cy={y}
-              r={0.18}
-              fill={i % 3 === 0 ? '#FDC002' : '#1FC3FB'}
-              fillOpacity="0.55"
-              style={{ animationDelay: `${i * 0.55}s` }}
+              r={0.16}
+              fill={i % 3 === 0 ? '#FDC002' : i % 2 === 0 ? '#01CBFD' : '#1FC3FB'}
+              fillOpacity="0.5"
+              style={{ animationDelay: `${i * 0.48}s`, animationDuration: `${5 + (i % 3)}s` }}
             />
           ))}
         </g>
       )}
     </svg>
   )
+
+  if (!interactive) {
+    return field
+  }
+
+  return (
+    <div
+      ref={rootRef}
+      className="hex-field-interactive absolute inset-0"
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+      style={
+        {
+          '--hex-mx': '72%',
+          '--hex-my': '42%',
+        } as CSSProperties
+      }
+    >
+      {field}
+      <div className="hex-cursor-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+    </div>
+  )
+}
+
+function buildField(density: 'full' | 'lite'): {
+  hexes: HexNode[]
+  links: Link[]
+  sparks: Spark[]
+  particles: [number, number][]
+} {
+  if (density === 'lite') {
+    const hexes: HexNode[] = [
+      { x: 10, y: 42, r: 5.0, kind: 'blue', depth: 1 },
+      { x: 22, y: 28, r: 4.2, kind: 'gold', pulse: true, delay: 0.4, duration: 7.2, depth: 2 },
+      { x: 34, y: 52, r: 5.5, kind: 'gold', double: true, depth: 1 },
+      { x: 48, y: 34, r: 4.0, kind: 'glow', depth: 2 },
+      { x: 60, y: 56, r: 4.8, kind: 'cyan', pulse: true, delay: 1.8, duration: 5.8, depth: 1 },
+      { x: 72, y: 30, r: 5.2, kind: 'gold', depth: 2 },
+      { x: 84, y: 48, r: 4.4, kind: 'glow', pulse: true, delay: 2.6, duration: 8.1, depth: 1 },
+      { x: 94, y: 36, r: 3.8, kind: 'gold', double: true, depth: 2 },
+      { x: 16, y: 68, r: 3.4, kind: 'blue', depth: 0 },
+      { x: 88, y: 70, r: 3.6, kind: 'gold', depth: 0 },
+    ]
+    return {
+      hexes,
+      links: [
+        { a: 0, b: 1 },
+        { a: 1, b: 2 },
+        { a: 2, b: 3 },
+        { a: 3, b: 4 },
+        { a: 4, b: 5 },
+        { a: 5, b: 6 },
+        { a: 6, b: 7 },
+        { a: 0, b: 8 },
+        { a: 6, b: 9 },
+        { a: 3, b: 5 },
+      ],
+      sparks: [
+        { x: 22, y: 28, delay: 0 },
+        { x: 48, y: 34, delay: 1.0, gold: true },
+        { x: 72, y: 30, delay: 2.0 },
+        { x: 84, y: 48, delay: 2.8, gold: true },
+        { x: 34, y: 52, delay: 1.5 },
+        { x: 94, y: 36, delay: 3.4 },
+      ],
+      particles: [],
+    }
+  }
+
+  // Full — densité enrichie à droite, respiration à gauche (mask Hero)
+  const hexes: HexNode[] = [
+    // Profondeur 0 — lointain
+    { x: 76, y: 8, r: 8.0, kind: 'blue', depth: 0 },
+    { x: 94, y: 22, r: 6.8, kind: 'gold', depth: 0 },
+    { x: 88, y: 82, r: 7.2, kind: 'cyan', depth: 0 },
+    { x: 62, y: 88, r: 5.6, kind: 'blue', depth: 0 },
+    // Profondeur 1 — réseau
+    { x: 54, y: 18, r: 3.8, kind: 'gold', pulse: true, delay: 0.15, duration: 7.4, depth: 1 },
+    { x: 66, y: 12, r: 5.6, kind: 'gold', double: true, highlight: true, depth: 1 },
+    { x: 80, y: 18, r: 4.6, kind: 'cyan', pulse: true, delay: 1.1, duration: 6.2, depth: 1 },
+    { x: 92, y: 30, r: 3.9, kind: 'blue', depth: 1 },
+    { x: 58, y: 32, r: 3.2, kind: 'glow', depth: 1 },
+    { x: 72, y: 34, r: 5.0, kind: 'gold', pulse: true, delay: 2.0, duration: 8.5, highlight: true, depth: 1 },
+    { x: 86, y: 42, r: 4.2, kind: 'gold', depth: 1 },
+    { x: 52, y: 46, r: 3.5, kind: 'blue', pulse: true, delay: 3.1, duration: 5.6, depth: 1 },
+    { x: 64, y: 50, r: 4.8, kind: 'gold', double: true, depth: 1 },
+    { x: 78, y: 54, r: 5.6, kind: 'glow', pulse: true, delay: 0.7, duration: 7.0, highlight: true, depth: 1 },
+    { x: 92, y: 56, r: 3.6, kind: 'cyan', depth: 1 },
+    { x: 56, y: 64, r: 4.0, kind: 'gold', depth: 1 },
+    { x: 70, y: 68, r: 5.1, kind: 'gold', pulse: true, delay: 2.4, duration: 9.0, depth: 1 },
+    { x: 84, y: 72, r: 3.7, kind: 'blue', pulse: true, delay: 1.6, duration: 6.8, depth: 1 },
+    { x: 96, y: 68, r: 3.2, kind: 'gold', depth: 1 },
+    // Profondeur 2 — accents proches
+    { x: 68, y: 26, r: 2.4, kind: 'glow', pulse: true, delay: 3.4, duration: 5.2, depth: 2 },
+    { x: 82, y: 36, r: 2.2, kind: 'cyan', depth: 2 },
+    { x: 74, y: 46, r: 2.6, kind: 'gold', pulse: true, delay: 0.9, duration: 6.4, depth: 2 },
+    { x: 88, y: 60, r: 2.1, kind: 'blue', depth: 2 },
+    { x: 62, y: 58, r: 2.5, kind: 'cyan', pulse: true, delay: 2.8, duration: 7.6, depth: 2 },
+  ]
+
+  const links: Link[] = [
+    { a: 4, b: 5 },
+    { a: 5, b: 6 },
+    { a: 6, b: 7 },
+    { a: 4, b: 8 },
+    { a: 8, b: 9 },
+    { a: 9, b: 10 },
+    { a: 6, b: 10 },
+    { a: 8, b: 11 },
+    { a: 9, b: 12 },
+    { a: 10, b: 13 },
+    { a: 12, b: 13 },
+    { a: 13, b: 14 },
+    { a: 11, b: 15 },
+    { a: 12, b: 15 },
+    { a: 13, b: 16 },
+    { a: 15, b: 16 },
+    { a: 16, b: 17 },
+    { a: 14, b: 18 },
+    { a: 17, b: 18 },
+    { a: 9, b: 19 },
+    { a: 10, b: 20 },
+    { a: 13, b: 21 },
+    { a: 14, b: 22 },
+    { a: 12, b: 23 },
+    { a: 0, b: 5 },
+    { a: 1, b: 7 },
+    { a: 2, b: 17 },
+    { a: 3, b: 16 },
+  ]
+
+  const sparks: Spark[] = [
+    { x: 66, y: 12, delay: 0 },
+    { x: 72, y: 34, delay: 0.7, gold: true },
+    { x: 86, y: 42, delay: 1.5 },
+    { x: 64, y: 50, delay: 2.1 },
+    { x: 78, y: 54, delay: 2.7, gold: true },
+    { x: 70, y: 68, delay: 3.3 },
+    { x: 92, y: 56, delay: 1.0 },
+    { x: 54, y: 18, delay: 3.9 },
+    { x: 80, y: 18, delay: 0.35 },
+    { x: 74, y: 46, delay: 1.8, gold: true },
+    { x: 62, y: 58, delay: 2.9 },
+    { x: 88, y: 60, delay: 2.2 },
+  ]
+
+  const particles: [number, number][] = [
+    [60, 24],
+    [76, 16],
+    [90, 26],
+    [68, 40],
+    [84, 48],
+    [58, 56],
+    [76, 62],
+    [94, 48],
+    [70, 78],
+    [82, 28],
+    [54, 40],
+    [96, 72],
+  ]
+
+  return { hexes, links, sparks, particles }
 }
 
 function hexPoints(cx: number, cy: number, r: number) {

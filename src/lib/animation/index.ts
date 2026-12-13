@@ -10,7 +10,7 @@ export {
   canUseMicroMotion,
 } from './motionPrefs'
 
-export { useGsapScope, useAnimationCleanup } from './lifecycle'
+export { useGsapScope, useGsapContext, useAnimationCleanup } from './lifecycle'
 
 export {
   ensureGsapPlugins,

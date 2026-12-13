@@ -1,6 +1,7 @@
-import { forwardRef, type ReactNode } from 'react'
+import { forwardRef, useEffect, useRef, type ReactNode } from 'react'
 import { HexField } from './HexField'
 import { useParallax } from '../../hooks/useParallax'
+import { ensureGsapPlugins, gsap, shouldSimplifyMotion } from '../../lib/animation'
 
 interface HeroBackgroundProps {
   children: ReactNode
@@ -26,10 +27,53 @@ export const HeroBackground = forwardRef<HTMLElement, HeroBackgroundProps>(
   ) {
     const isDark = tone === 'dark'
     const isViewportHero = fillViewport && isDark && variant === 'default'
-    const parallaxY = useParallax(isViewportHero ? 0.08 : 0)
+    const parallaxY = useParallax(isViewportHero ? 0.1 : 0)
+    const bgLayerRef = useRef<HTMLDivElement>(null)
+    const contentFadeRef = useRef<HTMLDivElement>(null)
+
+    // Transition scroll Hero → suite (scrub) — sans bloquer le scroll
+    useEffect(() => {
+      if (!isViewportHero) return
+      if (shouldSimplifyMotion()) return
+
+      ensureGsapPlugins()
+      const bg = bgLayerRef.current
+      const content = contentFadeRef.current
+      if (!bg) return
+
+      const ctx = gsap.context(() => {
+        gsap.to(bg, {
+          y: -48,
+          opacity: 0.55,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.55,
+          },
+        })
+
+        if (content) {
+          gsap.to(content, {
+            y: -28,
+            opacity: 0.35,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#hero',
+              start: '35% top',
+              end: 'bottom top',
+              scrub: 0.45,
+            },
+          })
+        }
+      })
+
+      return () => ctx.revert()
+    }, [isViewportHero])
 
     const sizeClasses = isViewportHero
-      ? 'flex min-h-[calc(100svh-4rem)] items-center py-6 md:py-8 lg:py-10'
+      ? 'flex min-h-[calc(100svh-4rem)] items-start py-8 sm:items-center sm:py-8 md:py-8 lg:py-10'
       : variant === 'compact'
         ? 'pt-4 pb-6 md:pt-6 md:pb-8 lg:pt-8 lg:pb-10 min-h-[380px] lg:min-h-[420px] mb-16 md:mb-20'
         : isDark
@@ -49,20 +93,26 @@ export const HeroBackground = forwardRef<HTMLElement, HeroBackgroundProps>(
           aria-hidden="true"
         >
           {isDark ? (
-            <>
+            <div ref={bgLayerRef} className="hero-bg-scroll-layer absolute inset-0 will-change-transform">
               <div className="absolute inset-0 bg-night-bg" />
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_18%_25%,rgba(0,113,252,0.18),transparent_42%),radial-gradient(ellipse_at_78%_38%,rgba(253,192,2,0.14),transparent_40%),radial-gradient(ellipse_at_88%_78%,rgba(31,195,251,0.10),transparent_38%)]" />
-              {/* Hex sous le voile — parallaxe légère, zone texte préservée */}
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_18%_25%,rgba(0,113,252,0.2),transparent_44%),radial-gradient(ellipse_at_78%_34%,rgba(253,192,2,0.12),transparent_42%),radial-gradient(ellipse_at_90%_78%,rgba(31,195,251,0.12),transparent_40%),radial-gradient(ellipse_at_50%_100%,rgba(2,45,143,0.35),transparent_55%)]" />
               <div
                 className="absolute inset-0 will-change-transform"
                 style={{ transform: `translate3d(0, ${parallaxY}px, 0)` }}
               >
-                <HexField density="full" idPrefix="hero-hex" className="hero-hex-field" />
+                <HexField
+                  density="full"
+                  idPrefix="hero-hex"
+                  className="hero-hex-field"
+                  interactive={isViewportHero}
+                />
               </div>
-              {/* Scrim lisibilité — au-dessus des hexagones */}
-              <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,9,20,0.92)_0%,rgba(5,9,20,0.78)_38%,rgba(5,9,20,0.35)_58%,transparent_78%)] max-md:bg-[linear-gradient(180deg,rgba(5,9,20,0.88)_0%,rgba(5,9,20,0.72)_42%,rgba(5,9,20,0.45)_70%,rgba(5,9,20,0.25)_100%)]" />
-              <div className="absolute inset-y-0 left-0 hidden w-[52%] bg-[linear-gradient(90deg,rgba(5,9,20,0.55)_0%,transparent_100%)] md:block" />
-            </>
+              {/* Scrim lisibilité — centre / gauche respirent */}
+              <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,9,20,0.94)_0%,rgba(5,9,20,0.82)_34%,rgba(5,9,20,0.38)_56%,transparent_76%)] max-md:bg-[linear-gradient(180deg,rgba(5,9,20,0.9)_0%,rgba(5,9,20,0.74)_40%,rgba(5,9,20,0.42)_72%,rgba(5,9,20,0.22)_100%)]" />
+              <div className="absolute inset-y-0 left-0 hidden w-[48%] bg-[linear-gradient(90deg,rgba(5,9,20,0.5)_0%,transparent_100%)] md:block" />
+              {/* Fondue bas → section suivante */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent via-white/40 to-white md:h-32" />
+            </div>
           ) : (
             <>
               <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,113,252,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,113,252,0.12)_1px,transparent_1px)] bg-[size:40px_40px]" />
@@ -79,6 +129,7 @@ export const HeroBackground = forwardRef<HTMLElement, HeroBackgroundProps>(
         </div>
 
         <div
+          ref={contentFadeRef}
           className={`relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ${
             isViewportHero ? 'flex flex-1 items-center' : ''
           }`}
