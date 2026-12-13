@@ -17,6 +17,8 @@ import { WhatsAppIcon, FacebookIcon, LinkedInIcon, InstagramIcon } from '../comp
 import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { PageHero } from '../components/sections/PageHero'
+import { sendContactEmail } from '../utils/contactEmail'
+import { buildWhatsAppChatUrl } from '../utils/whatsapp'
 
 // Composant pour les informations de contact
 function ContactInfoCard({ info, index, language }: { info: any; index: number; language: 'fr' | 'en' }) {
@@ -33,7 +35,7 @@ function ContactInfoCard({ info, index, language }: { info: any; index: number; 
       }`}
       style={{ transitionDelay: `${index * 100}ms` }}
     >
-      <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-brand-50 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
+      <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-500 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
         {info.icon}
       </div>
       <div className="flex-1">
@@ -190,10 +192,13 @@ function Contact() {
     message: '',
     attachment: null as File | null,
     consent: false,
+    /** Honeypot anti-spam — laisser vide */
+    website: '',
   })
 
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+  const [submitErrorKind, setSubmitErrorKind] = useState<'generic' | 'not_configured'>('generic')
 
   const projectTypes = [
     { value: 'web', label: 'Développement Web', labelEn: 'Web Development' },
@@ -233,7 +238,45 @@ function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (isSubmitting) return
+
+    setIsSubmitting(true)
+    setSubmitStatus('idle')
+    setSubmitErrorKind('generic')
+
+    const result = await sendContactEmail({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      company: formData.company,
+      projectType: formData.projectType,
+      budget: formData.budget,
+      message: formData.message,
+      attachmentName: formData.attachment?.name,
+      website: formData.website,
+    })
+
     setIsSubmitting(false)
+
+    if (result.ok || result.reason === 'honeypot') {
+      // Honeypot : succès silencieux (ne pas aider les bots)
+      setSubmitStatus('success')
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        company: '',
+        projectType: '',
+        budget: '',
+        message: '',
+        attachment: null,
+        consent: false,
+        website: '',
+      })
+      return
+    }
+
+    setSubmitErrorKind(result.reason === 'not_configured' ? 'not_configured' : 'generic')
     setSubmitStatus('error')
   }
 
@@ -252,8 +295,8 @@ function Contact() {
         title={language === 'fr' ? 'Contactez-Nous' : 'Contact Us'}
         subtitle={
           language === 'fr'
-            ? 'Nous sommes disponibles 24/7 pour répondre à vos besoins et transformer vos idées en réalité.'
-            : 'We are available 24/7 to meet your needs and transform your ideas into reality.'
+            ? 'Parlons de votre projet : nous répondons rapidement et vous accompagnons de l’idée à la mise en ligne.'
+            : 'Let’s talk about your project: we respond quickly and support you from idea to launch.'
         }
         description={
           language === 'fr'
@@ -294,24 +337,42 @@ function Contact() {
 
               {/* Message d'erreur */}
               {submitStatus === 'error' && (
-                <div className="mb-6 flex items-center gap-3 rounded-xl bg-amber-50 p-4 text-sm text-amber-900 shadow-sm">
-                  <XCircleIcon className="h-5 w-5 flex-shrink-0 text-amber-600" />
+                <div className="mb-6 flex items-center gap-3 rounded-xl bg-red-50 p-4 text-sm text-red-900 shadow-sm">
+                  <XCircleIcon className="h-5 w-5 flex-shrink-0 text-red-600" />
                   <div>
                     <p className="font-semibold">
-                      {language === 'fr'
-                        ? 'Formulaire bientôt disponible'
-                        : 'Form coming soon'}
+                      {submitErrorKind === 'not_configured'
+                        ? language === 'fr'
+                          ? 'Envoi non configuré pour le moment'
+                          : 'Sending is not configured yet'
+                        : language === 'fr'
+                          ? 'Envoi impossible'
+                          : 'Could not send message'}
                     </p>
-                    <p className="text-xs text-amber-800">
+                    <p className="text-xs text-red-800">
                       {language === 'fr'
-                        ? 'Contactez-nous par email ou WhatsApp en attendant.'
-                        : 'Please reach us by email or WhatsApp in the meantime.'}
+                        ? 'Réessayez plus tard, ou contactez-nous par email / WhatsApp.'
+                        : 'Please try again later, or reach us by email / WhatsApp.'}
                     </p>
                   </div>
                 </div>
               )}
 
               <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Honeypot anti-spam — invisible pour les humains */}
+                <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    type="text"
+                    id="website"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.website}
+                    onChange={handleChange}
+                  />
+                </div>
+
                 <div className="grid gap-6 md:grid-cols-2">
                   <div className="group/field">
                     <label
@@ -481,6 +542,11 @@ function Contact() {
                         {language === 'fr' ? 'Fichier sélectionné :' : 'Selected file:'} {formData.attachment.name}
                       </p>
                     )}
+                    <p className="mt-2 text-xs text-neutral-500">
+                      {language === 'fr'
+                        ? 'Le nom du fichier est transmis avec le message ; pour envoyer le fichier, utilisez email ou WhatsApp.'
+                        : 'The file name is sent with the message; to send the file itself, use email or WhatsApp.'}
+                    </p>
                   </div>
                 </div>
 
@@ -550,13 +616,19 @@ function Contact() {
             <h3 className="mb-4 text-sm font-semibold text-ink">
               {language === 'fr' ? 'Suivez-Nous' : 'Follow Us'}
             </h3>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               <a
-                href={companyInfo.social.whatsapp}
+                href={buildWhatsAppChatUrl(
+                  companyInfo.contact.phone,
+                  language === 'fr'
+                    ? 'Bonjour KOBE Corporation, je souhaite parler d’un projet.'
+                    : 'Hello KOBE Corporation, I would like to discuss a project.',
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group/social flex h-12 w-12 items-center justify-center rounded-xl bg-[#25D366]/10 text-[#25D366] transition-all duration-300 hover:scale-110 hover:bg-[#25D366] hover:text-white hover:shadow-lg"
-                aria-label="WhatsApp"
+                aria-label={language === 'fr' ? 'WhatsApp — discuter' : 'WhatsApp — chat'}
+                title={language === 'fr' ? 'Discuter sur WhatsApp' : 'Chat on WhatsApp'}
               >
                 <WhatsAppIcon className="h-6 w-6 transition-transform duration-300 group-hover/social:scale-110" />
               </a>
@@ -588,6 +660,16 @@ function Contact() {
                 <InstagramIcon className="h-6 w-6 transition-transform duration-300 group-hover/social:scale-110" />
               </a>
             </div>
+            <a
+              href={companyInfo.social.whatsappChannel}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex text-xs font-medium text-brand-600 underline-offset-2 hover:underline"
+            >
+              {language === 'fr'
+                ? 'Suivre le canal WhatsApp (annonces)'
+                : 'Follow the WhatsApp channel (announcements)'}
+            </a>
           </div>
         </div>
       </div>

@@ -15,7 +15,7 @@ export function Badge({
 }: BadgeProps) {
   const variantClasses = {
     primary: 'bg-gradient-to-r from-brand-50 to-brand-100 text-brand-600',
-    accent: 'bg-accent-50 text-accent-600',
+    accent: 'bg-accent-50 text-accent-700',
     neutral: 'bg-neutral-100 text-neutral-700',
   }
 

@@ -488,7 +488,8 @@ const companyInfo = {
     availability: '24/7',
   },
   social: {
-    whatsapp: 'https://whatsapp.com/channel/0029VbByklp7oQhjSR9w482f',
+    whatsapp: 'https://wa.me/237655938501',
+    whatsappChannel: 'https://whatsapp.com/channel/0029VbByklp7oQhjSR9w482f',
     facebook: 'https://www.facebook.com/share/14cRYHeBKCY/',
     linkedin: 'https://www.linkedin.com/company/kobe-corporation/',
     instagram: 'https://www.instagram.com/kobecorporation?igsh=MWVyZWs0eGk3MnVwNA==',

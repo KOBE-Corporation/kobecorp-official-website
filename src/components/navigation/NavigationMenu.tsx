@@ -8,9 +8,18 @@ import { HEADER_SCROLL_OFFSET } from '../../constants/layout'
 interface NavigationMenuProps {
   items: NavItem[]
   className?: string
+  /** Mode sombre (sur Hero) ou clair */
+  tone?: 'light' | 'dark'
+  /** Section visible sur la page d’accueil */
+  activeSectionId?: string | null
 }
 
-export function NavigationMenu({ items, className = '' }: NavigationMenuProps) {
+export function NavigationMenu({
+  items,
+  className = '',
+  tone = 'light',
+  activeSectionId = null,
+}: NavigationMenuProps) {
   const { t } = useLanguage()
   const location = useLocation()
   const navigate = useNavigate()
@@ -96,6 +105,21 @@ export function NavigationMenu({ items, className = '' }: NavigationMenuProps) {
 
   // Détecter si c'est un layout vertical (footer)
   const isVertical = className.includes('flex-col')
+  const isDark = tone === 'dark'
+
+  const idleText = isDark
+    ? 'text-white/75 hover:bg-white/10 hover:text-white'
+    : 'text-neutral-700 hover:bg-neutral-50 hover:text-brand-500'
+  const activeText = isDark ? 'text-white font-semibold' : 'text-brand-500 font-semibold'
+  const chevronIdle = isDark
+    ? 'text-white/55 hover:bg-white/10 hover:text-white'
+    : 'text-neutral-500 hover:bg-neutral-50 hover:text-brand-500'
+  const underline = isDark ? 'bg-accent-400' : 'bg-brand-500'
+
+  const sectionMatchesItem = (item: NavItem) => {
+    if (!activeSectionId || !item.sections) return false
+    return item.sections.some((s) => s.anchor === activeSectionId)
+  }
 
   return (
     <nav className={`flex items-center gap-1 ${className}`}>
@@ -104,7 +128,7 @@ export function NavigationMenu({ items, className = '' }: NavigationMenuProps) {
         const isOpen = openDropdown === item.path
 
         if (hasSections) {
-          const isActive = location.pathname === item.path
+          const isActive = location.pathname === item.path || sectionMatchesItem(item)
           return (
             <div
               key={item.path}
@@ -116,24 +140,22 @@ export function NavigationMenu({ items, className = '' }: NavigationMenuProps) {
               <div className={`relative ${isVertical ? 'w-full' : 'inline-flex'} items-center`}>
                 <button
                   onClick={(e) => handleMainNavClick(e, item)}
-                  className={`relative ${isVertical ? 'flex-1 justify-start' : 'inline-flex'} flex items-center gap-1.5 ${isVertical ? 'rounded-lg px-3 py-2' : 'rounded-full px-4 py-2'} text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 ${
-                    isActive
-                      ? 'text-brand-500 font-semibold'
-                      : 'text-neutral-700 hover:bg-neutral-50 hover:text-brand-500'
+                  className={`relative ${isVertical ? 'flex-1 justify-start' : 'inline-flex'} flex items-center gap-0.5 ${isVertical ? 'rounded-lg px-3 py-2' : 'rounded-full px-2 py-1.5 whitespace-nowrap 2xl:gap-1 2xl:px-3 2xl:py-2'} text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 ${
+                    isActive ? activeText : idleText
                   }`}
                   aria-label={item.label}
                 >
                   {isActive && !isVertical && (
-                    <span className="absolute bottom-0 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-brand-500" />
+                    <span className={`absolute bottom-0 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full ${underline}`} />
                   )}
                   {isActive && isVertical && (
-                    <span className="absolute bottom-0 left-3 h-0.5 w-8 rounded-full bg-brand-500" />
+                    <span className={`absolute bottom-0 left-3 h-0.5 w-8 rounded-full ${underline}`} />
                   )}
                   {item.label}
                 </button>
                 <button
                   onClick={(e) => handleToggleSections(e, item)}
-                  className="rounded-full p-1.5 text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40"
+                  className={`rounded-full p-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 ${chevronIdle}`}
                   aria-label={`${item.label} - ${t('nav.showSections') || 'Show sections'}`}
                   aria-expanded={isOpen}
                   aria-haspopup="true"
@@ -187,19 +209,17 @@ export function NavigationMenu({ items, className = '' }: NavigationMenuProps) {
           <button
             key={item.path}
             onClick={() => navigate(item.path)}
-            className={`relative ${isVertical ? 'w-full text-left rounded-lg px-3 py-2' : 'rounded-full px-4 py-2'} text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-0 focus:border-0 ${
-              isActive
-                ? 'text-brand-500 font-semibold'
-                : 'text-neutral-700 hover:bg-neutral-50 hover:text-brand-500'
+            className={`relative ${isVertical ? 'w-full text-left rounded-lg px-3 py-2' : 'rounded-full px-2 py-1.5 whitespace-nowrap 2xl:px-3 2xl:py-2'} text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-0 focus:border-0 ${
+              isActive ? activeText : idleText
             }`}
             aria-label={item.label}
           >
             {item.label}
             {isActive && !isVertical && (
-              <span className="absolute bottom-0 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-brand-500" />
+              <span className={`absolute bottom-0 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full ${underline}`} />
             )}
             {isActive && isVertical && (
-              <span className="absolute bottom-0 left-3 h-0.5 w-8 rounded-full bg-brand-500" />
+              <span className={`absolute bottom-0 left-3 h-0.5 w-8 rounded-full ${underline}`} />
             )}
           </button>
         )

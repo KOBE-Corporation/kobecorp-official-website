@@ -22,22 +22,22 @@ function ProgramsPreview() {
       >
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-600">
-            {t('home.programs.title')}
+            {language === 'fr' ? 'Communauté' : 'Community'}
           </p>
           <h2 className="font-display text-3xl text-ink">
             {t('home.programs.title')}
           </h2>
-          <p className="text-neutral-600">
+          <p className="mt-1 max-w-xl text-neutral-600">
             {language === 'fr'
-              ? 'Opportunités pour freelances, étudiants et développeurs passionnés'
-              : 'Opportunities for freelancers, students and passionate developers'}
+              ? 'Freelances, étudiants, open source et networking — distinct de nos services clients'
+              : 'Freelancers, students, open source and networking — separate from client services'}
           </p>
         </div>
         <NavLink
           to={lp('/programmes')}
           className="group hidden items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-semibold text-neutral-700 shadow-subtle transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-600 hover:shadow-md md:inline-flex focus:outline-none"
         >
-          {language === 'fr' ? 'Voir tous les programmes' : 'View all programs'}
+          {language === 'fr' ? 'Découvrir l’écosystème' : 'Explore the ecosystem'}
           <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
         </NavLink>
       </div>

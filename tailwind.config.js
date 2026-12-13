@@ -11,30 +11,37 @@ export default {
         display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
-        // Bleu métallique du logo KOBE 2026
+        // Bleu électrique mascotte KOBE (validé 2026-12-10)
         brand: {
-          50: '#eef5ff',
-          100: '#d9e9ff',
-          200: '#b3d3ff',
-          300: '#7ab3ff',
-          400: '#3d8fff',
-          500: '#0b5cff', // Bleu principal logo
-          600: '#0847db',
-          700: '#0636ad',
-          800: '#05267a',
-          900: '#04184d',
+          50: '#eef6ff',
+          100: '#d6e9ff',
+          200: '#a8d0ff',
+          300: '#6aafff',
+          400: '#1FC3FB',
+          500: '#0071FC',
+          600: '#0048DC',
+          700: '#022D8F',
+          800: '#021f66',
+          900: '#01143f',
         },
-        // Or métallique (accent logo)
+        // Jaune mascotte — accent rare
         accent: {
-          50: '#fbf7e8',
-          100: '#f5ebc4',
-          200: '#ead78a',
-          300: '#dfc04f',
-          400: '#d4af37',
-          500: '#c9a227', // Or principal
-          600: '#a8841c',
-          700: '#866616',
+          50: '#fff8e0',
+          100: '#ffefb3',
+          200: '#ffe27a',
+          300: '#FDCF02',
+          400: '#FDC002',
+          500: '#FDC002',
+          600: '#F6A002',
+          700: '#8A6A00',
         },
+        night: {
+          bg: '#050914',
+          surface: '#0D1B30',
+          text: '#F3F6FA',
+          muted: '#AAB8CA',
+        },
+        glow: '#1FC3FB',
         // Gris neutre épuré (raffiné)
         neutral: {
           50: '#fafafa',

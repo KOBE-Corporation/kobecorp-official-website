@@ -12,6 +12,9 @@ export const BRAND_LOGO_NBG_PATH = '/logo/nbg.png'
 /** Favicon navigateur (dérivé du logo full) */
 export const BRAND_FAVICON_PATH = '/favicon.png'
 
+/** Mascotte abeille officielle — Hero et moments de marque */
+export const BRAND_MASCOT_PATH = '/assets/brand/kobe-bee-mascot-original.png'
+
 /** Alias UI / schema : logo officiel avec fond */
 export const BRAND_IMAGE_PATH = BRAND_LOGO_FULL_PATH
 export const BRAND_IMAGE_URL = `https://www.kobecorporation.com${BRAND_LOGO_FULL_PATH}`

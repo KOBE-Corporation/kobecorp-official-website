@@ -12,7 +12,11 @@ import {
   PhoneIcon,
   EnvelopeIcon,
   MapPinIcon,
+  ChatBubbleLeftRightIcon,
 } from '@heroicons/react/24/outline'
+import { buildWhatsAppChatUrl } from '../utils/whatsapp'
+
+const OFFICIAL_PHONE = '+237-655-938-501'
 
 // Informations de l'entreprise
 export const companyInfo = {
@@ -20,6 +24,7 @@ export const companyInfo = {
   founder: 'Ben Djibril',
   year: '2025',
   slogan: 'Build Your Own Legacy',
+  sloganFr: 'Nous bâtissons votre héritage numérique',
   address: {
     street: 'Carrefour Belle Mère',
     city: 'Yaoundé',
@@ -28,12 +33,15 @@ export const companyInfo = {
     full: 'Carrefour Belle Mère, Yaoundé, Cameroun',
   },
   contact: {
-    phone: '+237-655-938-501',
+    phone: OFFICIAL_PHONE,
     email: 'contact@kobecorporation.com',
     availability: '24/7',
   },
   social: {
-    whatsapp: 'https://whatsapp.com/channel/0029VbByklp7oQhjSR9w482f',
+    /** Chat direct 1:1 — toujours dérivé du téléphone officiel */
+    whatsapp: buildWhatsAppChatUrl(OFFICIAL_PHONE),
+    /** Canal d’annonces (diffusion) — pas un chat */
+    whatsappChannel: 'https://whatsapp.com/channel/0029VbByklp7oQhjSR9w482f',
     facebook: 'https://www.facebook.com/share/14cRYHeBKCY/',
     linkedin: 'https://www.linkedin.com/company/kobe-corporation/',
     instagram: 'https://www.instagram.com/kobecorporation?igsh=MWVyZWs0eGk3MnVwNA==',
@@ -117,25 +125,25 @@ export const programmes = [
     icon: <BriefcaseIcon className="h-6 w-6 text-brand-500" />,
     title: 'Freelances',
     titleEn: 'Freelances',
-    slogan: 'Facture tes clients sans créer ta boîte',
-    sloganEn: 'Invoice your clients without creating your company',
-    description: 'KOBE Corporation vous offre un cadre légal complet pour exercer votre activité freelance en toute sérénité. Nous gérons tous les aspects administratifs pendant que vous vous concentrez sur ce que vous faites de mieux : coder.',
-    descriptionEn: 'KOBE Corporation provides you with a complete legal framework to carry out your freelance activity with peace of mind. We handle all administrative aspects while you focus on what you do best: coding.',
+    slogan: 'Facture et admin, sans t’éparpiller',
+    sloganEn: 'Invoicing and admin, without the scatter',
+    description: 'KOBE Corporation vous accompagne avec un cadre administratif structuré pour exercer en freelance plus sereinement. Vous codez ; on clarifie le reste.',
+    descriptionEn: 'KOBE Corporation supports you with a structured administrative framework so you can freelance with more peace of mind. You code; we help clarify the rest.',
     features: [
-      'Cadre légal complet',
-      'Génération automatique de contrats',
-      'Facturation professionnelle',
+      'Cadre administratif structuré',
+      'Modèles de contrats',
+      'Facturation simplifiée',
       'Gestion administrative',
-      'Accompagnement fiscal',
-      'Assurance professionnelle',
+      'Accompagnement fiscal de base',
+      'Mise en relation projets',
     ],
     featuresEn: [
-      'Complete legal framework',
-      'Automatic contract generation',
-      'Professional invoicing',
+      'Structured administrative framework',
+      'Contract templates',
+      'Simplified invoicing',
       'Administrative management',
-      'Tax support',
-      'Professional insurance',
+      'Basic tax guidance',
+      'Project introductions',
     ],
   },
   {
@@ -143,13 +151,13 @@ export const programmes = [
     icon: <AcademicCapIcon className="h-6 w-6 text-brand-500" />,
     title: 'Étudiants',
     titleEn: 'Students',
-    slogan: 'Des stages sur des VRAIS projets',
-    sloganEn: 'Internships on REAL projects',
-    description: 'Oubliez les stages où vous faites des photocopies ou du café. Chez KOBE Corporation, vous travaillez sur de vrais projets qui partent en production. Chaque ligne de code que vous écrivez compte et impacte de vraies entreprises.',
-    descriptionEn: 'Forget internships where you make photocopies or coffee. At KOBE Corporation, you work on real projects that go into production. Every line of code you write counts and impacts real businesses.',
+    slogan: 'Des stages sur des projets concrets',
+    sloganEn: 'Internships on concrete projects',
+    description: 'Chez KOBE Corporation, les stages portent sur des projets concrets. Vous contribuez à du code utile, avec mentorat, pour enrichir votre parcours.',
+    descriptionEn: 'At KOBE Corporation, internships focus on concrete projects. You contribute useful code, with mentoring, to strengthen your path.',
     features: [
-      'Projets réels en production',
-      'Mentor dédié expérimenté',
+      'Projets concrets',
+      'Mentorat dédié',
       'Code review réguliers',
       'Portfolio professionnel',
       'Certification de compétences',
@@ -275,24 +283,31 @@ export const process = [
 // Informations de contact pour le footer
 export const contactInfo = [
   {
-    icon: <MapPinIcon className="h-5 w-5 text-brand-500" />,
+    icon: <MapPinIcon className="h-5 w-5" />,
     label: 'Adresse',
     labelEn: 'Address',
     value: companyInfo.address.full,
     link: null,
   },
   {
-    icon: <PhoneIcon className="h-5 w-5 text-brand-500" />,
+    icon: <PhoneIcon className="h-5 w-5" />,
     label: 'Téléphone',
     labelEn: 'Phone',
     value: companyInfo.contact.phone,
     link: `tel:${companyInfo.contact.phone}`,
   },
   {
-    icon: <EnvelopeIcon className="h-5 w-5 text-brand-500" />,
+    icon: <EnvelopeIcon className="h-5 w-5" />,
     label: 'Email',
     labelEn: 'Email',
     value: companyInfo.contact.email,
     link: `mailto:${companyInfo.contact.email}`,
+  },
+  {
+    icon: <ChatBubbleLeftRightIcon className="h-5 w-5" />,
+    label: 'WhatsApp',
+    labelEn: 'WhatsApp',
+    value: companyInfo.contact.phone,
+    link: companyInfo.social.whatsapp,
   },
 ]

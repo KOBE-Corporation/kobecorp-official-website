@@ -8,7 +8,7 @@ export const translations = {
     nav: {
       home: 'Accueil',
       services: 'Services',
-      programs: 'Programmes',
+      programs: 'Écosystème',
       about: 'À propos',
       portfolio: 'Portfolio',
       contact: 'Contact',
@@ -19,7 +19,7 @@ export const translations = {
       sections: {
         home: 'Accueil',
         services: 'Services',
-        programs: 'Programmes',
+        programs: 'Écosystème',
         missions: 'Missions',
         process: 'Processus',
         contact: 'Contact',
@@ -40,15 +40,15 @@ export const translations = {
     // Home Page
     home: {
       hero: {
-        title: 'Construisez Votre Propre Héritage Numérique',
-        subtitle: 'KOBE Corporation - Votre partenaire technologique pour transformer vos idées en solutions logicielles innovantes',
-        description: 'Depuis 2025, nous développons des logiciels sur mesure pour les individus, PME et grandes entreprises. Nous hébergeons vos applications et accompagnons votre croissance digitale.',
+        title: 'Nous bâtissons votre héritage numérique',
+        subtitle: 'KOBE Corporation conçoit, héberge et fait évoluer vos logiciels sur mesure',
+        description: 'Pour indépendants, PME et organisations : un accompagnement clair, de la première idée jusqu’à la mise en ligne — et après.',
         cta1: 'Découvrir nos services',
-        cta2: 'Nous contacter',
+        cta2: 'Parler de votre projet',
       },
       mission: {
         title: 'Notre mission',
-        text: 'Nous créons des expériences et des opérations qui mettent vos équipes et vos clients au centre. Notre approche holistique combine stratégie, design et technologies pour livrer des résultats mesurables.',
+        text: 'Concevoir et faire vivre des logiciels utiles : clairs pour vos équipes, solides en production, et évolutifs avec votre activité.',
       },
       missions: {
         eyebrow: 'Engagement',
@@ -97,7 +97,7 @@ export const translations = {
         },
       },
       programs: {
-        title: 'Nos Programmes',
+        title: 'Notre écosystème',
         freelance: 'Freelances',
         students: 'Étudiants',
         openSource: 'Open Source',
@@ -127,7 +127,7 @@ export const translations = {
       redirectCta: 'En savoir plus sur les offres',
       included: 'Ce qui est inclus',
       perMonth: 'mois (Hors Taxes)',
-      annualPayment: 'Paiement Annuel',
+      annualPayment: 'Prix de référence',
       goodDealLabel: 'Bon plan',
       plans: {
         pro: 'Pro',
@@ -171,13 +171,13 @@ export const translations = {
     },
     // Footer
     footer: {
-      slogan: 'Build Your Own Legacy',
-      description: 'KOBE Corporation - Votre partenaire technologique pour transformer vos idées en solutions logicielles innovantes.',
+      slogan: 'Nous bâtissons votre héritage numérique',
+      description: 'KOBE Corporation — Build Your Own Legacy. Conception, hébergement et accompagnement pour vos solutions numériques.',
       quickLinks: 'Liens rapides',
-      programs: 'Programmes',
+      programs: 'Écosystème',
       followUs: 'Suivez-nous',
       available247: 'Disponible 24/7',
-      copyright: '© 2025 KOBE Corporation. Tous droits réservés.',
+      copyright: '© {year} KOBE Corporation. Tous droits réservés.',
       legal: {
         privacy: 'Politique de confidentialité',
         terms: 'Mentions légales',
@@ -190,7 +190,7 @@ export const translations = {
     nav: {
       home: 'Home',
       services: 'Services',
-      programs: 'Programs',
+      programs: 'Ecosystem',
       about: 'About',
       portfolio: 'Portfolio',
       contact: 'Contact',
@@ -201,7 +201,7 @@ export const translations = {
       sections: {
         home: 'Home',
         services: 'Services',
-        programs: 'Programs',
+        programs: 'Ecosystem',
         missions: 'Missions',
         process: 'Process',
         contact: 'Contact',
@@ -223,14 +223,14 @@ export const translations = {
     home: {
       hero: {
         title: 'Build Your Own Legacy',
-        subtitle: 'KOBE Corporation - Your technology partner to transform ideas into innovative software solutions',
-        description: 'Since 2025, we develop custom software for individuals, SMEs and large enterprises. We host your applications and support your digital growth.',
+        subtitle: 'KOBE Corporation designs, hosts, and grows your custom software',
+        description: 'For independents, SMEs, and organizations: clear support from the first idea through launch — and beyond.',
         cta1: 'Discover our services',
-        cta2: 'Contact us',
+        cta2: 'Talk about your project',
       },
       mission: {
         title: 'Our Mission',
-        text: 'We create experiences and operations that put your teams and clients at the center. Our holistic approach combines strategy, design and technology to deliver measurable results.',
+        text: 'Design and sustain useful software: clear for your teams, solid in production, and ready to grow with your business.',
       },
       missions: {
         eyebrow: 'Commitment',
@@ -279,7 +279,7 @@ export const translations = {
         },
       },
       programs: {
-        title: 'Our Programs',
+        title: 'Our ecosystem',
         freelance: 'Freelances',
         students: 'Students',
         openSource: 'Open Source',
@@ -309,7 +309,7 @@ export const translations = {
       redirectCta: 'See full pricing details',
       included: 'What\'s included',
       perMonth: 'month (Excl. tax)',
-      annualPayment: 'Annual Payment',
+      annualPayment: 'Reference price',
       goodDealLabel: 'Good Deal',
       plans: {
         pro: 'Pro',
@@ -354,12 +354,12 @@ export const translations = {
     // Footer
     footer: {
       slogan: 'Build Your Own Legacy',
-      description: 'KOBE Corporation - Your technology partner to transform ideas into innovative software solutions.',
+      description: 'KOBE Corporation — Build Your Own Legacy. Design, hosting and support for your digital solutions.',
       quickLinks: 'Quick Links',
-      programs: 'Programs',
+      programs: 'Ecosystem',
       followUs: 'Follow Us',
       available247: 'Available 24/7',
-      copyright: '© 2025 KOBE Corporation. All rights reserved.',
+      copyright: '© {year} KOBE Corporation. All rights reserved.',
       legal: {
         privacy: 'Privacy policy',
         terms: 'Legal notices',

@@ -17,11 +17,33 @@ body {
   margin: 0;
   min-height: 100vh;
   background: #ffffff;
+  overflow-x: hidden;
+}
+
+.hero-cta-secondary,
+.hero-cta-secondary:hover {
+  color: #F3F6FA !important;
 }
 
 #root {
   min-height: 100vh;
 }
+
+/* Tokens hybride — garantis même si le serveur Vite n’a pas rechargé tailwind.config.js */
+.bg-night-bg { background-color: #050914; }
+.bg-night-surface { background-color: #0D1B30; }
+.text-night-text { color: #F3F6FA; }
+.text-night-muted { color: #AAB8CA; }
+.text-night-muted\/90 { color: rgba(170, 184, 202, 0.9); }
+.bg-brand-500 { background-color: #0071FC; }
+.hover\:bg-brand-600:hover { background-color: #0048DC; }
+.text-brand-500 { color: #0071FC; }
+.text-brand-400 { color: #1FC3FB; }
+.text-brand-600 { color: #0048DC; }
+.bg-accent-400\/10 { background-color: rgba(253, 192, 2, 0.1); }
+.text-accent-300 { color: #FDCF02; }
+.text-accent-400 { color: #FDC002; }
+.border-accent-400\/30 { border-color: rgba(253, 192, 2, 0.3); }
 
 /* Cards épurées - Utiliser les classes Tailwind shadow-card et shadow-card-hover */
 
@@ -105,7 +127,7 @@ a,
 
 /* Focus visible amélioré - Retiré pour les boutons de navigation */
 *:focus-visible {
-  outline: 2px solid rgba(59, 130, 246, 0.5);
+  outline: 2px solid rgba(0, 113, 252, 0.55);
   outline-offset: 2px;
   border-radius: 0.25rem;
 }
@@ -245,7 +267,7 @@ nav [role="button"] {
 nav button:focus-visible,
 nav a:focus-visible,
 nav [role="button"]:focus-visible {
-  outline: 2px solid rgba(11, 92, 255, 0.45) !important;
+  outline: 2px solid rgba(0, 113, 252, 0.5) !important;
   outline-offset: 2px !important;
   box-shadow: none !important;
 }
@@ -254,6 +276,118 @@ nav [role="button"]:focus-visible {
 .animate-fadeInUp,
 .animate-slideInLeft {
   will-change: transform, opacity;
+}
+
+@keyframes hex-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.035); }
+}
+
+@keyframes hex-spark {
+  0%, 100% { opacity: 0.25; transform: scale(0.7); }
+  45% { opacity: 1; transform: scale(1.25); }
+  70% { opacity: 0.45; transform: scale(0.9); }
+}
+
+@keyframes hex-particle-drift {
+  0%, 100% { opacity: 0.2; transform: translateY(0); }
+  50% { opacity: 0.75; transform: translateY(-1.2px); }
+}
+
+@keyframes hex-energy-flow {
+  0% { stroke-dashoffset: 28; opacity: 0.35; }
+  50% { opacity: 0.85; }
+  100% { stroke-dashoffset: 0; opacity: 0.4; }
+}
+
+.hex-cell {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.hex-cell-pulse {
+  animation: hex-pulse 6.5s ease-in-out infinite;
+}
+
+.hex-spark {
+  animation: hex-spark 4.8s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.hex-particle {
+  animation: hex-particle-drift 5.5s ease-in-out infinite;
+}
+
+.hex-energy-path {
+  stroke-dasharray: 18 22;
+  animation: hex-energy-flow 10s ease-in-out infinite;
+}
+
+.hex-energy-path-delayed {
+  animation-delay: 2.2s;
+  animation-duration: 12s;
+}
+
+.hex-field {
+  opacity: 0.9;
+}
+
+/* Hero : réseau visible à droite, fondu vers la zone texte */
+.hero-hex-field {
+  opacity: 0.88;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 32%,
+    rgba(0, 0, 0, 0.25) 48%,
+    rgba(0, 0, 0, 0.75) 62%,
+    #000 78%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 32%,
+    rgba(0, 0, 0, 0.25) 48%,
+    rgba(0, 0, 0, 0.75) 62%,
+    #000 78%
+  );
+}
+
+.footer-hex-field {
+  opacity: 0.55;
+}
+
+@media (max-width: 767px) {
+  .hex-field {
+    opacity: 0.5;
+  }
+
+  .hero-hex-field {
+    opacity: 0.42;
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.2) 35%,
+      rgba(0, 0, 0, 0.55) 58%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.2) 35%,
+      rgba(0, 0, 0, 0.55) 58%,
+      #000 100%
+    );
+  }
+
+  .hex-energy {
+    opacity: 0.35;
+  }
+
+  .footer-hex-field {
+    opacity: 0.4;
+  }
 }
 
 /* Respecter prefers-reduced-motion pour l'accessibilité */
@@ -274,7 +408,11 @@ nav [role="button"]:focus-visible {
   .animate-float-shape,
   .animate-rotate-slow,
   .animate-pulse-border,
-  .animate-float-gentle {
+  .animate-float-gentle,
+  .hex-cell-pulse,
+  .hex-spark,
+  .hex-particle,
+  .hex-energy-path {
     animation: none !important;
   }
 }
@@ -377,6 +515,10 @@ nav [role="button"]:focus-visible {
 .low-perf-mode .animate-rotate-slow,
 .low-perf-mode .animate-pulse-border,
 .low-perf-mode .animate-float-gentle,
+.low-perf-mode .hex-cell-pulse,
+.low-perf-mode .hex-spark,
+.low-perf-mode .hex-particle,
+.low-perf-mode .hex-energy-path,
 .low-perf-mode .animate-gradient-shift,
 .low-perf-mode .animate-pulse-soft,
 .low-perf-mode .animate-spin {

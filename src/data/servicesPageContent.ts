@@ -77,18 +77,18 @@ export function getServiceDetails(language: 'fr' | 'en'): ServiceDetail[] {
         {
           subtitle: language === 'fr' ? 'Pour les Grandes Entreprises' : 'For Large Enterprises',
           content: language === 'fr'
-            ? "Architectures complexes, intégrations système, applications d'entreprise scalables et sécurisées. Support dédié et SLA garantis pour vos opérations critiques."
-            : 'Complex architectures, system integrations, scalable and secure enterprise applications. Dedicated support and guaranteed SLA for your critical operations.',
+            ? "Architectures complexes, intégrations système, applications d'entreprise évolutives et sécurisées. Support dédié et engagements de service définis au contrat."
+            : 'Complex architectures, system integrations, scalable and secure enterprise applications. Dedicated support and service commitments defined in the contract.',
           icon: createElement(ShieldCheckIcon, { className: 'h-5 w-5 text-brand-500' }),
         },
       ],
       guarantees: [
-        language === 'fr' ? 'Code review systématique' : 'Systematic code review',
-        language === 'fr' ? 'Tests automatisés (90%+ coverage)' : 'Automated tests (90%+ coverage)',
-        language === 'fr' ? 'Documentation complète' : 'Complete documentation',
-        language === 'fr' ? 'Support post-lancement 6 mois' : '6 months post-launch support',
-        language === 'fr' ? 'Formation des équipes' : 'Team training',
-        language === 'fr' ? 'Garantie de performance' : 'Performance guarantee',
+        language === 'fr' ? 'Revue de code systématique' : 'Systematic code review',
+        language === 'fr' ? 'Tests automatisés sur les livraisons clés' : 'Automated tests on key deliveries',
+        language === 'fr' ? 'Documentation de projet livrée' : 'Project documentation delivered',
+        language === 'fr' ? 'Support post-lancement inclus (durée au contrat)' : 'Post-launch support included (duration in contract)',
+        language === 'fr' ? 'Formation des équipes utilisatrices' : 'End-user team training',
+        language === 'fr' ? 'Objectifs de performance définis ensemble' : 'Performance goals defined together',
       ],
     },
     {
@@ -96,17 +96,17 @@ export function getServiceDetails(language: 'fr' | 'en'): ServiceDetail[] {
       icon: createElement(ServerIcon, { className: 'h-8 w-8 text-brand-500' }),
       title: language === 'fr' ? 'Hébergement & Infrastructure Cloud' : 'Hosting & Cloud Infrastructure',
       description: language === 'fr'
-        ? "Infrastructure cloud sécurisée et performante pour vos applications. Disponibilité garantie 99.9%, monitoring 24/7 et support technique réactif pour votre tranquillité d'esprit."
-        : 'Secure and performant cloud infrastructure for your applications. 99.9% guaranteed availability, 24/7 monitoring and reactive technical support for your peace of mind.',
+        ? "Infrastructure cloud sécurisée pour vos applications : monitoring, sauvegardes et support technique réactif, avec des objectifs de disponibilité fixés au contrat."
+        : 'Secure cloud infrastructure for your applications: monitoring, backups and responsive technical support, with availability targets set in the contract.',
       features: [
         language === 'fr' ? 'Hébergement sécurisé avec SSL/TLS' : 'Secure hosting with SSL/TLS',
         language === 'fr' ? 'Sauvegardes automatiques quotidiennes' : 'Daily automatic backups',
-        language === 'fr' ? 'Monitoring 24/7 avec alertes proactives' : '24/7 monitoring with proactive alerts',
-        language === 'fr' ? 'Scalabilité automatique selon la charge' : 'Automatic scalability based on load',
-        language === 'fr' ? 'Support technique dédié (réponse < 2h)' : 'Dedicated technical support (response < 2h)',
-        language === 'fr' ? 'Disponibilité garantie 99.9% (SLA)' : '99.9% uptime guarantee (SLA)',
-        language === 'fr' ? 'CDN global pour performances optimales' : 'Global CDN for optimal performance',
-        language === 'fr' ? 'Conformité RGPD et sécurité renforcée' : 'GDPR compliance and enhanced security',
+        language === 'fr' ? 'Monitoring avec alertes proactives' : 'Monitoring with proactive alerts',
+        language === 'fr' ? 'Scalabilité selon la charge' : 'Scalability based on load',
+        language === 'fr' ? 'Support technique dédié en heures ouvrables' : 'Dedicated technical support during business hours',
+        language === 'fr' ? 'Objectifs de disponibilité au contrat (SLA)' : 'Availability targets in contract (SLA)',
+        language === 'fr' ? 'CDN disponible selon le forfait' : 'CDN available depending on plan',
+        language === 'fr' ? 'Bonnes pratiques sécurité et conformité' : 'Security best practices and compliance',
       ],
       plans: [
         {
@@ -122,7 +122,7 @@ export function getServiceDetails(language: 'fr' | 'en'): ServiceDetail[] {
         {
           name: 'Enterprise',
           desc: language === 'fr' ? 'Pour grandes structures' : 'For large organizations',
-          features: ['Unlimited storage', 'Unlimited bandwidth', '24/7 dedicated support'],
+          features: ['Unlimited storage', 'Unlimited bandwidth', 'Dedicated support'],
         },
         {
           name: 'Custom',
@@ -131,9 +131,9 @@ export function getServiceDetails(language: 'fr' | 'en'): ServiceDetail[] {
         },
       ],
       guarantees: [
-        language === 'fr' ? 'SLA 99.9% garanti' : '99.9% SLA guaranteed',
-        language === 'fr' ? 'Support 24/7/365' : '24/7/365 support',
-        language === 'fr' ? 'Migration gratuite' : 'Free migration',
+        language === 'fr' ? 'SLA adapté à votre offre' : 'SLA tailored to your plan',
+        language === 'fr' ? 'Canaux de support réactifs' : 'Responsive support channels',
+        language === 'fr' ? 'Aide à la migration' : 'Migration assistance',
         language === 'fr' ? 'Sauvegardes incluses' : 'Backups included',
       ],
     },
@@ -142,8 +142,8 @@ export function getServiceDetails(language: 'fr' | 'en'): ServiceDetail[] {
       icon: createElement(ChartBarIcon, { className: 'h-8 w-8 text-brand-500' }),
       title: language === 'fr' ? 'Consultation Technique & Audit IT' : 'Technical Consultation & IT Audit',
       description: language === 'fr'
-        ? 'Audit complet de votre infrastructure, analyse de vos besoins et recommandations stratégiques pour optimiser vos performances et réduire vos coûts. Expertise reconnue et approche méthodique.'
-        : 'Complete audit of your infrastructure, analysis of your needs and strategic recommendations to optimize your performance and reduce costs. Recognized expertise and methodical approach.',
+        ? 'Audit de votre infrastructure, analyse de vos besoins et recommandations pour optimiser performances et coûts. Approche méthodique, livrables clairs.'
+        : 'Infrastructure audit, needs analysis and recommendations to optimize performance and costs. Methodical approach, clear deliverables.',
       services: [
         language === 'fr' ? 'Audit complet de votre infrastructure existante' : 'Complete audit of existing infrastructure',
         language === 'fr' ? 'Analyse des besoins et recommandations stratégiques' : 'Needs analysis and strategic recommendations',
@@ -155,16 +155,16 @@ export function getServiceDetails(language: 'fr' | 'en'): ServiceDetail[] {
         language === 'fr' ? "Recommandations d'outils et technologies" : 'Tools and technology recommendations',
       ],
       deliverables: [
-        language === 'fr' ? "Rapport d'audit détaillé (50+ pages)" : 'Detailed audit report (50+ pages)',
+        language === 'fr' ? "Rapport d'audit détaillé" : 'Detailed audit report',
         language === 'fr' ? 'Roadmap priorisée avec budget' : 'Prioritized roadmap with budget',
         language === 'fr' ? 'Présentation executive summary' : 'Executive summary presentation',
         language === 'fr' ? "Plan d'action immédiat" : 'Immediate action plan',
       ],
       guarantees: [
-        language === 'fr' ? 'Audit en 2-3 semaines' : 'Audit in 2-3 weeks',
-        language === 'fr' ? 'Expertise certifiée' : 'Certified expertise',
+        language === 'fr' ? 'Délai d’audit cadré dès le brief' : 'Audit timeline set from the brief',
+        language === 'fr' ? 'Expertise terrain documentée' : 'Documented field expertise',
         language === 'fr' ? 'Recommandations actionnables' : 'Actionable recommendations',
-        language === 'fr' ? 'Suivi post-audit inclus' : 'Post-audit follow-up included',
+        language === 'fr' ? 'Point de suivi post-audit' : 'Post-audit follow-up session',
       ],
     },
     {
@@ -172,8 +172,8 @@ export function getServiceDetails(language: 'fr' | 'en'): ServiceDetail[] {
       icon: createElement(AcademicCapIcon, { className: 'h-8 w-8 text-brand-500' }),
       title: language === 'fr' ? 'Formation Professionnelle & Bootcamps' : 'Professional Training & Bootcamps',
       description: language === 'fr'
-        ? 'Programmes de formation intensifs et certifiants pour développer les compétences techniques de vos équipes. Approche pratique avec projets réels et mentorat personnalisé.'
-        : "Intensive and certifying training programs to develop your teams' technical skills. Practical approach with real projects and personalized mentoring.",
+        ? 'Programmes de formation intensifs pour développer les compétences techniques de vos équipes. Approche pratique avec projets concrets et mentorat personnalisé.'
+        : "Intensive training programs to develop your teams' technical skills. Practical approach with concrete projects and personalized mentoring.",
       programs: [
         language === 'fr' ? 'Développement Web Full-Stack' : 'Full-Stack Web Development',
         language === 'fr' ? 'Développement Mobile (React Native, Flutter)' : 'Mobile Development (React Native, Flutter)',
@@ -190,10 +190,10 @@ export function getServiceDetails(language: 'fr' | 'en'): ServiceDetail[] {
         language === 'fr' ? 'Workshops et masterclasses' : 'Workshops and masterclasses',
       ],
       guarantees: [
-        language === 'fr' ? 'Certification reconnue' : 'Recognized certification',
-        language === 'fr' ? 'Projets réels en portfolio' : 'Real projects in portfolio',
-        language === 'fr' ? 'Support post-formation 3 mois' : '3 months post-training support',
-        language === 'fr' ? 'Garantie emploi ou remboursement' : 'Job guarantee or refund',
+        language === 'fr' ? 'Attestation de formation délivrée' : 'Training certificate issued',
+        language === 'fr' ? 'Projets concrets pour le portfolio' : 'Concrete projects for your portfolio',
+        language === 'fr' ? 'Suivi post-formation inclus' : 'Post-training follow-up included',
+        language === 'fr' ? 'Accompagnement vers l’emploi' : 'Career support toward employment',
       ],
     },
   ]

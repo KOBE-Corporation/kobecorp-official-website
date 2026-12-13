@@ -15,8 +15,8 @@ export function getContactFaqs(language: 'fr' | 'en'): FAQEntry[] {
         ? 'Quel est votre délai de réponse ?'
         : 'What is your response time?',
       answer: language === 'fr'
-        ? 'Nous répondons généralement sous 24 heures maximum, même les weekends. Pour les urgences, nous avons un support 24/7 disponible.'
-        : 'We usually respond within 24 hours maximum, even on weekends. For emergencies, we have 24/7 support available.',
+        ? 'Nous répondons généralement sous 24 heures. Pour les demandes urgentes, indiquez-le dans votre message : nous priorisons le suivi.'
+        : 'We usually respond within 24 hours. For urgent requests, say so in your message — we prioritize follow-up.',
     },
     {
       question: language === 'fr'
@@ -47,8 +47,8 @@ export function getContactFaqs(language: 'fr' | 'en'): FAQEntry[] {
         ? 'Quelle est votre garantie sur les projets ?'
         : 'What is your guarantee on projects?',
       answer: language === 'fr'
-        ? 'Nous garantissons la qualité de notre code avec des tests automatisés (90%+ coverage), code review systématique et documentation complète. Nous offrons également 6 mois de support post-lancement inclus.'
-        : 'We guarantee the quality of our code with automated tests (90%+ coverage), systematic code review and complete documentation. We also offer 6 months of post-launch support included.',
+        ? 'Nous nous engageons sur une revue de code systématique, des tests automatisés sur les livraisons clés et une documentation complète. Un support post-lancement est inclus ; sa durée est définie au contrat.'
+        : 'We commit to systematic code review, automated tests on key deliveries, and complete documentation. Post-launch support is included; its duration is defined in the contract.',
     },
     {
       question: language === 'fr'

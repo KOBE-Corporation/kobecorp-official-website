@@ -5,6 +5,7 @@ import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import CookieConsent from './components/CookieConsent'
+import AnalyticsConsent from './components/AnalyticsConsent'
 import { PageLoader } from './components/PageLoader'
 import { useNavigation } from './contexts/NavigationContext'
 import { getPreferredLocale, isSupportedLocale, localizePath } from './utils/locale'
@@ -170,6 +171,7 @@ function AppContent() {
       </main>
       <Footer />
       <CookieConsent />
+      <AnalyticsConsent />
     </div>
   )
 }

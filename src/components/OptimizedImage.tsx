@@ -59,7 +59,7 @@ export function OptimizedImage({
     }
   }, [src, priority])
 
-  const imgClassName = `${className} ${!isLoaded && !error ? 'opacity-0 bg-neutral-100' : 'opacity-100'} transition-opacity duration-300`
+  const imgClassName = `${className} ${!isLoaded && !error ? 'opacity-0 bg-transparent' : 'opacity-100'} transition-opacity duration-300`
 
   const image = (
     <img

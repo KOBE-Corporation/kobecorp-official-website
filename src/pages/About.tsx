@@ -328,18 +328,18 @@ function About() {
       />
     <div className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 md:pb-20 lg:px-8">
       <PageHero
-        badge={language === 'fr' ? 'À Propos de Nous' : 'About Us'}
+        badge={language === 'fr' ? 'KOBE Corporation' : 'KOBE Corporation'}
         badgeIcon={<SparklesIcon className="h-4 w-4 animate-pulse" />}
         title={language === 'fr' ? 'Notre Histoire' : 'Our Story'}
         subtitle={
           language === 'fr'
-            ? 'Découvrez l\'histoire, les valeurs et la vision qui guident KOBE Corporation dans sa mission de transformation technologique et d\'innovation.'
-            : 'Discover the story, values and vision that guide KOBE Corporation in its mission of technological transformation and innovation.'
+            ? 'Fondée en 2025 à Yaoundé par Ben Djibril — Build Your Own Legacy.'
+            : 'Founded in 2025 in Yaoundé by Ben Djibril — Build Your Own Legacy.'
         }
         description={
           language === 'fr'
-            ? 'Nous sommes une entreprise passionnée par l\'excellence technologique et l\'accompagnement humain. Depuis notre création, nous nous engageons à créer des solutions qui transforment les entreprises et enrichissent les carrières des développeurs. Notre approche holistique combine expertise technique, vision stratégique et valeurs humaines pour livrer des résultats exceptionnels.'
-            : 'We are a company passionate about technological excellence and human support. Since our creation, we have been committed to creating solutions that transform businesses and enrich developers\' careers. Our holistic approach combines technical expertise, strategic vision and human values to deliver exceptional results.'
+            ? 'Nous concevons des logiciels sur mesure, hébergeons vos applications et accompagnons les talents tech. Technique solide, communication claire, et une vision long terme pour votre héritage numérique.'
+            : 'We design custom software, host your applications and support tech talent. Solid engineering, clear communication, and a long-term vision for your digital legacy.'
         }
       />
 
@@ -354,10 +354,9 @@ function About() {
             
             {/* Ligne animée qui se remplit */}
             <div 
-              className="absolute top-0 left-0 w-full transition-all duration-2000"
+              className="absolute top-0 left-0 w-full bg-brand-500 transition-all duration-2000"
               style={{
                 height: historyVisible ? '100%' : '0%',
-                backgroundColor: '#0b5cff', // bg-brand-500
                 transitionDelay: '300ms',
               }}
             />
@@ -546,11 +545,11 @@ function About() {
             },
             {
               icon: <ShieldCheckIcon className="h-6 w-6 text-brand-500" />,
-              title: language === 'fr' ? 'Disponibilité Totale' : 'Total Availability',
+              title: language === 'fr' ? 'Disponibilité & Réactivité' : 'Availability & Responsiveness',
               text:
                 language === 'fr'
-                  ? 'Support 24/7 avec réactivité garantie'
-                  : '24/7 support with guaranteed responsiveness',
+                  ? 'Canaux de contact ouverts et suivi réactif sur vos demandes'
+                  : 'Open contact channels and responsive follow-up on your requests',
             },
             {
               icon: <SparklesIcon className="h-6 w-6 text-brand-500" />,
@@ -627,31 +626,31 @@ function About() {
           {[
             {
               icon: <ShieldCheckIcon className="h-8 w-8 text-brand-500" />,
-              title: language === 'fr' ? 'Garantie Qualité' : 'Quality Guarantee',
+              title: language === 'fr' ? 'Engagement Qualité' : 'Quality Commitment',
               description: language === 'fr'
-                ? 'Code review systématique, tests automatisés (90%+ coverage) et documentation complète pour chaque projet.'
-                : 'Systematic code review, automated tests (90%+ coverage) and complete documentation for each project.',
+                ? 'Revue de code systématique, tests automatisés sur les livraisons clés et documentation livrée avec chaque projet.'
+                : 'Systematic code review, automated tests on key deliveries, and documentation delivered with every project.',
             },
             {
               icon: <ClockIcon className="h-8 w-8 text-brand-500" />,
               title: language === 'fr' ? 'Respect des Délais' : 'Deadline Respect',
               description: language === 'fr'
-                ? 'Engagement ferme sur les délais convenus avec communication proactive en cas de changement.'
-                : 'Firm commitment on agreed deadlines with proactive communication in case of changes.',
+                ? 'Engagement sur les délais convenus, avec communication proactive en cas d’ajustement.'
+                : 'Commitment to agreed deadlines, with proactive communication if adjustments are needed.',
             },
             {
               icon: <CheckBadgeIcon className="h-8 w-8 text-brand-500" />,
               title: language === 'fr' ? 'Support Post-Lancement' : 'Post-Launch Support',
               description: language === 'fr'
-                ? 'Support technique inclus pendant 6 mois après la livraison avec corrections gratuites.'
-                : 'Technical support included for 6 months after delivery with free corrections.',
+                ? 'Support technique inclus après livraison ; la durée et le périmètre sont définis au contrat.'
+                : 'Technical support included after delivery; duration and scope are defined in the contract.',
             },
             {
               icon: <GlobeAltIcon className="h-8 w-8 text-brand-500" />,
-              title: language === 'fr' ? 'Confidentialité Garantie' : 'Guaranteed Confidentiality',
+              title: language === 'fr' ? 'Confidentialité' : 'Confidentiality',
               description: language === 'fr'
-                ? 'NDA systématique, sécurité des données et conformité RGPD pour tous nos clients.'
-                : 'Systematic NDA, data security and GDPR compliance for all our clients.',
+                ? 'NDA sur demande, bonnes pratiques de sécurité des données et respect de la vie privée.'
+                : 'NDA on request, data-security best practices, and respect for privacy.',
             },
             {
               icon: <SparklesIcon className="h-8 w-8 text-brand-500" />,
@@ -734,12 +733,12 @@ function About() {
       <section className="mb-24">
         <div className="text-center mb-12">
           <h2 className="mb-4 font-display text-3xl text-ink md:text-4xl">
-            {language === 'fr' ? 'Ce qui nous rend uniques' : 'What makes us unique'}
+            {language === 'fr' ? 'Notre écosystème talent' : 'Our talent ecosystem'}
           </h2>
           <p className="mx-auto max-w-2xl text-neutral-600">
             {language === 'fr'
-              ? 'Quatre programmes innovants qui transforment l\'écosystème tech africain'
-              : 'Four innovative programs that transform the African tech ecosystem'}
+              ? 'Quatre programmes pour freelances, étudiants, open source et networking — en complément de nos services clients'
+              : 'Four programs for freelancers, students, open source and networking — alongside our client services'}
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -748,29 +747,29 @@ function About() {
               icon: <BriefcaseIcon className="h-8 w-8 text-brand-500" />,
               title: language === 'fr' ? 'Programme Freelance' : 'Freelance Program',
               description: language === 'fr'
-                ? 'Cadre légal complet permettant aux freelances de facturer leurs clients sans créer leur entreprise. Gestion administrative, fiscale et juridique incluse.'
-                : 'Complete legal framework allowing freelancers to invoice their clients without creating their company. Administrative, tax and legal management included.',
+                ? 'Cadre administratif structuré pour freelances : facturation, contrats et accompagnement au quotidien.'
+                : 'Structured administrative framework for freelancers: invoicing, contracts and day-to-day support.',
             },
             {
               icon: <AcademicCapIcon className="h-8 w-8 text-brand-500" />,
               title: language === 'fr' ? 'Programme Étudiants' : 'Student Program',
               description: language === 'fr'
-                ? 'Stages sur de VRAIS projets en production. Chaque ligne de code compte et impacte de vraies entreprises. Mentorat dédié et certification à la clé.'
-                : 'Internships on REAL production projects. Every line of code counts and impacts real businesses. Dedicated mentoring and certification included.',
+                ? 'Stages sur des projets concrets, mentorat dédié et attestation de compétences pour enrichir votre parcours.'
+                : 'Internships on concrete projects, dedicated mentoring and a skills certificate to strengthen your path.',
             },
             {
               icon: <CodeBracketIcon className="h-8 w-8 text-brand-500" />,
               title: language === 'fr' ? 'Programme Open Source' : 'Open Source Program',
               description: language === 'fr'
-                ? 'Contribuez à des projets open source utilisés par de vraies entreprises. Votre GitHub devient votre meilleur CV avec visibilité internationale.'
-                : 'Contribute to open source projects used by real companies. Your GitHub becomes your best resume with international visibility.',
+                ? 'Contribuez à des projets open source utiles, avec revue de code et un portfolio GitHub plus solide.'
+                : 'Contribute to useful open source projects, with code review and a stronger GitHub portfolio.',
             },
             {
               icon: <UserGroupIcon className="h-8 w-8 text-brand-500" />,
               title: language === 'fr' ? 'Programme Networking' : 'Networking Program',
               description: language === 'fr'
-                ? 'Accès à notre réseau de clients, projets et événements exclusifs. Plus KOBE grandit, plus vos opportunités augmentent.'
-                : 'Access to our network of clients, projects and exclusive events. The more KOBE grows, the more your opportunities increase.',
+                ? 'Accès à des rencontres, ateliers et opportunités de mise en relation au sein de la communauté KOBE.'
+                : 'Access to meetups, workshops and introductions within the KOBE community.',
             },
           ].map((item, index) => (
             <ProgramCard key={index} item={item} index={index} />
@@ -808,10 +807,10 @@ function About() {
                 },
                 {
                   icon: <ClockIcon className="h-6 w-6 text-brand-500" />,
-                  title: language === 'fr' ? 'Réactivité Garantie' : 'Guaranteed Responsiveness',
+                  title: language === 'fr' ? 'Réactivité' : 'Responsiveness',
                   description: language === 'fr'
-                    ? 'Réponse sous 2h en heures ouvrables, support 24/7 pour les urgences et disponibilité totale.'
-                    : 'Response within 2h during business hours, 24/7 support for emergencies and total availability.',
+                    ? 'Réponse sous 24 h en règle générale, avec un suivi prioritaire selon l’urgence de votre demande.'
+                    : 'Response within 24 hours as a rule, with priority follow-up based on the urgency of your request.',
                 },
                 {
                   icon: <SparklesIcon className="h-6 w-6 text-brand-500" />,

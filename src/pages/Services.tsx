@@ -573,18 +573,18 @@ function Services() {
       />
     <div className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 md:pb-20 lg:px-8">
       <PageHero
-        badge={language === 'fr' ? 'Services Professionnels' : 'Professional Services'}
+        badge={language === 'fr' ? 'Offre clients' : 'Client services'}
         badgeIcon={<ClockIcon className="h-4 w-4 animate-pulse" />}
         title={language === 'fr' ? 'Nos Services' : 'Our Services'}
         subtitle={
           language === 'fr'
-            ? 'Des solutions technologiques complètes et sur mesure pour transformer vos défis en opportunités de croissance.'
-            : 'Complete and tailored technology solutions to transform your challenges into growth opportunities.'
+            ? 'Développement, hébergement, consultation et formation — pour vos projets d’entreprise.'
+            : 'Development, hosting, consulting and training — for your business projects.'
         }
         description={
           language === 'fr'
-            ? 'Expertise, innovation et accompagnement dédié pour votre réussite. Nous combinons stratégie, design et technologies de pointe pour livrer des résultats mesurables et durables.'
-            : 'Expertise, innovation and dedicated support for your success. We combine strategy, design and cutting-edge technologies to deliver measurable and sustainable results.'
+            ? 'Des prestations concrètes pour concevoir, héberger et faire évoluer vos solutions. L’écosystème talent (freelances, étudiants…) est présenté à part.'
+            : 'Concrete services to design, host and evolve your solutions. Our talent ecosystem (freelancers, students…) is presented separately.'
         }
       />
 
@@ -617,8 +617,8 @@ function Services() {
           </h2>
           <p className="mx-auto max-w-2xl text-neutral-600">
             {language === 'fr'
-              ? 'Un processus structuré et éprouvé pour garantir le succès de votre projet à chaque étape'
-              : 'A structured and proven process to ensure your project success at every step'}
+              ? 'Un processus clair pour avancer étape par étape, avec des points de validation réguliers'
+              : 'A clear process to move step by step, with regular validation checkpoints'}
           </p>
         </div>
         
@@ -631,10 +631,9 @@ function Services() {
             
             {/* Ligne animée qui se remplit */}
             <div 
-              className="absolute top-0 left-0 w-full transition-all duration-2000"
+              className="absolute top-0 left-0 w-full bg-brand-500 transition-all duration-2000"
               style={{
                 height: '100%',
-                backgroundColor: '#0b5cff', // bg-brand-500
                 transitionDelay: '300ms',
               }}
             />

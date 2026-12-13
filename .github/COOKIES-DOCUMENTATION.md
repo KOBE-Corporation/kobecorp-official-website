@@ -19,8 +19,10 @@ Les cookies sont de petits fichiers texte stockés sur votre appareil lorsque vo
 - **Durée** : Jusqu'à 1 an
 - **Avantage** : Votre expérience est personnalisée à chaque visite
 
-### 3. **Cookies Analytiques** (Optionnel - Futur)
+### 3. **Cookies Analytiques** (Optionnel)
 - **Fonction** : Comprendre comment les visiteurs utilisent le site
+- **Outil** : Google Analytics 4, chargé **uniquement** si vous acceptez « Mesure d’audience »
+- **Config** : `VITE_GA_MEASUREMENT_ID` (ex. `G-XXXXXXXXXX`)
 - **Exemples** :
   - Pages les plus visitées
   - Temps passé sur le site

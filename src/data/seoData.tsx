@@ -2,7 +2,7 @@ export const seoData = {
   home: {
     fr: {
       title: 'Accueil - KOBE Corporation',
-      description: 'KOBE Corporation - Build Your Own Legacy. Développement logiciel sur mesure, hébergement, consultation et formation au Cameroun. Transformez vos idées en solutions innovantes.',
+      description: 'KOBE Corporation — Nous bâtissons votre héritage numérique (Build Your Own Legacy). Développement logiciel sur mesure, hébergement et accompagnement au Cameroun.',
       keywords: 'KOBE Corporation, développement logiciel Cameroun, applications web Yaoundé, développement mobile, hébergement applications, consultation IT, formation développeurs, Ben Djibril',
     },
     en: {
@@ -25,14 +25,14 @@ export const seoData = {
   },
   programmes: {
     fr: {
-      title: 'Nos Programmes - Freelances, Étudiants & Open Source',
-      description: 'Rejoignez nos programmes pour freelances, étudiants et développeurs open source. Opportunités de projets réels, mentorat et certification au Cameroun.',
-      keywords: 'programme freelance Cameroun, stage développeur, programme étudiant, open source Cameroun, mentorat développeur, certification développeur',
+      title: 'Écosystème KOBE - Freelances, Étudiants & Open Source',
+      description: 'Écosystème talent KOBE Corporation : freelances, étudiants, open source et networking au Cameroun. Distinct de nos services clients.',
+      keywords: 'écosystème KOBE, programme freelance Cameroun, stage développeur, programme étudiant, open source Cameroun, mentorat développeur',
     },
     en: {
-      title: 'Our Programs - Freelancers, Students & Open Source',
-      description: 'Join our programs for freelancers, students and open source developers. Real project opportunities, mentoring and certification in Cameroon.',
-      keywords: 'freelance program Cameroon, developer internship, student program, open source Cameroon, developer mentoring, developer certification',
+      title: 'KOBE Ecosystem - Freelancers, Students & Open Source',
+      description: 'KOBE Corporation talent ecosystem: freelancers, students, open source and networking in Cameroon. Separate from our client services.',
+      keywords: 'KOBE ecosystem, freelance program Cameroon, developer internship, student program, open source Cameroon, developer mentoring',
     },
   },
   about: {
@@ -49,25 +49,25 @@ export const seoData = {
   },
   portfolio: {
     fr: {
-      title: 'Portfolio - Nos Réalisations',
-      description: 'Découvrez les projets réalisés par KOBE Corporation : applications web, mobiles et solutions d\'entreprise développées au Cameroun.',
-      keywords: 'portfolio KOBE Corporation, projets développés, réalisations Cameroun, applications web, applications mobiles, projets entreprise',
+      title: 'Portfolio - KOBE Corporation',
+      description: 'Portfolio KOBE Corporation : espace dédié à nos prochaines réalisations en développement logiciel, web et mobile.',
+      keywords: 'portfolio KOBE Corporation, développement logiciel Cameroun, applications web, applications mobiles, projets entreprise',
     },
     en: {
-      title: 'Portfolio - Our Achievements',
-      description: 'Discover projects completed by KOBE Corporation: web applications, mobile apps and enterprise solutions developed in Cameroon.',
-      keywords: 'KOBE Corporation portfolio, developed projects, achievements Cameroon, web applications, mobile applications, enterprise projects',
+      title: 'Portfolio - KOBE Corporation',
+      description: 'KOBE Corporation portfolio: a space for our upcoming software, web and mobile work.',
+      keywords: 'KOBE Corporation portfolio, software development Cameroon, web applications, mobile applications, enterprise projects',
     },
   },
   contact: {
     fr: {
       title: 'Contact - Parlons de Votre Projet',
-      description: 'Contactez KOBE Corporation pour votre projet logiciel ou SaaS. FAQ complète, formulaire, email et téléphone. Disponible 24/7 depuis Yaoundé, Cameroun.',
+      description: 'Contactez KOBE Corporation pour votre projet logiciel ou SaaS. FAQ, formulaire, email et téléphone depuis Yaoundé, Cameroun.',
       keywords: 'contact KOBE Corporation, devis développement logiciel, consultation gratuite, FAQ services IT, forfaits SaaS Cameroun, Yaoundé Cameroun, téléphone entreprise, email contact',
     },
     en: {
       title: 'Contact - Let\'s Talk About Your Project',
-      description: 'Contact KOBE Corporation for your software or SaaS project. Full FAQ, contact form, email and phone. Available 24/7 from Yaoundé, Cameroon.',
+      description: 'Contact KOBE Corporation for your software or SaaS project. FAQ, contact form, email and phone from Yaoundé, Cameroon.',
       keywords: 'contact KOBE Corporation, software development quote, free consultation, IT services FAQ, SaaS plans Cameroon, Yaoundé Cameroon, business phone, contact email',
     },
   },

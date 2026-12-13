@@ -277,7 +277,8 @@ VITE_EMAILJS_NEWSLETTER_TEMPLATE_ID=votre_template_newsletter_id_ici
 
 VITE_CONTACT_EMAIL=contact@kobecorporation.com
 
-VITE_SOCIAL_WHATSAPP=https://whatsapp.com/channel/0029VbByklp7oQhjSR9w482f
+VITE_SOCIAL_WHATSAPP=https://wa.me/237655938501
+VITE_SOCIAL_WHATSAPP_CHANNEL=https://whatsapp.com/channel/0029VbByklp7oQhjSR9w482f
 VITE_SOCIAL_FACEBOOK=https://www.facebook.com/share/14cRYHeBKCY/
 VITE_SOCIAL_LINKEDIN=https://www.linkedin.com/company/kobe-corporation/
 VITE_SOCIAL_INSTAGRAM=https://www.instagram.com/kobecorporation?igsh=MWVyZWs0eGk3MnVwNA==
@@ -806,7 +807,8 @@ VITE_EMAILJS_NEWSLETTER_TEMPLATE_ID=<VOTRE_TEMPLATE_NEWSLETTER>
 VITE_CONTACT_EMAIL=contact@kobecorporation.com
 
 # Réseaux sociaux
-VITE_SOCIAL_WHATSAPP=https://whatsapp.com/channel/0029VbByklp7oQhjSR9w482f
+VITE_SOCIAL_WHATSAPP=https://wa.me/237655938501
+VITE_SOCIAL_WHATSAPP_CHANNEL=https://whatsapp.com/channel/0029VbByklp7oQhjSR9w482f
 VITE_SOCIAL_FACEBOOK=https://www.facebook.com/share/14cRYHeBKCY/
 VITE_SOCIAL_LINKEDIN=https://www.linkedin.com/company/kobe-corporation/
 VITE_SOCIAL_INSTAGRAM=https://www.instagram.com/kobecorporation?igsh=MWVyZWs0eGk3MnVwNA==

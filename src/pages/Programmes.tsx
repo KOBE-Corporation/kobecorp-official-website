@@ -311,18 +311,18 @@ function Programmes() {
       />
     <div className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 md:pb-20 lg:px-8">
       <PageHero
-        badge={language === 'fr' ? 'Programmes de Formation' : 'Training Programs'}
+        badge={language === 'fr' ? 'Écosystème KOBE' : 'KOBE Ecosystem'}
         badgeIcon={<RocketLaunchIcon className="h-4 w-4 animate-pulse" />}
-        title={language === 'fr' ? 'Nos Programmes de Développement' : 'Our Development Programs'}
+        title={language === 'fr' ? 'Notre écosystème talent' : 'Our talent ecosystem'}
         subtitle={
           language === 'fr'
-            ? 'Rejoignez une communauté dynamique de développeurs passionnés et accédez à des programmes de formation d\'excellence.'
-            : 'Join a dynamic community of passionate developers and access excellence training programs.'
+            ? 'Freelances, étudiants, open source et networking — pour grandir avec KOBE, distincts de nos services clients.'
+            : 'Freelancers, students, open source and networking — grow with KOBE, separate from our client services.'
         }
         description={
           language === 'fr'
-            ? 'Que vous soyez freelance, étudiant ou développeur open source, découvrez des opportunités qui transforment votre carrière. Formation pratique, mentorat personnalisé et accompagnement professionnel pour votre réussite.'
-            : 'Whether you\'re a freelancer, student or open source developer, discover opportunities that transform your career. Practical training, personalized mentoring and professional support for your success.'
+            ? 'Que vous soyez freelance, étudiant ou contributeur open source, découvrez des parcours concrets : pratique, mentorat et accompagnement pour progresser.'
+            : 'Whether you\'re a freelancer, student or open source contributor, discover concrete paths: practice, mentoring and support to progress.'
         }
       />
 
