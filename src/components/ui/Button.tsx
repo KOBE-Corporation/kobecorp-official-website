@@ -33,11 +33,12 @@ export function Button({
   const { language } = useLanguage()
 
   const variantClasses = {
-    primary: 'bg-brand-500 text-white hover:bg-brand-600 shadow-md hover:shadow-lg',
+    primary:
+      'btn-premium bg-brand-500 text-white hover:bg-brand-400 shadow-md hover:shadow-[0_14px_32px_-12px_rgba(0,113,252,0.55)] active:translate-y-0 active:scale-[0.98]',
     secondary:
-      'bg-white text-neutral-700 border border-neutral-200 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-600 shadow-subtle hover:shadow-md',
+      'bg-white text-neutral-700 border border-neutral-200 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-600 shadow-subtle hover:shadow-md active:scale-[0.98]',
     outline:
-      'bg-transparent text-brand-500 border border-brand-500 hover:bg-brand-50 hover:border-brand-600',
+      'bg-transparent text-brand-500 border border-brand-500 hover:bg-brand-50 hover:border-brand-600 active:scale-[0.98]',
   }
 
   const sizeClasses = {

@@ -52,7 +52,7 @@ function ServicesGrid({ showIntro = true }: ServicesGridProps) {
           <Card
             key={service.slug}
             elevation="md"
-            className={`group flex h-full flex-col gap-4 ${
+            className={`group relative flex h-full flex-col gap-4 overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-[0_22px_50px_-28px_rgba(0,113,252,0.45)] ${
               isVisible
                 ? 'translate-y-0 opacity-100'
                 : 'translate-y-8 opacity-0'
@@ -61,8 +61,12 @@ function ServicesGrid({ showIntro = true }: ServicesGridProps) {
               transitionDelay: `${index * 100}ms`,
             }}
           >
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-brand-500 via-glow to-accent-400 transition-transform duration-500 group-hover:scale-x-100"
+              aria-hidden="true"
+            />
             {/* Icône avec fond épuré */}
-            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-50 transition-all duration-300 group-hover:bg-brand-100 group-hover:scale-105">
+            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-50 transition-all duration-300 group-hover:bg-brand-100 group-hover:scale-105 group-hover:shadow-[0_0_0_6px_rgba(0,113,252,0.08)]">
               <div className="text-brand-500 transition-all duration-300 group-hover:scale-110">
                 {service.icon}
               </div>

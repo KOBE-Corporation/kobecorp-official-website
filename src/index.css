@@ -333,6 +333,62 @@ nav [role="button"]:focus-visible {
   opacity: 0.9;
 }
 
+/* Hero — révélation du slogan mot à mot */
+.hero-slogan-word {
+  opacity: 0;
+  transform: translateY(0.55em);
+  filter: blur(4px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-slogan-word.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+@keyframes hero-mascot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.hero-mascot-float {
+  animation: hero-mascot-float 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.btn-premium {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-premium::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 45%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.btn-premium:hover::after {
+  transform: translateX(120%);
+}
+
 /* Hero : réseau visible à droite, fondu vers la zone texte */
 .hero-hex-field {
   opacity: 0.88;
@@ -412,8 +468,20 @@ nav [role="button"]:focus-visible {
   .hex-cell-pulse,
   .hex-spark,
   .hex-particle,
-  .hex-energy-path {
+  .hex-energy-path,
+  .hero-mascot-float {
     animation: none !important;
+  }
+
+  .hero-slogan-word {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .btn-premium::after {
+    display: none;
   }
 }
 
@@ -515,6 +583,14 @@ nav [role="button"]:focus-visible {
 .low-perf-mode .animate-rotate-slow,
 .low-perf-mode .animate-pulse-border,
 .low-perf-mode .animate-float-gentle,
+.low-perf-mode .hero-mascot-float {
+  animation: none !important;
+}
+
+.low-perf-mode .hero-slogan-word {
+  filter: none !important;
+}
+
 .low-perf-mode .hex-cell-pulse,
 .low-perf-mode .hex-spark,
 .low-perf-mode .hex-particle,
