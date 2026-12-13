@@ -272,6 +272,14 @@ nav [role="button"]:focus-visible {
   box-shadow: none !important;
 }
 
+/* Champs formulaire — focus premium cohérent */
+input:not([type='checkbox']):not([type='radio']):not([type='file']):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  border-color: rgba(0, 113, 252, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(0, 113, 252, 0.15);
+}
+
 /* Optimisation des animations avec will-change */
 .animate-fadeInUp,
 .animate-slideInLeft {
@@ -303,6 +311,14 @@ nav [role="button"]:focus-visible {
 .hex-cell {
   transform-origin: center;
   transform-box: fill-box;
+}
+
+.hex-layer-far {
+  filter: blur(0.35px);
+}
+
+.hex-layer-near {
+  filter: none;
 }
 
 .hex-cell-pulse {

@@ -12,22 +12,31 @@ import { BRAND_IMAGE_PATH } from '../../constants/brand'
 import { HexField } from '../sections/HexField'
 import { buildWhatsAppChatUrl } from '../../utils/whatsapp'
 import { NewsletterSubscribe } from './NewsletterSubscribe'
+import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 
 const Footer = memo(function Footer() {
   const { language, setLanguage, t } = useLanguage()
   const { openSettings } = useCookies()
   const navItems = useNavigationItems()
   const lp = useLocalizedPath()
+  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.08 })
 
   return (
-    <footer className="relative isolate overflow-hidden border-t border-white/10 bg-night-bg py-12 text-night-text">
+    <footer
+      ref={elementRef}
+      className="relative isolate overflow-hidden border-t border-white/10 bg-night-bg py-12 text-night-text"
+    >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_20%,rgba(0,113,252,0.14),transparent_45%),radial-gradient(ellipse_at_85%_70%,rgba(253,192,2,0.08),transparent_40%)]" />
         <HexField density="lite" idPrefix="footer-hex" className="footer-hex-field" />
         {/* Voile au-dessus des hex pour garder le texte lisible */}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,9,20,0.72)_0%,rgba(5,9,20,0.55)_35%,rgba(5,9,20,0.5)_65%,rgba(5,9,20,0.78)_100%)]" />
       </div>
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div
+        className={`relative z-10 mx-auto max-w-7xl px-4 transition-all duration-1000 sm:px-6 lg:px-8 ${
+          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+        }`}
+      >
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
           {/* Colonne 1: À Propos */}
           <div className="lg:col-span-2">

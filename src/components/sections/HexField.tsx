@@ -2,23 +2,25 @@ type HexNode = {
   x: number
   y: number
   r: number
-  /** gold outline (default) | blue outline | filled gold glow */
+  /** gold outline | blue outline | filled gold glow */
   kind: 'gold' | 'blue' | 'glow'
   pulse?: boolean
   double?: boolean
+  /** 0 = lointain (flou/faible), 1 = milieu, 2 = premier plan */
+  depth?: 0 | 1 | 2
+  delay?: number
 }
 
 type Spark = { x: number; y: number; delay: number; gold?: boolean }
 type Link = { a: number; b: number }
 
-/** Modèle 4 — Neural Network (+ légère énergie à droite, inspirée modèle 3). */
+/** Signature hexagonale KOBE — réseau neural, profondeur, énergie (zone texte préservée). */
 export function HexField({
   density = 'full',
   idPrefix = 'hex',
   className = '',
 }: {
   density?: 'full' | 'lite'
-  /** Préfixe unique si plusieurs HexField sur la page (Hero + Footer). */
   idPrefix?: string
   className?: string
 }) {
@@ -27,35 +29,41 @@ export function HexField({
   const hexes: HexNode[] =
     density === 'lite'
       ? [
-          // Bande horizontale pour footer — plus large, moins dense
-          { x: 10, y: 42, r: 5.0, kind: 'blue' },
-          { x: 22, y: 28, r: 4.2, kind: 'gold', pulse: true },
-          { x: 34, y: 52, r: 5.5, kind: 'gold', double: true },
-          { x: 48, y: 34, r: 4.0, kind: 'glow' },
-          { x: 60, y: 56, r: 4.8, kind: 'blue', pulse: true },
-          { x: 72, y: 30, r: 5.2, kind: 'gold' },
-          { x: 84, y: 48, r: 4.4, kind: 'glow', pulse: true },
-          { x: 94, y: 36, r: 3.8, kind: 'gold', double: true },
-          { x: 16, y: 68, r: 3.4, kind: 'blue' },
-          { x: 88, y: 70, r: 3.6, kind: 'gold' },
+          { x: 10, y: 42, r: 5.0, kind: 'blue', depth: 1 },
+          { x: 22, y: 28, r: 4.2, kind: 'gold', pulse: true, delay: 0.4, depth: 2 },
+          { x: 34, y: 52, r: 5.5, kind: 'gold', double: true, depth: 1 },
+          { x: 48, y: 34, r: 4.0, kind: 'glow', depth: 2 },
+          { x: 60, y: 56, r: 4.8, kind: 'blue', pulse: true, delay: 1.8, depth: 1 },
+          { x: 72, y: 30, r: 5.2, kind: 'gold', depth: 2 },
+          { x: 84, y: 48, r: 4.4, kind: 'glow', pulse: true, delay: 2.6, depth: 1 },
+          { x: 94, y: 36, r: 3.8, kind: 'gold', double: true, depth: 2 },
+          { x: 16, y: 68, r: 3.4, kind: 'blue', depth: 0 },
+          { x: 88, y: 70, r: 3.6, kind: 'gold', depth: 0 },
         ]
       : [
-          // Ceinture droite / centre-droit — laisse le texte à gauche lisible
-          { x: 58, y: 22, r: 4.2, kind: 'gold', pulse: true },
-          { x: 70, y: 16, r: 5.5, kind: 'gold', double: true },
-          { x: 82, y: 24, r: 4.8, kind: 'blue' },
-          { x: 64, y: 36, r: 3.6, kind: 'glow' },
-          { x: 76, y: 38, r: 5.2, kind: 'gold', pulse: true },
-          { x: 88, y: 40, r: 4.0, kind: 'gold' },
-          { x: 56, y: 48, r: 3.4, kind: 'blue' },
-          { x: 68, y: 52, r: 4.6, kind: 'gold', double: true },
-          { x: 80, y: 56, r: 5.8, kind: 'glow', pulse: true },
-          { x: 92, y: 54, r: 3.8, kind: 'blue' },
-          { x: 60, y: 66, r: 4.4, kind: 'gold' },
-          { x: 74, y: 70, r: 5.0, kind: 'gold', pulse: true },
-          { x: 86, y: 72, r: 3.6, kind: 'blue' },
-          { x: 58, y: 80, r: 3.2, kind: 'gold' },
-          // Zone gauche réservée au texte — aucun hex
+          // Profondeur 0 — grands hex lointains (droite uniquement)
+          { x: 78, y: 12, r: 7.2, kind: 'blue', depth: 0 },
+          { x: 94, y: 28, r: 6.4, kind: 'gold', depth: 0 },
+          { x: 86, y: 78, r: 6.8, kind: 'blue', depth: 0 },
+          // Profondeur 1 — réseau principal
+          { x: 58, y: 22, r: 4.2, kind: 'gold', pulse: true, delay: 0.2, depth: 1 },
+          { x: 70, y: 16, r: 5.5, kind: 'gold', double: true, depth: 1 },
+          { x: 82, y: 24, r: 4.8, kind: 'blue', depth: 1 },
+          { x: 64, y: 36, r: 3.6, kind: 'glow', depth: 1 },
+          { x: 76, y: 38, r: 5.2, kind: 'gold', pulse: true, delay: 1.4, depth: 1 },
+          { x: 88, y: 40, r: 4.0, kind: 'gold', depth: 1 },
+          { x: 56, y: 48, r: 3.4, kind: 'blue', pulse: true, delay: 2.8, depth: 1 },
+          { x: 68, y: 52, r: 4.6, kind: 'gold', double: true, depth: 1 },
+          { x: 80, y: 56, r: 5.8, kind: 'glow', pulse: true, delay: 0.9, depth: 1 },
+          { x: 92, y: 54, r: 3.8, kind: 'blue', depth: 1 },
+          { x: 60, y: 66, r: 4.4, kind: 'gold', depth: 1 },
+          { x: 74, y: 70, r: 5.0, kind: 'gold', pulse: true, delay: 2.1, depth: 1 },
+          { x: 86, y: 72, r: 3.6, kind: 'blue', depth: 1 },
+          // Profondeur 2 — accents proches
+          { x: 72, y: 30, r: 2.6, kind: 'glow', pulse: true, delay: 3.2, depth: 2 },
+          { x: 84, y: 48, r: 2.4, kind: 'gold', depth: 2 },
+          { x: 66, y: 58, r: 2.8, kind: 'blue', pulse: true, delay: 1.1, depth: 2 },
+          { x: 90, y: 64, r: 2.2, kind: 'gold', depth: 2 },
         ]
 
   const links: Link[] =
@@ -73,23 +81,30 @@ export function HexField({
           { a: 3, b: 5 },
         ]
       : [
-          { a: 0, b: 1 },
-          { a: 1, b: 2 },
-          { a: 0, b: 3 },
+          // Indices basés sur le tableau full (depth 0 = 0..2, depth 1 = 3..15, depth 2 = 16..19)
           { a: 3, b: 4 },
           { a: 4, b: 5 },
-          { a: 2, b: 5 },
           { a: 3, b: 6 },
-          { a: 4, b: 7 },
-          { a: 5, b: 8 },
+          { a: 6, b: 7 },
           { a: 7, b: 8 },
-          { a: 8, b: 9 },
-          { a: 6, b: 10 },
+          { a: 5, b: 8 },
+          { a: 6, b: 9 },
           { a: 7, b: 10 },
           { a: 8, b: 11 },
           { a: 10, b: 11 },
           { a: 11, b: 12 },
+          { a: 9, b: 13 },
           { a: 10, b: 13 },
+          { a: 11, b: 14 },
+          { a: 13, b: 14 },
+          { a: 14, b: 15 },
+          { a: 7, b: 16 },
+          { a: 11, b: 17 },
+          { a: 10, b: 18 },
+          { a: 14, b: 19 },
+          { a: 0, b: 4 },
+          { a: 1, b: 5 },
+          { a: 2, b: 15 },
         ]
 
   const sparks: Spark[] =
@@ -114,7 +129,46 @@ export function HexField({
           { x: 74.5, y: 12.5, delay: 0.4 },
           { x: 83.5, y: 33.5, delay: 1.9, gold: true },
           { x: 65.2, y: 47.8, delay: 3.1 },
+          { x: 90, y: 64, delay: 2.4 },
+          { x: 72, y: 30, delay: 3.8, gold: true },
         ]
+
+  const renderHexGroup = (depth: 0 | 1 | 2, opacity: number) => (
+    <g opacity={opacity} className={depth === 0 ? 'hex-layer-far' : depth === 2 ? 'hex-layer-near' : 'hex-layer-mid'}>
+      {hexes
+        .map((h, i) => ({ h, i }))
+        .filter(({ h }) => (h.depth ?? 1) === depth)
+        .map(({ h, i }) => {
+          const points = hexPoints(h.x, h.y, h.r)
+          const stroke =
+            h.kind === 'blue' ? `url(#${gid('stroke-blue')})` : `url(#${gid('stroke-gold')})`
+          const fill = h.kind === 'glow' ? `url(#${gid('fill-glow')})` : 'none'
+          return (
+            <g
+              key={`h-${i}`}
+              className={h.pulse ? 'hex-cell hex-cell-pulse' : 'hex-cell'}
+              style={h.delay != null ? { animationDelay: `${h.delay}s` } : undefined}
+            >
+              {h.double && (
+                <polygon
+                  points={hexPoints(h.x, h.y, h.r * 1.18)}
+                  fill="none"
+                  stroke={stroke}
+                  strokeWidth="0.08"
+                  strokeOpacity="0.35"
+                />
+              )}
+              <polygon
+                points={points}
+                fill={fill}
+                stroke={stroke}
+                strokeWidth={h.kind === 'glow' ? 0.14 : density === 'lite' ? 0.26 : depth === 2 ? 0.24 : 0.18}
+              />
+            </g>
+          )
+        })}
+    </g>
+  )
 
   return (
     <svg
@@ -201,7 +255,7 @@ export function HexField({
               x2={to.x}
               y2={to.y}
               stroke="#1FC3FB"
-              strokeOpacity={density === 'lite' ? 0.28 : 0.22}
+              strokeOpacity={density === 'lite' ? 0.28 : 0.2}
               strokeWidth="0.12"
             />
           )
@@ -209,35 +263,9 @@ export function HexField({
       </g>
 
       <g filter={`url(#${gid('soft-glow')})`}>
-        {hexes.map((h, i) => {
-          const points = hexPoints(h.x, h.y, h.r)
-          const stroke =
-            h.kind === 'blue'
-              ? `url(#${gid('stroke-blue')})`
-              : `url(#${gid('stroke-gold')})`
-          const fill = h.kind === 'glow' ? `url(#${gid('fill-glow')})` : 'none'
-          return (
-            <g key={`h-${i}`} className={h.pulse ? 'hex-cell hex-cell-pulse' : 'hex-cell'}>
-              {h.double && (
-                <polygon
-                  points={hexPoints(h.x, h.y, h.r * 1.18)}
-                  fill="none"
-                  stroke={stroke}
-                  strokeWidth="0.08"
-                  strokeOpacity="0.35"
-                />
-              )}
-              <polygon
-                points={points}
-                fill={fill}
-                stroke={stroke}
-                strokeWidth={
-                  h.kind === 'glow' ? 0.14 : density === 'lite' ? 0.26 : 0.2
-                }
-              />
-            </g>
-          )
-        })}
+        {renderHexGroup(0, density === 'full' ? 0.28 : 0.4)}
+        {renderHexGroup(1, 0.92)}
+        {renderHexGroup(2, 1)}
       </g>
 
       <g className="hex-sparks">
@@ -267,6 +295,8 @@ export function HexField({
             [56, 40],
             [94, 48],
             [72, 78],
+            [80, 18],
+            [92, 72],
           ].map(([x, y], i) => (
             <circle
               key={`p-${i}`}

@@ -70,7 +70,23 @@ P2 : Micro-interactions (éviter curseur custom coûteux)
 ## 10. Plan d’intervention
 
 1. Audit (ce document) ✅  
-2. Header vivant + scroll progress  
-3. Hero premium  
-4. Sections Accueil (hover / reveal)  
-5. Itération pages internes + tests
+2. Header vivant + scroll progress ✅  
+3. Hero premium (slogan reveal, Kobee float, parallaxe hex) ✅  
+4. Sections Accueil (Services / Écosystème / Mission / Process / CTA) ✅  
+5. Portfolio extensible (slots vides) + Footer reveal + focus formulaire ✅  
+
+## 11. Rapport d’implémentation (vague actuelle)
+
+| Zone | Fichiers clés | Statut |
+|------|---------------|--------|
+| Header adaptatif | `Header.tsx`, `NavigationMenu.tsx`, `useHeroOverlap`, `useActiveSection`, `ScrollProgress` | Fait |
+| Hero | `HeroHome.tsx`, `HeroBackground.tsx`, `HexField.tsx`, `useParallax` | Fait |
+| Accueil | `Home.tsx`, `ServicesGrid`, `ProgramsPreview`, `ProcessSection`, `CTASection` | Fait |
+| Portfolio | `Portfolio.tsx` — grille de slots « à venir », 0 faux projets | Fait |
+| Footer | Newsletter + consent + reveal scroll | Fait |
+| Perf | transform/opacity, reduced-motion, low-perf | Respecté |
+
+### Restant recommandé
+- Polish page Services / About (même langage hover)
+- Vérifier build + captures mobile
+- Config `.env` EmailJS / GA (hors UX)

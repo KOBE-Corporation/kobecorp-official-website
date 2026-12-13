@@ -29,7 +29,7 @@ const processSteps: ProcessStep[] = [
       'Analyse approfondie de vos besoins, définition des objectifs et élaboration d\'une feuille de route stratégique.',
     descriptionEn:
       'In-depth analysis of your needs, goal definition and development of a strategic roadmap.',
-    color: 'from-blue-500/10 to-blue-600/10',
+    color: 'from-brand-500/10 to-brand-600/10',
   },
   {
     icon: DocumentCheckIcon,
@@ -39,7 +39,7 @@ const processSteps: ProcessStep[] = [
       'Architecture technique, design UX/UI et planification détaillée pour garantir la réussite du projet.',
     descriptionEn:
       'Technical architecture, UX/UI design and detailed planning to ensure project success.',
-    color: 'from-green-500/10 to-green-600/10',
+    color: 'from-brand-400/10 to-glow/10',
   },
   {
     icon: RocketLaunchIcon,
@@ -49,7 +49,7 @@ const processSteps: ProcessStep[] = [
       'Développement agile avec des livraisons régulières, tests continus et intégration progressive.',
     descriptionEn:
       'Agile development with regular deliveries, continuous testing and progressive integration.',
-    color: 'from-purple-500/10 to-purple-600/10',
+    color: 'from-brand-500/10 to-accent-400/10',
   },
   {
     icon: ChartBarIcon,
@@ -59,7 +59,7 @@ const processSteps: ProcessStep[] = [
       'Mise en production sécurisée, monitoring des performances et optimisation continue.',
     descriptionEn:
       'Secure production deployment, performance monitoring and continuous optimization.',
-    color: 'from-orange-500/10 to-orange-600/10',
+    color: 'from-glow/10 to-brand-500/10',
   },
   {
     icon: ArrowPathIcon,
@@ -69,7 +69,7 @@ const processSteps: ProcessStep[] = [
       'Accompagnement post-lancement, maintenance proactive et évolution selon vos besoins.',
     descriptionEn:
       'Post-launch support, proactive maintenance and evolution according to your needs.',
-    color: 'from-indigo-500/10 to-indigo-600/10',
+    color: 'from-accent-400/10 to-brand-600/10',
   },
 ]
 

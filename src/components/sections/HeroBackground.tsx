@@ -1,5 +1,6 @@
 import { forwardRef, type ReactNode } from 'react'
 import { HexField } from './HexField'
+import { useParallax } from '../../hooks/useParallax'
 
 interface HeroBackgroundProps {
   children: ReactNode
@@ -25,6 +26,7 @@ export const HeroBackground = forwardRef<HTMLElement, HeroBackgroundProps>(
   ) {
     const isDark = tone === 'dark'
     const isViewportHero = fillViewport && isDark && variant === 'default'
+    const parallaxY = useParallax(isViewportHero ? 0.08 : 0)
 
     const sizeClasses = isViewportHero
       ? 'flex min-h-[calc(100svh-4rem)] items-center py-6 md:py-8 lg:py-10'
@@ -50,8 +52,13 @@ export const HeroBackground = forwardRef<HTMLElement, HeroBackgroundProps>(
             <>
               <div className="absolute inset-0 bg-night-bg" />
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_18%_25%,rgba(0,113,252,0.18),transparent_42%),radial-gradient(ellipse_at_78%_38%,rgba(253,192,2,0.14),transparent_40%),radial-gradient(ellipse_at_88%_78%,rgba(31,195,251,0.10),transparent_38%)]" />
-              {/* Hex sous le voile : le réseau reste visible à droite, pas sous le texte */}
-              <HexField density="full" idPrefix="hero-hex" className="hero-hex-field" />
+              {/* Hex sous le voile — parallaxe légère, zone texte préservée */}
+              <div
+                className="absolute inset-0 will-change-transform"
+                style={{ transform: `translate3d(0, ${parallaxY}px, 0)` }}
+              >
+                <HexField density="full" idPrefix="hero-hex" className="hero-hex-field" />
+              </div>
               {/* Scrim lisibilité — au-dessus des hexagones */}
               <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,9,20,0.92)_0%,rgba(5,9,20,0.78)_38%,rgba(5,9,20,0.35)_58%,transparent_78%)] max-md:bg-[linear-gradient(180deg,rgba(5,9,20,0.88)_0%,rgba(5,9,20,0.72)_42%,rgba(5,9,20,0.45)_70%,rgba(5,9,20,0.25)_100%)]" />
               <div className="absolute inset-y-0 left-0 hidden w-[52%] bg-[linear-gradient(90deg,rgba(5,9,20,0.55)_0%,transparent_100%)] md:block" />
