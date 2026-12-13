@@ -1,0 +1,306 @@
+# KOBE Corporation — Audit technique (état actuel)
+
+**Source de vérité :** workspace local Cursor  
+`c:\Users\Aline\Desktop\Kobe corporation\kobecorp-official-website`
+
+**Date de constat :** 2026-03-13 (session locale)  
+**Production (`kobecorporation.com`) :** **non utilisée** comme référence. Aucune comparaison visuelle production n’a été réalisée dans cet audit.
+
+---
+
+## 0. Cadre méthodologique
+
+| Environnement | Statut dans cet audit |
+|---------------|------------------------|
+| Code local (fichiers sur disque) | Analysé |
+| Application en développement (`npm run dev`) | Observée (serveur actif + HTTP + snapshot navigateur local) |
+| Build de production (`npm run build`) | **Exécuté** en Phase 2 (Vite OK ; prerender OK après retry Playwright) |
+| Déploiement / site public | **Non vérifié** — ne pas confondre avec le code local |
+
+Interdictions respectées : aucun push, aucun déploiement, aucune modification de secrets / prod. Aucune modification design Hero / textes / mascotte / HexField.
+
+---
+
+## 1. État Git / dépôt (local)
+
+| Élément | Constat |
+|---------|---------|
+| Branche | `master` |
+| Tracking | `origin/master` |
+| Ahead / behind | `0 / 0` (working tree aligné avec le remote GitHub au moment du check) |
+| Working tree | Propre (`git status -sb` sans fichiers modifiés non commités) |
+| Remote | `https://github.com/KOBE-Corporation/kobecorp-official-website.git` |
+| Derniers commits locaux (HEAD) | `66432b2` Enhance portfolio, footer, and UX micro-interactions… ; `2c74d7b` Enhance homepage UI… ; `0664623` Enhance homepage hero, header… |
+
+**Note :** un remote à jour ≠ site public déployé. Le statut CI/CD / hébergement n’a pas été contrôlé ici.
+
+---
+
+## 2. Stack & dépendances (package.json local)
+
+### Runtime
+- `react` / `react-dom` `^19.2.0`
+- `react-router-dom` `^7.11.0`
+- `@heroicons/react` `^2.2.0`
+- `@emailjs/browser` `^5.0.3`
+- **Animation (Phase 2) :** `gsap` `3.15.1`, `motion` `15.0.2`, `lenis` `1.3.30`, `three` `0.187.0`
+
+### Tooling
+- `vite` `^7.2.4`, `@vitejs/plugin-react`, TypeScript `~5.9.3`
+- Tailwind `^3.4.19`, PostCSS, Autoprefixer
+- ESLint + plugins React
+- `playwright`, `sharp` (SEO assets / prerender / images)
+- `@types/three` `0.187.0` (dev)
+
+### Scripts locaux
+`dev`, `build`, `sitemap`, `seo-assets`, `optimize-images`, `prerender`, `lint`, `preview`
+
+Bibliothèques d’animation **installées** en Phase 2 (détail § PHASE 2 ci-dessous). Aucune animation finale ni Lenis global branchés.
+
+---
+
+## 3. Variables d’environnement (local)
+
+| Fichier | Constat |
+|---------|---------|
+| `.env` | **Présent mais vide** (taille 0 / contenu whitespace) |
+| `.env.example` | Documente : Search Console / Meta / Bing, `VITE_EMAILJS_*`, `VITE_GA_MEASUREMENT_ID` |
+
+**Conséquence locale observée dans le code :** EmailJS contact/newsletter et GA4 sont **branchés dans le code** mais **inactifs sans clés**. Les UI affichent des erreurs / fallback « bientôt » / non-configuré selon les chemins d’erreur prévus.
+
+Aucun secret n’a été lu ni exposé.
+
+---
+
+## 4. Structure locale constatée
+
+### Pages (`src/pages/`)
+`Home`, `Services`, `Programmes`, `About`, `Portfolio`, `Contact`, `Privacy`, `Legal`, `Terms`, `NotFound`
+
+### Routing
+- Préfixe locale `/:lang` (`fr` \| `en`) via `localizedRoutes.ts` + `routes.config.json`
+- Segments : services, programmes, about, portfolio, contact, privacy, legal, terms
+- Lazy-loading des pages dans `App.tsx`
+
+### Layout / shell
+- `Header` (adaptatif Hero / scroll, section active Accueil, `ScrollProgress`)
+- `Footer` (hex lite, newsletter + case consent, WhatsApp `wa.me`)
+- `CookieConsent`, `AnalyticsConsent`
+- `PageLoader` + `NavigationContext` (overlay « Chargement… » sur changement de route)
+
+### Sections Accueil (fichiers présents)
+`HeroHome`, `HeroBackground`, `HexField`, mission (inline `Home.tsx`), `ServicesGrid`, `ProgramsPreview`, `MissionsSection`, `ProcessSection`, `CTASection`
+
+### Hooks UX récents (présents)
+`useScrollAnimation`, `useHeroOverlap`, `useActiveSection`, `useScrollProgress`, `useParallax`, `useDeviceType`, `useLocalizedPath`, `useCounter`
+
+### Assets brand (`public/`)
+- Logo : `/logo/full.png`, `/logo/nbg.png`, favicons, OG
+- Mascotte : `/assets/brand/kobe-bee-mascot-original.png` (+ `.webp`)
+- Constantes : `src/constants/brand.ts`, `brandPalette.ts`
+
+### Docs locales liées
+`docs/AUDIT-REFONTE.md`, `docs/AUDIT-UX-PREMIUM.md`, `docs/AUDIT-UX-UI-PREMIUM.md`, charte / SEO / déploiement
+
+### Fichiers orphelins / dormants
+- `src/data/testimonials.tsx` **existe** (données) — **aucune section témoignages montée** dans `Home` ni listée dans `components/sections/` au moment du listing disque
+- Anciens `TestimonialsSection` / `TechnologiesSection` / `ContactSection` : **absents** du dossier `sections/` (listing actuel)
+
+---
+
+## 5. Fonctionnalités déjà présentes localement
+
+| Domaine | Présent dans le code local |
+|---------|----------------------------|
+| i18n FR/EN | Oui (`i18n.ts` + ternaires pages) |
+| Slogan FR | « Nous bâtissons **votre** héritage numérique » |
+| Slogan EN | « Build Your Own Legacy » |
+| Hero dark + HexField + mascotte | Oui |
+| Header ton nuit sur Hero / clair ensuite | Oui |
+| Newsletter footer + checkbox consent | Oui (`NewsletterSubscribe`) |
+| Contact form + honeypot + EmailJS | Oui (dépend `.env`) |
+| Cookies + GA derrière consent | Oui (GA dépend `VITE_GA_MEASUREMENT_ID`) |
+| WhatsApp chat `wa.me` | Oui (`utils/whatsapp.ts`) |
+| Portfolio sans faux projets | Oui (slots « à venir ») |
+| SEO / sitemap / prerender scripts | Présents dans scripts npm |
+| Mode `low-perf` + `prefers-reduced-motion` | Présents dans CSS / App |
+
+---
+
+## 6. Application en développement (constats runtime)
+
+| Check | Résultat |
+|-------|----------|
+| Terminal | `npm run dev` **actif** (Vite HMR observé) |
+| HTTP `http://localhost:5173/fr` | **200** |
+| Snapshot navigateur local (après rechargement) | Accueil chargé : H1 slogan, CTAs, services, écosystème, missions, process, CTA, footer newsletter |
+| Première capture | Overlay « Chargement… » visible un instant (loader navigation / lazy) — **transitoire** ; page complète après refresh |
+
+**Limite :** pas d’audit exhaustif de chaque page (Services, About, Contact…) en navigateur dans cette session — seules Accueil + shell (header/footer) ont été confirmés visuellement via le serveur local.
+
+**Observation HMR (logs Vite) :** invalidation Fast Refresh sur `LanguageContext` (`useLanguage` export) → reloads complets. Non bloquant, friction DX.
+
+---
+
+## 7. Tests locaux exécutés dans cette session
+
+| Test | Résultat |
+|------|----------|
+| `npx tsc -b` | **exit 0** (Phase 1 + Phase 2 confirmés) |
+| `npm run lint` (projet entier) | **exit 1** — 21 erreurs / 2 warnings **préexistantes** (voir PHASE 2) |
+| `npm run build` (prod) | Vite **OK** ; 1er prerender **échec** réseau Playwright ; retry Chromium + `node scripts/prerender.mjs` → **OK** (18 routes) |
+| Suite de tests unitaires / E2E automatisés | **Absente** (`*.test` / `*.spec` non trouvés sous `src`) — Playwright sert au prerender SEO, pas à une suite de tests |
+
+---
+
+## 8. Problèmes / risques réellement observés
+
+1. **`.env` vide** — formulaire contact / newsletter EmailJS et analytics GA ne peuvent pas fonctionner en conditions réelles tant que les clés ne sont pas renseignées localement (et en CI/prod séparément).
+2. **Loader navigation** — logique `NavigationContext` exige parfois Hero visible / scroll haut ; peut prolonger « Chargement… » selon timing lazy + scroll (vu brièvement en local).
+3. **`testimonials.tsx` dormant** — données présentes sans UI branchée (risque de réactivation accidentelle de contenus non validés).
+4. **i18n dual** — mélange `t()` et ternaires `language === 'fr'` (dette maintenabilité, déjà notée dans audits précédents).
+5. **Production non auditée** — toute divergence éventuelle site public ≠ local reste **non mesurée** ici.
+
+---
+
+## 9. Éléments encore à développer / décider (basé local)
+
+- Remplir `.env` local (EmailJS contact + newsletter, optionnel GA)
+- Polish cohérent pages Services / About (même langage hover que Accueil)
+- Clarifier / supprimer `data/testimonials.tsx` si non souhaité
+- Build prod local + check `preview` avant déploiement
+- Valider WhatsApp / adresse / tarifs métier (hors rendu UI)
+- Phase E qualité : a11y complète, perf Lighthouse, lint global
+
+---
+
+## 10. Distinction explicite des environnements
+
+| Question | Réponse audit |
+|----------|----------------|
+| Le code local contient-il la refonte Hero / header / newsletter ? | **Oui** (fichiers + rendu `localhost:5173`) |
+| Est-ce déployé en production ? | **Non vérifié** |
+| Le remote GitHub contient-il ces commits ? | **Oui** selon `0/0` vs `origin/master` |
+| EmailJS / GA opérationnels localement ? | **Non** (`.env` vide) |
+
+---
+
+## 11. Conclusion
+
+Cet audit décrit **uniquement** l’état du **projet local ouvert dans Cursor**, complété par des checks runtime sur le **serveur de développement local**.  
+Il ne prétend pas refléter kobecorporation.com.
+
+**Prochaine phase UX/technique** doit partir de cet inventaire : stack Vite/React 19 déjà enrichie (hex, header adaptatif, newsletter, EmailJS câblé), **dépendances animation installées** (Phase 2), avec **configuration env** et **qualité lint** comme prochains leviers opérationnels — sans présumer de la prod.
+
+---
+
+## PHASE 2 — PRÉPARATION TECHNIQUE ET ANIMATION
+
+**Date :** 2026-12-13 (workspace local)  
+**Objectif :** préparer l’environnement d’animation sans transformer le design ni brancher d’animations finales.
+
+### 2.1 Vérification de l’état (vs audit Phase 1)
+
+| Affirmation Phase 1 | Statut Phase 2 |
+|---------------------|----------------|
+| React 19 | Confirmé (`^19.2.0`) |
+| Vite 7 | Confirmé (`^7.2.4` / build Vite `7.3.0`) |
+| TypeScript ~5.9 | Confirmé (`~5.9.3`) |
+| Tailwind 3.4 | Confirmé (`^3.4.19`) |
+| Hero + HexField + mascotte | Présents — **non modifiés** |
+| Hooks animation (`useScrollAnimation`, `useParallax`, `useCounter`, `useScrollProgress`…) | Préservés |
+
+### 2.2 Bibliothèques installées
+
+| Package | Version exacte (`npm ls`) | Rôle |
+|---------|---------------------------|------|
+| `gsap` | **3.15.1** | Animations complexes + ScrollTrigger (scroll) |
+| `motion` | **15.0.2** | Micro-interactions / animations de composants React |
+| `lenis` | **1.3.30** | Smooth scrolling (factory prête, **pas** de montage global) |
+| `three` | **0.187.0** | Expériences 3D ponctuelles (import dynamique) |
+| `@types/three` | **0.187.0** (dev) | Types TypeScript pour Three.js |
+
+**Commande d’installation :**  
+`npm install gsap motion lenis three` + `npm install -D @types/three`
+
+**Justification mono-librairie :** une seule lib par rôle (pas de Framer Motion en parallèle de `motion`, pas de locomotive-scroll en parallèle de Lenis).
+
+### 2.3 Organisation technique (`src/lib/animation/`)
+
+| Fichier | Responsabilité |
+|---------|----------------|
+| `motionPrefs.ts` | `prefersReducedMotion`, `isLowPerfMode`, `shouldSimplifyMotion`, `canUseMicroMotion` |
+| `lifecycle.ts` | `useGsapScope` (gsap.context + revert), `useAnimationCleanup` |
+| `gsapSetup.ts` | Enregistrement idempotent ScrollTrigger + `bindLenisToScrollTrigger` (préparé, non activé) |
+| `lenisFactory.ts` | `createLenis()` — retourne `null` si reduced-motion / low-perf |
+| `threeLoader.ts` | `loadThree()` — `import('three')` différé |
+| `index.ts` | Barrel d’export |
+
+**Compatibilité Lenis ↔ GSAP ScrollTrigger :** helper `bindLenisToScrollTrigger` prêt (ticker GSAP + `ScrollTrigger.update`). **Non branché** tant qu’aucun Lenis global n’est monté.
+
+**Hooks existants :** conservés pour les reveals CSS / IntersectionObserver actuels ; à réutiliser ou encapsuler dans les futurs composants motion.
+
+### 2.4 Architecture composants futurs (`src/components/motion/`)
+
+Documentée dans `src/components/motion/README.md` — **non implémentés** :
+
+| Composant | Emplacement | Responsabilité |
+|-----------|-------------|----------------|
+| ScrollReveal | `motion/ScrollReveal.tsx` | Apparition au scroll |
+| TextReveal | `motion/TextReveal.tsx` | Révélation typographique |
+| ImageReveal | `motion/ImageReveal.tsx` | Masque / clip images |
+| Parallax | `motion/Parallax.tsx` | Étendre `useParallax` |
+| MagneticButton | `motion/MagneticButton.tsx` | Attraction pointeur (desktop) |
+| AnimatedCounter | `motion/AnimatedCounter.tsx` | Étendre `useCounter` (données réelles) |
+| PageTransition | `motion/PageTransition.tsx` | Transitions de route non bloquantes |
+| ScrollProgress | déjà `components/ScrollProgress.tsx` | Ne pas dupliquer |
+| HexagonalBackground | déjà `HexField` / HeroBackground | Ne pas dupliquer |
+| InteractiveGlow | `motion/InteractiveGlow.tsx` | Glow pointeur ; off mobile / reduced-motion |
+
+### 2.5 Vérifications exécutées
+
+| Commande | Résultat |
+|----------|----------|
+| `npx tsc -b` | **exit 0** |
+| `npm run lint` | **exit 1** — 21 erreurs, 2 warnings (toutes **préexistantes** ; aucune dans `src/lib/animation/`) |
+| `npm run build` | Vite client **OK** (~10,6 s, 454 modules). Prerender : 1er essai **échec** (`ECONNRESET` téléchargement Chromium Playwright). Retry : `npx playwright install chromium` **OK**, puis `node scripts/prerender.mjs` → **18/18 routes**, « Prerender terminé. » |
+| Tests automatisés unitaires | **Aucun** fichier de test trouvé |
+
+#### Erreurs lint préexistantes (non masquées, non « corrigées » pour faire passer le lint)
+
+- `react-hooks/set-state-in-effect` : CookieConsent, PageLoader, LanguageContext, NavigationContext, useActiveSection, useHeroOverlap, useParallax, useScrollAnimation
+- `react-refresh/only-export-components` : CookieContext, LanguageContext, NavigationContext
+- `@typescript-eslint/no-explicit-any` : About.tsx (×7), Contact.tsx, i18n.ts
+- warnings `exhaustive-deps` : useActiveSection
+
+### 2.6 Performance & accessibilité (constats)
+
+| Sujet | Constat |
+|-------|---------|
+| `prefers-reduced-motion` | CSS (`index.css`) + helpers `motionPrefs` |
+| Mode `low-perf` | Classe `low-perf-mode` + désactivation animations CSS ; `shouldSimplifyMotion()` |
+| Responsive / mobile | Hooks existants désactivent déjà une partie des effets ; futurs composants doivent suivre |
+| Nettoyage animations | `useGsapScope` / `useAnimationCleanup` ; Lenis `destroy` ; Three via dispose côté appelant |
+| Chargement différé | Pages lazy dans App ; Three via `loadThree()` uniquement |
+| Surcharge CPU/GPU | Pas de Lenis/Three/GSAP montés globalement → pas de coût runtime nouveau |
+| React 19 | Dépendances installées sans conflit TypeScript ; libs UI non importées dans le bundle app tant qu’inutilisées (tree-shake / lazy) |
+
+### 2.7 Restrictions respectées
+
+- Pas de changement design (Hero, textes, images, mascotte, fond hexagonal)
+- Pas d’animation finale
+- Pas de smooth scroll global Lenis
+- Pas de commit / push / déploiement
+- Pas de modification secrets / `.env` prod
+
+### 2.8 Prochaines étapes recommandées
+
+1. Implémenter les composants `motion/*` un par un, en partant de ScrollReveal / TextReveal.
+2. Brancher Lenis **global** uniquement après validation mobile + `bindLenisToScrollTrigger`.
+3. Traiter la dette lint préexistante (setState-in-effect / `any`) dans une passe qualité dédiée.
+4. Remplir `.env` local (EmailJS / GA) hors scope animation.
+5. Valider perf mobile (Chrome DevTools / Lighthouse) une fois les premières animations branchées.
+
+---
+
+*Fin du rapport — workspace local = source de vérité. Phase 2 = préparation technique uniquement.*
