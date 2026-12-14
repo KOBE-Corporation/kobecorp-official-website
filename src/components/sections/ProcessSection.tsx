@@ -105,7 +105,7 @@ function ProcessStepCard({
       <Card
         elevation="md"
         hover={false}
-        className={`group relative w-full lg:w-[calc(50%-40px)] ${
+        className={`kobe-card group relative w-full lg:w-[calc(50%-40px)] ${
           stepVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
         }`}
         style={{ transitionDelay: `${index * 150}ms` }}
@@ -168,9 +168,9 @@ function ProcessSection() {
 
       <div className="relative">
         <div className="absolute left-1/2 top-0 hidden h-full w-1 -translate-x-1/2 lg:block">
-          <div className="absolute inset-0 bg-neutral-200 opacity-30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-200/40 via-neutral-200/50 to-accent-200/30" />
           <div
-            className="absolute top-0 left-0 w-full bg-brand-500 transition-all duration-1000"
+            className="absolute top-0 left-0 w-full bg-gradient-to-b from-brand-500 via-brand-400 to-accent-400 transition-all duration-1000"
             style={{
               height: isVisible ? '100%' : '0%',
               transitionDelay: '500ms',

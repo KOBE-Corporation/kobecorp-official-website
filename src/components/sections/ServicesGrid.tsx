@@ -52,7 +52,7 @@ function ServicesGrid({ showIntro = true }: ServicesGridProps) {
           <Card
             key={service.slug}
             elevation="md"
-            className={`group relative flex h-full flex-col gap-4 overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-[0_22px_50px_-28px_rgba(0,113,252,0.45)] ${
+            className={`kobe-card group relative flex h-full flex-col gap-4 overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-[0_22px_50px_-28px_rgba(0,113,252,0.45)] ${
               isVisible
                 ? 'translate-y-0 opacity-100'
                 : 'translate-y-8 opacity-0'

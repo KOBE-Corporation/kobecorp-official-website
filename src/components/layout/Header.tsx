@@ -1,4 +1,4 @@
-import { useState, memo, useMemo } from 'react'
+import { useState, memo, useMemo, useEffect } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import {
   ArrowRightIcon,
@@ -27,12 +27,22 @@ const Header = memo(function Header() {
   const lp = useLocalizedPath()
   const location = useLocation()
   const overHero = useHeroOverlap(64)
+  const [atTop, setAtTop] = useState(true)
 
   const isHome =
     /^\/(fr|en)\/?$/.test(location.pathname) || location.pathname === '/'
   const activeSection = useActiveSection(HOME_SECTION_IDS, isHome)
 
-  const dark = overHero && !mobileMenuOpen
+  useEffect(() => {
+    const onScroll = () => {
+      const next = window.scrollY < 72
+      setAtTop((prev) => (prev === next ? prev : next))
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [location.pathname])
+
+  const dark = !mobileMenuOpen && (overHero || (isHome && atTop))
 
   const slogan = language === 'fr' ? companyInfo.sloganFr : companyInfo.slogan
 
@@ -57,8 +67,8 @@ const Header = memo(function Header() {
     <header
       className={`sticky top-0 z-50 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-400 ease-out ${
         dark
-          ? 'border-b border-white/10 bg-night-bg/55 shadow-none backdrop-blur-xl'
-          : 'border-b border-neutral-200/90 bg-white/85 shadow-subtle backdrop-blur-md'
+          ? 'border-b border-white/10 bg-night-bg/80 shadow-[0_8px_32px_-18px_rgba(0,0,0,0.65)] backdrop-blur-xl'
+          : 'border-b border-neutral-200/90 bg-white/88 shadow-subtle backdrop-blur-md'
       }`}
     >
       <ScrollProgress />

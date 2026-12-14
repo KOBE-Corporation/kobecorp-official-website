@@ -375,7 +375,6 @@ select:focus-visible {
     transparent 70%
   );
   transition: opacity 0.4s ease;
-  mix-blend-mode: screen;
 }
 
 @media (pointer: fine) {
@@ -448,25 +447,66 @@ select:focus-visible {
   outline-offset: 3px;
 }
 
-/* Hero : réseau visible à droite, respiration à gauche */
+.hero-readability-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(5, 9, 20, 0.72) 0%,
+    rgba(5, 9, 20, 0.48) 38%,
+    rgba(5, 9, 20, 0.18) 58%,
+    transparent 78%
+  );
+}
+
+/* Hero : hexagones visibles, plus denses à droite */
 .hero-hex-field {
-  opacity: 0.9;
+  opacity: 1;
   -webkit-mask-image: linear-gradient(
     90deg,
-    transparent 0%,
-    transparent 28%,
-    rgba(0, 0, 0, 0.22) 46%,
-    rgba(0, 0, 0, 0.72) 60%,
-    #000 76%
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.4) 30%,
+    rgba(0, 0, 0, 0.78) 52%,
+    #000 72%
   );
   mask-image: linear-gradient(
     90deg,
-    transparent 0%,
-    transparent 28%,
-    rgba(0, 0, 0, 0.22) 46%,
-    rgba(0, 0, 0, 0.72) 60%,
-    #000 76%
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.4) 30%,
+    rgba(0, 0, 0, 0.78) 52%,
+    #000 72%
   );
+}
+
+.home-continue {
+  background: linear-gradient(
+    180deg,
+    #0d1b30 0%,
+    #12243c 7%,
+    #eef4fb 18%,
+    #f8fafc 28%,
+    #ffffff 42%
+  );
+}
+
+.mission-panel {
+  border: 1px solid rgba(0, 113, 252, 0.18);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, #f3f8ff 52%, #fff8e8 100%);
+  box-shadow:
+    0 24px 60px -36px rgba(0, 113, 252, 0.4),
+    0 0 0 1px rgba(253, 192, 2, 0.08);
+}
+
+.mission-hex-field {
+  opacity: 0.55;
+}
+
+.kobe-card {
+  border-color: rgba(0, 113, 252, 0.12);
+  background-image: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+}
+
+.kobe-card:hover {
+  border-color: rgba(0, 113, 252, 0.32);
+  box-shadow: 0 22px 50px -28px rgba(0, 113, 252, 0.42);
 }
 
 .hero-bg-scroll-layer {
@@ -479,29 +519,41 @@ select:focus-visible {
 
 @media (max-width: 767px) {
   .hex-field {
-    opacity: 0.5;
+    opacity: 0.75;
+  }
+
+  .hero-readability-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(5, 9, 20, 0.55) 0%,
+      rgba(5, 9, 20, 0.42) 45%,
+      rgba(5, 9, 20, 0.22) 100%
+    );
   }
 
   .hero-hex-field {
-    opacity: 0.42;
+    opacity: 0.85;
     -webkit-mask-image: linear-gradient(
       180deg,
-      transparent 0%,
-      rgba(0, 0, 0, 0.2) 35%,
-      rgba(0, 0, 0, 0.55) 58%,
+      rgba(0, 0, 0, 0.35) 0%,
+      rgba(0, 0, 0, 0.55) 40%,
       #000 100%
     );
     mask-image: linear-gradient(
       180deg,
-      transparent 0%,
-      rgba(0, 0, 0, 0.2) 35%,
-      rgba(0, 0, 0, 0.55) 58%,
+      rgba(0, 0, 0, 0.35) 0%,
+      rgba(0, 0, 0, 0.55) 40%,
       #000 100%
     );
   }
 
   .hex-energy {
     opacity: 0.35;
+  }
+
+  .hex-particles,
+  .hex-link-pulse {
+    display: none;
   }
 
   .footer-hex-field {

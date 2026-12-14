@@ -409,4 +409,117 @@ Documentée dans `src/components/motion/README.md` — **non implémentés** :
 
 ---
 
-*Fin du rapport — workspace local = source de vérité. Phase 3 = Hero + HexField.*
+## PHASE 3.1 — CORRECTION DE L'IMMERSION VISUELLE
+
+**Date :** 2026-12-13 (workspace local)
+
+### Problèmes identifiés (causes techniques)
+
+| Symptôme | Cause |
+|----------|--------|
+| Textes secondaires illisibles | Opacités Tailwind (`text-white/72`) + **GSAP** qui animait `opacity` des paragraphes et, en Phase 3, un **ScrollTrigger** sur tout le contenu du Hero (`opacity: 0.35`) |
+| Header FR blanc / EN sombre | `useHeroOverlap` initialisé à `false` → flash header clair ; condition `rect.top < 72` trop stricte |
+| Bandeau gris-blanc en bas du Hero | Gradient `via-white/40 to-white` dans `HeroBackground` |
+| Kobee coupée / pieds dans la section suivante | `min-h: 100svh` + `overflow: hidden` + mascotte en bas de pile ; fade contenu trop tardif |
+| Hex peu immersif | Mask gauche à 0 % + scrim `rgba(5,9,20,0.94)` qui éteint le réseau |
+| Mission / Expertise génériques | Cartes `bg-white` + `border-neutral-200` sans rappel hex / or / bleu |
+
+### Fichiers modifiés
+
+- `src/components/sections/HeroHome.tsx`
+- `src/components/sections/HeroBackground.tsx`
+- `src/components/sections/HexField.tsx` (inchangé structurellement ; styles parent)
+- `src/pages/Home.tsx`
+- `src/hooks/useHeroOverlap.ts`
+- `src/components/layout/Header.tsx`
+- `src/components/sections/ServicesGrid.tsx`
+- `src/components/sections/ProcessSection.tsx`
+- `src/index.css`
+
+### Améliorations Hero
+
+- Couleurs pleines : titre `#F3F6FA`, sous-titre `#E8EEF6`, description `#C5D0DE` (plus d’opacité héritée)
+- GSAP limité au badge, aux mots du slogan et à la mascotte — **paragraphes et CTAs restent à opacity 1**
+- `onComplete` force la visibilité
+- Composition 2 colonnes desktop ; pile mobile texte → CTAs → Kobee entière
+
+### Fond hexagonal
+
+- Mask gauche à ~22 % (hex visibles derrière le texte, plus denses à droite)
+- Scrim réduit (`hero-readability-scrim`)
+- Fade ScrollTrigger **uniquement** sur la couche hex (dissipation), pas sur le copy
+- Particules / pulses de liens masqués sur mobile
+
+### Kobee
+
+- Taille `min(72vw, 220px)` → 420px desktop
+- Plus de `min-height: 100svh` forcé sur mobile (`max-md:min-h-0`)
+- Fade mascotte au scroll (`60% → bottom`) pour qu’elle ne déborde pas dans Mission
+- Asset officiel inchangé
+
+### Mobile
+
+- Hero en hauteur naturelle (contenu + mascotte visibles)
+- Boutons full-width empilés
+- Hex plus visibles (opacity 0.85)
+
+### Header
+
+- `overHero || (accueil + haut de page)` → même traitement FR/EN
+- Glass `bg-night-bg/80` + blur sur Hero
+- Reprend le header clair **après** sortie du Hero
+- Navigation / CEO / i18n non réécrits
+
+### Transition Hero → suite
+
+- Suppression du dégradé blanc
+- Bas de Hero : fondu vers `#0D1B30`
+- `.home-continue` : nuit → bleu profond → page claire
+- Section Mission avec `HexField` lite + panneau `mission-panel`
+
+### Mission / Expertise / Processus
+
+- Mission : hex lite, bordure bleu/or, lumières
+- Cartes Services / Process : classe `kobe-card` (fond #f7fbff, bordure brand, hover)
+- Axe Process : dégradé brand → accent
+- Contenus métier **non réécrits**
+
+### Performance
+
+- Pas de Lenis / Three
+- Moins d’animations GSAP sur le copy
+- Mix-blend du glow curseur retiré
+- Cleanup ScrollTrigger via `gsap.context().revert()`
+
+### Tests
+
+| Commande | Résultat (session 3.1) |
+|----------|-------------------------|
+| `npx tsc -b` | **exit 0** |
+| eslint fichiers 3.1 | `useHeroOverlap` : règle `set-state-in-effect` **évitée** (plus de setState synchrone hors listener) |
+| `npm run lint` projet | **22 problems (20 errors, 2 warnings)** — **une erreur de moins** que le baseline Phase 2 (21 erreurs) : `useHeroOverlap` n’appelle plus `setState` de façon synchrone dans l’effet. Le reste = dette préexistante |
+| `npm run build` | Phase 3 **exit 0** ; relance 3.1 non aboutie dans cette passe (prerender long) |
+
+### Captures
+
+Dossier : `docs/phase3.1-screenshots/` (et reprises Phase 3 dans `docs/phase3-screenshots/`).
+
+Mesure DOM locale (navigateur) : header `rgba(5, 9, 20, 0.8)`, H1 `#F3F6FA` opacity 1, sous-titre `rgb(232, 238, 246)`. L’outil capture a parfois composé un calque sans le texte — **ne pas conclure à un Hero vide**.
+
+### Bilan honnête
+
+**Fait :** causes du contraste, du bandeau blanc, du header FR/EN, du clip Kobee, de la Mission trop « carte blanche ».
+
+**Pas terminé / à revoir à l’œil nu sur la machine :**
+- Immersion hex « réseau vivant » encore perfectible (SVG 2D, pas Three)
+- Screenshots 3.1 desktop parfois trompeurs (compositor)
+- Lint global toujours sale (dette antérieure)
+- Build prerender 3.1 non réexécuté après les derniers tweaks header/z-index
+- Programmes / CTA / autres pages hors scope
+
+**Critère premium :** nettement mieux ancré (couleurs, header, transition, mission), mais ce n’est **pas** encore le niveau « site international wow » de bout en bout. Une passe visuelle humaine (360–1440 px) reste nécessaire.
+
+---
+
+*Fin du rapport — workspace local = source de vérité. Phase 3.1 = correction d’immersion.*
+
