@@ -18,6 +18,9 @@ export const BRAND_MASCOT_PATH = '/assets/brand/kobe-bee-mascot-original.png'
 /** Visuel Mission — interface tech / Afrique (Home) */
 export const BRAND_MISSION_IMAGE_PATH = '/assets/brand/mission-africa-tech.jpg'
 
+/** Visuel Expertises — hub 3D connecté (Home) */
+export const BRAND_SERVICES_HUB_PATH = '/assets/brand/kobe-services-hub.jpg'
+
 /** Alias UI / schema : logo officiel avec fond */
 export const BRAND_IMAGE_PATH = BRAND_LOGO_FULL_PATH
 export const BRAND_IMAGE_URL = `https://www.kobecorporation.com${BRAND_LOGO_FULL_PATH}`

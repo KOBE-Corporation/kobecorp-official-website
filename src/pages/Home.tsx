@@ -5,6 +5,7 @@ import PartnersSection from '../components/sections/PartnersSection'
 import ServicesGrid from '../components/sections/ServicesGrid'
 import ImpactSplit from '../components/sections/ImpactSplit'
 import ProgramsPreview from '../components/sections/ProgramsPreview'
+import PortfolioPreview from '../components/sections/PortfolioPreview'
 import MissionsSection from '../components/sections/MissionsSection'
 import BuildPrinciples from '../components/sections/BuildPrinciples'
 import ProcessSection from '../components/sections/ProcessSection'
@@ -50,14 +51,15 @@ function Home() {
         <MissionShowcase />
       </div>
       <ServicesGrid />
-      <ImpactSplit />
       <ProgramsPreview />
-      <MissionsSection />
-      <BuildPrinciples />
+      <ImpactSplit />
+      <PortfolioPreview />
       <ProcessSection />
+      <BuildPrinciples />
+      <StackMarquee />
+      <MissionsSection />
       <TestimonialsSection />
       <CTASection />
-      <StackMarquee />
       <PartnersSection />
     </>
   )

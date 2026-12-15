@@ -1,4 +1,4 @@
-import { useState, memo, useMemo, useEffect } from 'react'
+import { useState, memo, useEffect } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import {
   ArrowRightIcon,
@@ -25,6 +25,7 @@ const HOME_SECTION_IDS = [
   'services',
   'impact',
   'programs',
+  'portfolio',
   'missions',
   'principles',
   'process',
@@ -56,23 +57,6 @@ const Header = memo(function Header() {
   /** FR : garder le mot « héritage » entier avant l’ellipse dans le header étroit */
   const headerSlogan =
     language === 'fr' ? 'Nous bâtissons votre héritage…' : slogan
-
-  const sectionHint = useMemo(() => {
-    if (!isHome || !activeSection || activeSection === 'hero') return null
-    const map: Record<string, { fr: string; en: string }> = {
-      mission: { fr: 'Mission', en: 'Mission' },
-      stack: { fr: 'Stack', en: 'Stack' },
-      services: { fr: 'Services', en: 'Services' },
-      impact: { fr: 'Impact', en: 'Impact' },
-      programs: { fr: 'Écosystème', en: 'Ecosystem' },
-      missions: { fr: 'Engagements', en: 'Commitments' },
-      principles: { fr: 'Ingénierie', en: 'Engineering' },
-      process: { fr: 'Processus', en: 'Process' },
-      voices: { fr: 'Témoignages', en: 'Testimonials' },
-      cta: { fr: 'Contact', en: 'Contact' },
-    }
-    return map[activeSection]?.[language] ?? null
-  }, [activeSection, isHome, language])
 
   const toggleLanguage = () => {
     setLanguage(language === 'fr' ? 'en' : 'fr')
@@ -119,15 +103,7 @@ const Header = memo(function Header() {
               }`}
               title={slogan}
             >
-              {sectionHint ? (
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="hidden sm:inline opacity-70">{headerSlogan}</span>
-                  <span className="hidden h-1 w-1 rounded-full bg-current opacity-40 sm:inline" />
-                  <span className={heroGlass ? 'text-white/90' : 'text-brand-600'}>{sectionHint}</span>
-                </span>
-              ) : (
-                headerSlogan
-              )}
+              {headerSlogan}
             </p>
           </div>
         </NavLink>

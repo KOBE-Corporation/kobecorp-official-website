@@ -91,6 +91,11 @@ export const translations = {
       },
       services: {
         title: 'Nos Expertises',
+        headline: 'Votre partenaire tech tout-en-un pour faire grandir votre activité',
+        headlineLine1: 'Votre partenaire tech tout-en-un',
+        headlineLine2: 'pour faire grandir votre activité',
+        subtitle:
+          'Pas de flou. Pas de downtime inutile. Une équipe qui fait tourner vos logiciels en coulisses.',
         service1: {
           title: 'Développement Logiciel',
           desc: 'Applications web, mobiles et desktop sur mesure pour répondre à vos besoins spécifiques',
@@ -128,14 +133,17 @@ export const translations = {
         footnote: 'Un extrait de collaborations — la suite se construit avec vous.',
       },
       impact: {
-        eyebrow: 'Impact',
-        title: 'Des livraisons qui tiennent en production',
-        text: 'Clarté, fiabilité et vitesse — mesurées sur le terrain, pas sur des slides.',
+        eyebrow: 'Notre impact',
+        titleBefore: 'Un engagement',
+        titleAccent1: 'durable',
+        titleMid: 'pour une',
+        titleAccent2: 'Afrique connectée',
+        text: 'Nous mettons la technologie au service du développement, de l’éducation et de l’innovation en Afrique.',
         items: {
-          uptime: { value: '99.9%', label: 'Objectif disponibilité' },
-          delivery: { value: '4–12', label: 'Semaines vers un MVP solide' },
-          support: { value: '24/7', label: 'Accompagnement réactif' },
-          focus: { value: '100%', label: 'Solutions sur mesure' },
+          talents: { value: '+20', label: 'Talents formés' },
+          projects: { value: '+10', label: 'Projets réalisés' },
+          continent: { value: '∞', label: 'Tous les continents' },
+          legacy: { value: 'impact', label: 'Impact durable' },
         },
       },
       principles: {
@@ -332,6 +340,11 @@ export const translations = {
       },
       services: {
         title: 'Our Expertise',
+        headline: 'Your all-in-one tech partner for growing businesses',
+        headlineLine1: 'Your all-in-one tech partner',
+        headlineLine2: 'for growing businesses',
+        subtitle:
+          'No downtime. No confusion. Just a team that keeps everything running behind the scenes.',
         service1: {
           title: 'Software Development',
           desc: 'Custom web, mobile and desktop applications tailored to your specific needs',
@@ -369,14 +382,17 @@ export const translations = {
         footnote: 'A sample of collaborations — the next chapter is built with you.',
       },
       impact: {
-        eyebrow: 'Impact',
-        title: 'Shipments that hold in production',
-        text: 'Clarity, reliability, and speed — measured in the field, not on slides.',
+        eyebrow: 'Our impact',
+        titleBefore: 'A',
+        titleAccent1: 'lasting',
+        titleMid: 'commitment to a',
+        titleAccent2: 'connected Africa',
+        text: 'We put technology at the service of development, education and innovation in Africa.',
         items: {
-          uptime: { value: '99.9%', label: 'Availability target' },
-          delivery: { value: '4–12', label: 'Weeks to a solid MVP' },
-          support: { value: '24/7', label: 'Responsive support' },
-          focus: { value: '100%', label: 'Custom solutions' },
+          talents: { value: '+20', label: 'Talents trained' },
+          projects: { value: '+10', label: 'Projects delivered' },
+          continent: { value: '∞', label: 'All continents' },
+          legacy: { value: 'impact', label: 'Lasting impact' },
         },
       },
       principles: {
