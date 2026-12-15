@@ -54,8 +54,27 @@ function Home() {
       <ProgramsPreview />
       <ImpactSplit />
       <PortfolioPreview />
-      <ProcessSection />
-      <BuildPrinciples />
+      {/* Bande nuit continue Process + Principes */}
+      <div id="approach-band" className="relative isolate bg-night-bg text-[#f3f6fa]">
+        <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="pointer-events-none absolute inset-0 bg-[#050914]" />
+          <div className="process-bg-glow pointer-events-none absolute inset-0" />
+          <div className="process-bg-streaks pointer-events-none absolute inset-0" />
+          <div className="principles-bg-grid pointer-events-none absolute inset-0 opacity-70" />
+          <div className="process-bg-orbs pointer-events-none absolute inset-0">
+            <span className="process-orb process-orb--cyan" />
+            <span className="process-orb process-orb--amber" />
+            <span className="process-orb process-orb--blue" />
+          </div>
+          <div className="pointer-events-none absolute inset-0 opacity-40">
+            <HexField density="lite" idPrefix="approach-hex" />
+          </div>
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,9,20,0.2)_0%,transparent_12%,transparent_88%,rgba(5,9,20,0.35)_100%)]" />
+        </div>
+
+        <ProcessSection />
+        <BuildPrinciples />
+      </div>
       <StackMarquee />
       <MissionsSection />
       <TestimonialsSection />
