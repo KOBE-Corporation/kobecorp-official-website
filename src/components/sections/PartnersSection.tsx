@@ -8,11 +8,11 @@ function PartnerChip({ partner }: { partner: Partner }) {
       src={partner.logoUrl}
       alt={partner.name}
       title={partner.name}
-      width={112}
-      height={40}
+      width={336}
+      height={120}
       loading="lazy"
       decoding="async"
-      className="h-10 w-auto max-w-[8rem] shrink-0 object-contain opacity-90"
+      className="h-[7.5rem] w-auto max-w-[24rem] shrink-0 object-contain opacity-90"
     />
   )
 }
