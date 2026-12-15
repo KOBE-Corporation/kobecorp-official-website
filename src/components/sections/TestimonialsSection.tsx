@@ -5,7 +5,6 @@ import { useLanguage } from '../../contexts/LanguageContext'
 import { testimonials } from '../../data/testimonials'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import { shouldSimplifyMotion } from '../../lib/animation'
-import { HexField } from './HexField'
 
 const AUTO_MS = 6000
 
@@ -31,19 +30,11 @@ function TestimonialsSection() {
     <section
       id="voices"
       ref={elementRef}
-      className="section-band section-band-night relative overflow-hidden"
+      className="section-band relative"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true">
-        <HexField density="lite" idPrefix="voices-hex" />
-      </div>
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(0,113,252,0.22),transparent_50%),radial-gradient(ellipse_at_85%_100%,rgba(253,192,2,0.1),transparent_40%)]"
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-20 sm:px-6 md:pb-12 md:pt-28 lg:px-8">
         <div
           className={`mb-12 text-center transition-all duration-700 md:mb-16 ${
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'

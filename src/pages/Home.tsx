@@ -77,8 +77,27 @@ function Home() {
       </div>
       <StackMarquee />
       <MissionsSection />
-      <TestimonialsSection />
-      <CTASection />
+      {/* Bande nuit continue Voices + CTA */}
+      <div id="legacy-band" className="relative isolate bg-night-bg text-[#f3f6fa]">
+        <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="pointer-events-none absolute inset-0 bg-[#050914]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_8%,rgba(0,113,252,0.26),transparent_48%),radial-gradient(ellipse_at_85%_55%,rgba(253,192,2,0.12),transparent_42%),radial-gradient(ellipse_at_40%_100%,rgba(0,113,252,0.28),transparent_50%)]" />
+          <div className="process-bg-streaks pointer-events-none absolute inset-0 opacity-70" />
+          <div className="principles-bg-grid pointer-events-none absolute inset-0 opacity-55" />
+          <div className="process-bg-orbs pointer-events-none absolute inset-0">
+            <span className="process-orb process-orb--blue" />
+            <span className="process-orb process-orb--amber" />
+            <span className="process-orb process-orb--cyan" />
+          </div>
+          <div className="pointer-events-none absolute inset-0 opacity-40">
+            <HexField density="lite" idPrefix="legacy-hex" />
+          </div>
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,9,20,0.2)_0%,transparent_12%,transparent_88%,rgba(5,9,20,0.4)_100%)]" />
+        </div>
+
+        <TestimonialsSection />
+        <CTASection />
+      </div>
       <PartnersSection />
     </>
   )

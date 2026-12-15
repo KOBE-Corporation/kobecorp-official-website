@@ -2,7 +2,6 @@ import { ArrowRightIcon } from '@heroicons/react/24/outline'
 import { useLanguage } from '../../contexts/LanguageContext'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import { Button } from '../ui/Button'
-import { HexField } from './HexField'
 
 function CTASection() {
   const { language, t } = useLanguage()
@@ -12,17 +11,9 @@ function CTASection() {
     <section
       id="cta"
       ref={elementRef}
-      className="section-band section-band-cta relative overflow-hidden"
+      className="section-band relative"
     >
-      <div className="pointer-events-none absolute inset-0 opacity-45" aria-hidden="true">
-        <HexField density="lite" idPrefix="cta-hex" />
-      </div>
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_0%_50%,rgba(0,113,252,0.4),transparent_45%),radial-gradient(ellipse_at_100%_80%,rgba(253,192,2,0.2),transparent_40%)]"
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-4 sm:px-6 md:pb-28 md:pt-2 lg:px-8">
         <div
           className={`grid items-center gap-12 overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 backdrop-blur-md md:grid-cols-12 md:gap-8 md:p-12 lg:p-16 transition-all duration-1000 ease-out ${
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
