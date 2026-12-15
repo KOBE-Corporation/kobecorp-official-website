@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { ComponentType } from 'react'
 import {
   LightBulbIcon,
@@ -10,7 +11,6 @@ import {
 import { useLanguage } from '../../contexts/LanguageContext'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import { Button } from '../ui/Button'
-import { HexField } from './HexField'
 
 interface ProcessStep {
   icon: ComponentType<{ className?: string }>
@@ -71,18 +71,19 @@ const processSteps: ProcessStep[] = [
 function ProcessSection() {
   const { language } = useLanguage()
   const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.08 })
+  const [active, setActive] = useState(0)
+
+  const step = processSteps[active]
+  const StepIcon = step.icon
 
   return (
     <section
       ref={elementRef}
       id="process"
-      className="section-band section-band-night relative overflow-hidden"
+      className="section-band section-band-frost relative overflow-hidden"
     >
-      <div className="pointer-events-none absolute inset-0 opacity-30" aria-hidden="true">
-        <HexField density="lite" idPrefix="process-hex" />
-      </div>
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(0,113,252,0.18),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(0,113,252,0.08),transparent_50%),radial-gradient(ellipse_at_100%_100%,rgba(253,192,2,0.06),transparent_40%)]"
         aria-hidden="true"
       />
 
@@ -92,64 +93,128 @@ function ProcessSection() {
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
           }`}
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent-400">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-600">
             {language === 'fr' ? 'Notre Approche' : 'Our Approach'}
           </p>
-          <h2 className="mt-3 font-display text-3xl text-white md:text-5xl">
+          <h2 className="mt-3 font-display text-3xl text-ink md:text-5xl">
             {language === 'fr'
               ? 'Un Processus Structuré pour Votre Réussite'
               : 'A Structured Process for Your Success'}
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/65 md:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-neutral-600 md:text-lg">
             {language === 'fr'
               ? 'De la conception à la mise en production, nous vous accompagnons à chaque étape avec une méthodologie éprouvée et une communication transparente.'
               : 'From design to production, we accompany you at every step with proven methodology and transparent communication.'}
           </p>
         </div>
 
-        <ol className="relative mt-16 space-y-5 md:mt-20">
+        {/* Pipeline horizontal */}
+        <ol
+          className={`relative mt-14 flex gap-2 overflow-x-auto pb-2 md:mt-16 md:grid md:grid-cols-5 md:gap-3 md:overflow-visible md:pb-0 transition-all duration-700 ${
+            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+          }`}
+        >
+          {/* Ligne de connexion desktop */}
           <div
-            className="pointer-events-none absolute left-[1.65rem] top-4 hidden h-[calc(100%-2rem)] w-px bg-gradient-to-b from-brand-400 via-accent-400/80 to-transparent md:left-[2.15rem] md:block"
+            className="pointer-events-none absolute left-[10%] right-[10%] top-7 hidden h-px bg-gradient-to-r from-brand-200 via-brand-400 to-brand-200 md:block"
             aria-hidden="true"
           />
 
-          {processSteps.map((step, index) => {
-            const Icon = step.icon
+          {processSteps.map((item, index) => {
+            const Icon = item.icon
+            const isActive = active === index
             return (
-              <li
-                key={step.title}
-                className={`group relative grid gap-4 rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md transition-all duration-500 hover:border-brand-400/35 hover:bg-white/[0.07] md:grid-cols-[4.5rem_1fr] md:gap-6 md:p-7 ${
-                  isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-                }`}
-                style={{ transitionDelay: `${120 + index * 80}ms` }}
-              >
-                <div className="relative z-10 flex items-start gap-4 md:block">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-brand-500/25 text-brand-200 transition-colors group-hover:border-accent-400/40 group-hover:text-accent-300 md:h-14 md:w-14">
+              <li key={item.title} className="relative min-w-[9.5rem] flex-1 md:min-w-0">
+                <button
+                  type="button"
+                  onClick={() => setActive(index)}
+                  onMouseEnter={() => setActive(index)}
+                  className={`group flex w-full flex-col items-center gap-3 rounded-2xl border px-3 py-4 text-center transition-all duration-300 ${
+                    isActive
+                      ? 'border-brand-300 bg-white shadow-[0_18px_40px_-24px_rgba(0,113,252,0.45)]'
+                      : 'border-transparent bg-transparent hover:border-brand-100 hover:bg-white/70'
+                  }`}
+                >
+                  <span
+                    className={`relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl transition-all duration-300 ${
+                      isActive
+                        ? 'bg-brand-500 text-white shadow-lg shadow-brand-500/30'
+                        : 'border border-brand-100 bg-white text-brand-600'
+                    }`}
+                  >
                     <Icon className="h-6 w-6" />
-                  </div>
-                  <span className="font-display text-sm font-semibold text-accent-400 md:mt-3 md:block md:text-center">
+                  </span>
+                  <span
+                    className={`font-display text-xs font-semibold tracking-[0.15em] ${
+                      isActive ? 'text-brand-600' : 'text-neutral-400'
+                    }`}
+                  >
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                </div>
-                <div>
-                  <h3 className="font-display text-xl text-white md:text-2xl">
-                    {language === 'fr' ? step.title : step.titleEn}
-                  </h3>
-                  <p className="mt-2 max-w-3xl text-sm leading-relaxed text-white/60 md:text-base">
-                    {language === 'fr' ? step.description : step.descriptionEn}
-                  </p>
-                </div>
+                  <span
+                    className={`line-clamp-2 font-display text-sm leading-snug ${
+                      isActive ? 'text-ink' : 'text-neutral-500'
+                    }`}
+                  >
+                    {language === 'fr' ? item.title : item.titleEn}
+                  </span>
+                </button>
               </li>
             )
           })}
         </ol>
 
+        {/* Panneau détail */}
         <div
-          className={`mt-14 text-center transition-all duration-700 delay-500 ${
+          className={`mt-8 overflow-hidden rounded-[2rem] border border-brand-100 bg-white shadow-[0_28px_60px_-36px_rgba(0,113,252,0.3)] transition-all duration-700 md:mt-10 ${
+            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+          }`}
+        >
+          <div className="grid md:grid-cols-12">
+            <div className="relative flex min-h-[240px] items-end overflow-hidden bg-[#050914] p-8 md:col-span-4 md:min-h-[280px] md:p-10 lg:min-h-full">
+              <div
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_80%,rgba(0,113,252,0.28),transparent_55%),radial-gradient(ellipse_at_90%_10%,rgba(253,192,2,0.1),transparent_40%)]"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full border border-white/10"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute bottom-16 left-8 h-24 w-24 rotate-12 rounded-3xl border border-brand-400/20"
+                aria-hidden="true"
+              />
+              <div key={step.title} className="relative z-10 animate-fadeInUp">
+                <StepIcon className="mb-6 h-12 w-12 text-brand-400" />
+                <p className="font-display text-6xl leading-none text-white md:text-7xl">
+                  {String(active + 1).padStart(2, '0')}
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-col justify-center p-8 md:col-span-8 md:p-12">
+              <div key={`copy-${step.title}`} className="animate-fadeInUp">
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-600">
+                  {language === 'fr' ? 'Étape' : 'Step'} {String(active + 1).padStart(2, '0')}
+                  <span className="mx-2 text-neutral-300">/</span>
+                  {String(processSteps.length).padStart(2, '0')}
+                </p>
+                <h3 className="mt-3 font-display text-2xl text-ink md:text-3xl">
+                  {language === 'fr' ? step.title : step.titleEn}
+                </h3>
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-neutral-600 md:text-lg">
+                  {language === 'fr' ? step.description : step.descriptionEn}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          className={`mt-12 text-center transition-all duration-700 delay-300 ${
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
           }`}
         >
-          <p className="mb-6 text-lg text-white/70">
+          <p className="mb-6 text-lg text-neutral-600">
             {language === 'fr' ? 'Prêt à démarrer votre projet ?' : 'Ready to start your project?'}
           </p>
           <Button

@@ -72,7 +72,7 @@ function ServicesGrid({ showIntro = true }: ServicesGridProps) {
                 aria-hidden="true"
               />
               <div className="relative mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-500/30">
-                <div className="[&_svg]:h-7 [&_svg]:w-7">{featured.icon}</div>
+                <div className="[&_svg]:h-7 [&_svg]:w-7 [&_svg]:!text-white">{featured.icon}</div>
               </div>
               <h3 className="relative font-display text-2xl text-ink md:text-3xl">
                 {language === 'fr' ? featured.title : featured.titleEn}
@@ -101,7 +101,7 @@ function ServicesGrid({ showIntro = true }: ServicesGridProps) {
               >
                 <div className="mb-4 flex items-start justify-between gap-3">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-500/25">
-                    <div className="scale-90 [&_svg]:h-5 [&_svg]:w-5">{service.icon}</div>
+                    <div className="scale-90 [&_svg]:h-5 [&_svg]:w-5 [&_svg]:!text-white">{service.icon}</div>
                   </div>
                   <span className="font-display text-xs font-semibold text-brand-400/70">
                     {String(index + 2).padStart(2, '0')}

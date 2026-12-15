@@ -494,10 +494,21 @@ select:focus-visible {
   color: #f3f6fa;
 }
 
+.section-band-ink {
+  background: #000000;
+  color: #f3f6fa;
+}
+
 .section-band-frost {
   background:
     radial-gradient(ellipse at 0% 0%, rgba(0, 113, 252, 0.07), transparent 42%),
     linear-gradient(180deg, #eef4fb 0%, #f8fafc 45%, #ffffff 100%);
+}
+
+.section-band-paper {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(0, 113, 252, 0.05), transparent 40%),
+    linear-gradient(180deg, #ffffff 0%, #f5f8fc 100%);
 }
 
 .section-band-cta {
@@ -510,6 +521,62 @@ select:focus-visible {
 
 .immersive-tile {
   isolation: isolate;
+}
+
+/* Marquee stack tech */
+@keyframes stack-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes voices-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.stack-marquee-track {
+  animation: stack-marquee 160s linear infinite;
+}
+
+.stack-marquee-track--reverse {
+  animation-direction: reverse;
+  animation-duration: 190s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-marquee-track,
+  .stack-marquee-track--reverse,
+  .impact-orbit,
+  .impact-orbit--slow {
+    animation: none !important;
+  }
+}
+
+/* Orbit Impact */
+@keyframes impact-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.impact-orbit {
+  animation: impact-spin 28s linear infinite;
+}
+
+.impact-orbit--slow {
+  animation-duration: 48s;
+  animation-direction: reverse;
 }
 
 .hero-bg-scroll-layer {

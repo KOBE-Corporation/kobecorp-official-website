@@ -103,8 +103,55 @@ export const translations = {
         openSource: 'Open Source',
         networking: 'Networking',
       },
+      stack: {
+        eyebrow: 'Stack & Craft',
+        title: 'Les technologies qui portent vos produits',
+      },
+      partners: {
+        eyebrow: 'Réseau',
+        title: 'Ils construisent avec KOBE',
+        subtitle:
+          'Startups, PME et équipes produit qui nous font confiance pour livrer et faire évoluer leurs logiciels.',
+        cta: 'Devenir partenaire',
+        footnote: 'Un extrait de collaborations — la suite se construit avec vous.',
+      },
+      impact: {
+        eyebrow: 'Impact',
+        title: 'Des livraisons qui tiennent en production',
+        text: 'Clarté, fiabilité et vitesse — mesurées sur le terrain, pas sur des slides.',
+        items: {
+          uptime: { value: '99.9%', label: 'Objectif disponibilité' },
+          delivery: { value: '4–12', label: 'Semaines vers un MVP solide' },
+          support: { value: '24/7', label: 'Accompagnement réactif' },
+          focus: { value: '100%', label: 'Solutions sur mesure' },
+        },
+      },
+      principles: {
+        eyebrow: 'Ingénierie',
+        title: 'Comment nous construisons',
+        subtitle: 'Des principes simples, appliqués à chaque sprint.',
+        items: {
+          clarity: {
+            title: 'Clarté d’abord',
+            text: 'Architecture lisible, décisions tracées, dette technique maîtrisée.',
+          },
+          security: {
+            title: 'Sécurité native',
+            text: 'Auth, données et infra pensées dès le premier commit.',
+          },
+          ship: {
+            title: 'Ship & learn',
+            text: 'Livraisons courtes, feedback réel, itération continue.',
+          },
+          partner: {
+            title: 'Partenariat durable',
+            text: 'On reste après le lancement : monitoring, évolutions, transfert.',
+          },
+        },
+      },
       testimonials: {
-        title: 'Ce Que Disent Nos Clients',
+        eyebrow: 'Voix clients',
+        title: 'Ce que disent nos partenaires',
       },
       cta: {
         title: 'Prêt à Démarrer Votre Projet ?',
@@ -285,8 +332,55 @@ export const translations = {
         openSource: 'Open Source',
         networking: 'Networking',
       },
+      stack: {
+        eyebrow: 'Stack & Craft',
+        title: 'The technologies that power your products',
+      },
+      partners: {
+        eyebrow: 'Network',
+        title: 'They build with KOBE',
+        subtitle:
+          'Startups, SMEs and product teams who trust us to ship and grow their software.',
+        cta: 'Become a partner',
+        footnote: 'A sample of collaborations — the next chapter is built with you.',
+      },
+      impact: {
+        eyebrow: 'Impact',
+        title: 'Shipments that hold in production',
+        text: 'Clarity, reliability, and speed — measured in the field, not on slides.',
+        items: {
+          uptime: { value: '99.9%', label: 'Availability target' },
+          delivery: { value: '4–12', label: 'Weeks to a solid MVP' },
+          support: { value: '24/7', label: 'Responsive support' },
+          focus: { value: '100%', label: 'Custom solutions' },
+        },
+      },
+      principles: {
+        eyebrow: 'Engineering',
+        title: 'How we build',
+        subtitle: 'Simple principles, applied every sprint.',
+        items: {
+          clarity: {
+            title: 'Clarity first',
+            text: 'Readable architecture, traced decisions, controlled technical debt.',
+          },
+          security: {
+            title: 'Security by default',
+            text: 'Auth, data, and infra designed from the first commit.',
+          },
+          ship: {
+            title: 'Ship & learn',
+            text: 'Short releases, real feedback, continuous iteration.',
+          },
+          partner: {
+            title: 'Lasting partnership',
+            text: 'We stay after launch: monitoring, evolution, handoff.',
+          },
+        },
+      },
       testimonials: {
-        title: 'What Our Clients Say',
+        eyebrow: 'Client voices',
+        title: 'What our partners say',
       },
       cta: {
         title: 'Ready to Start Your Project?',

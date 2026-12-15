@@ -29,29 +29,31 @@ export function NavigationMenu({
   // Note: Le scroll vers les sections est géré par ScrollToTop
   // On ne gère plus le scroll ici pour éviter les conflits
 
-  // Gérer la fermeture du dropdown en cliquant en dehors
+  // Fermer le dropdown en cliquant en dehors (après le cycle du clic d’ouverture)
   useEffect(() => {
+    if (!openDropdown) return
+
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node
-      let clickedInside = false
-
-      Object.keys(dropdownRefs.current).forEach((key) => {
-        if (dropdownRefs.current[key]?.contains(target)) {
-          clickedInside = true
-        }
-      })
-
-      if (!clickedInside && openDropdown) {
-        setOpenDropdown(null)
-      }
+      const clickedInside = Object.values(dropdownRefs.current).some((el) =>
+        el?.contains(target),
+      )
+      if (!clickedInside) setOpenDropdown(null)
     }
 
-    if (openDropdown) {
-      // Petit délai pour éviter que le clic qui ouvre le dropdown ne le ferme immédiatement
-      setTimeout(() => {
-        document.addEventListener('mousedown', handleClickOutside)
-      }, 100)
-      return () => document.removeEventListener('mousedown', handleClickOutside)
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpenDropdown(null)
+    }
+
+    const timer = window.setTimeout(() => {
+      document.addEventListener('mousedown', handleClickOutside)
+      document.addEventListener('keydown', handleKey)
+    }, 0)
+
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleKey)
     }
   }, [openDropdown])
 
@@ -170,26 +172,29 @@ export function NavigationMenu({
 
               {isOpen && (
                 <div
-                  className={`${isVertical ? 'relative mt-1 w-full' : 'absolute top-full left-0 mt-2'} ${isVertical ? 'min-w-full' : 'min-w-[200px]'} rounded-xl bg-white shadow-card-hover z-50 animate-fadeInUp`}
-                  style={{ zIndex: 50 }}
+                  className={`${isVertical ? 'relative mt-1 w-full' : 'absolute left-0 top-full z-[80] mt-2'} ${isVertical ? 'min-w-full' : 'min-w-[220px]'} overflow-hidden rounded-xl border border-neutral-100 bg-white shadow-[0_20px_50px_-24px_rgba(15,23,42,0.35)] animate-fadeInUp`}
+                  role="menu"
                 >
                   <div className="py-2">
                     {item.sections?.map((section, index) => {
-                      // Vérifier si cette section est actuellement visible (basé sur le hash de l'URL)
                       const currentHash = window.location.hash.replace('#', '')
-                      const isSectionActive = location.pathname === item.path && currentHash === section.anchor
-                      
+                      const isSectionActive =
+                        location.pathname === item.path &&
+                        (currentHash === section.anchor || activeSectionId === section.anchor)
+
                       return (
                         <button
                           key={section.anchor}
+                          type="button"
+                          role="menuitem"
                           onClick={(e) => handleNavClick(e, item.path, section.anchor)}
-                          className={`block w-full px-4 py-2 text-left text-sm transition-colors duration-200 focus:outline-none focus:ring-0 focus:border-0 ${
+                          className={`block w-full px-4 py-2.5 text-left text-sm transition-colors duration-200 focus:outline-none focus-visible:bg-brand-50 ${
                             isSectionActive
-                              ? 'text-brand-500 font-semibold'
-                              : 'text-neutral-600 hover:bg-neutral-50 hover:text-brand-500'
+                              ? 'bg-brand-50/80 font-semibold text-brand-600'
+                              : 'text-neutral-600 hover:bg-neutral-50 hover:text-brand-600'
                           }`}
                           style={{
-                            animation: `fadeInUp 0.3s ease-out ${index * 0.05}s both`,
+                            animation: `fadeInUp 0.28s ease-out ${index * 0.04}s both`,
                           }}
                           aria-label={`${item.label} - ${section.label}`}
                         >

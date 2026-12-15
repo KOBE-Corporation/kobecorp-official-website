@@ -72,7 +72,7 @@ function HeroHome() {
   }, [language, t])
 
   return (
-    <HeroBackground variant="default" tone="dark" fillViewport>
+    <HeroBackground variant="default" tone="dark" fillViewport omitBackground>
       <div
         ref={rootRef}
         className="grid w-full items-center gap-4 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-6 xl:gap-10"
@@ -81,7 +81,7 @@ function HeroHome() {
           <div className="hero-anim-badge mb-2.5 flex justify-center sm:mb-4 lg:justify-start">
             <Badge
               variant="accent"
-              className="border border-accent-400/55 bg-accent-400/15 px-3 py-1.5 text-[11px] tracking-wide text-accent-300 shadow-none hover:shadow-none sm:text-xs"
+              className="border border-accent-400/55 bg-accent-400/15 px-3 py-1.5 text-[11px] tracking-wide !text-black shadow-none hover:shadow-none sm:text-xs"
             >
               {language === 'fr' ? 'KOBE Corporation · depuis 2025' : 'KOBE Corporation · since 2025'}
             </Badge>
