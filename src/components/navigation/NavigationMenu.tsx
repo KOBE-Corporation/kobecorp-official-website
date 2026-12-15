@@ -117,6 +117,15 @@ export function NavigationMenu({
     ? 'text-white/55 hover:bg-white/10 hover:text-white'
     : 'text-neutral-500 hover:bg-neutral-50 hover:text-brand-500'
   const underline = isDark ? 'bg-accent-400' : 'bg-brand-500'
+  const dropdownPanel = isDark
+    ? 'border-white/15 bg-[#0A1628]/95 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)] backdrop-blur-xl'
+    : 'border-neutral-100 bg-white shadow-[0_20px_50px_-24px_rgba(15,23,42,0.35)]'
+  const dropdownItemIdle = isDark
+    ? 'text-white/70 hover:bg-white/10 hover:text-white focus-visible:bg-white/10'
+    : 'text-neutral-600 hover:bg-neutral-50 hover:text-brand-600 focus-visible:bg-brand-50'
+  const dropdownItemActive = isDark
+    ? 'bg-brand-500/20 font-semibold text-accent-400'
+    : 'bg-brand-50/80 font-semibold text-brand-600'
 
   const sectionMatchesItem = (item: NavItem) => {
     if (!activeSectionId || !item.sections) return false
@@ -172,10 +181,16 @@ export function NavigationMenu({
 
               {isOpen && (
                 <div
-                  className={`${isVertical ? 'relative mt-1 w-full' : 'absolute left-0 top-full z-[80] mt-2'} ${isVertical ? 'min-w-full' : 'min-w-[220px]'} overflow-hidden rounded-xl border border-neutral-100 bg-white shadow-[0_20px_50px_-24px_rgba(15,23,42,0.35)] animate-fadeInUp`}
+                  className={`${isVertical ? 'relative mt-1 w-full' : 'absolute left-0 top-full z-[80] mt-2'} ${isVertical ? 'min-w-full' : 'min-w-[220px]'} overflow-hidden rounded-xl border animate-fadeInUp ${dropdownPanel}`}
                   role="menu"
                 >
-                  <div className="py-2">
+                  {isDark && (
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_0%_0%,rgba(0,113,252,0.18),transparent_55%),radial-gradient(ellipse_at_100%_100%,rgba(253,192,2,0.08),transparent_50%)]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <div className="relative py-2">
                     {item.sections?.map((section, index) => {
                       const currentHash = window.location.hash.replace('#', '')
                       const isSectionActive =
@@ -188,10 +203,8 @@ export function NavigationMenu({
                           type="button"
                           role="menuitem"
                           onClick={(e) => handleNavClick(e, item.path, section.anchor)}
-                          className={`block w-full px-4 py-2.5 text-left text-sm transition-colors duration-200 focus:outline-none focus-visible:bg-brand-50 ${
-                            isSectionActive
-                              ? 'bg-brand-50/80 font-semibold text-brand-600'
-                              : 'text-neutral-600 hover:bg-neutral-50 hover:text-brand-600'
+                          className={`block w-full px-4 py-2.5 text-left text-sm transition-colors duration-200 focus:outline-none ${
+                            isSectionActive ? dropdownItemActive : dropdownItemIdle
                           }`}
                           style={{
                             animation: `fadeInUp 0.28s ease-out ${index * 0.04}s both`,

@@ -2,7 +2,7 @@ import { memo } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useLanguage } from '../../contexts/LanguageContext'
 import { useCookies } from '../../contexts/CookieContext'
-import { companyInfo, contactInfo, programmes } from '../../data/siteContent'
+import { companyInfo, contactInfo } from '../../data/siteContent'
 import { WhatsAppIcon, FacebookIcon, LinkedInIcon, InstagramIcon } from '../icons/SocialIcons'
 import { LanguageFlag } from '../icons/LanguageFlag'
 import { useNavigationItems } from '../../data/navigation'
@@ -37,9 +37,9 @@ const Footer = memo(function Footer() {
           isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
         }`}
       >
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Colonne 1: À Propos */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-4">
             <NavLink to={lp('/')} className="mb-4 inline-flex items-center gap-3 transition-transform duration-200 hover:scale-105 focus:outline-none rounded-lg">
               <div className="h-20 w-20 shrink-0 overflow-hidden rounded-[22%] bg-black shadow-md ring-1 ring-black/10 transition-all duration-200 hover:scale-105 sm:h-24 sm:w-24">
                 <OptimizedImage
@@ -76,7 +76,7 @@ const Footer = memo(function Footer() {
           </div>
 
           {/* Colonne 2: Navigation Rapide */}
-          <div>
+          <div className="lg:col-span-2">
             <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-night-text">
               {t('footer.quickLinks')}
             </h3>
@@ -97,58 +97,36 @@ const Footer = memo(function Footer() {
             </nav>
           </div>
 
-          {/* Colonne 3: Programmes */}
-          <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-night-text">
-              {t('footer.programs')}
-            </h3>
-            <nav className="space-y-2">
-              {programmes.map((programme) => (
-                <NavLink
-                  key={programme.id}
-                  to={lp(`/programmes#${programme.id}`)}
-                  className="block text-sm text-night-muted transition-all duration-200 hover:text-brand-400 focus:outline-none rounded"
-                >
-                  {language === 'fr' ? programme.title : programme.titleEn}
-                </NavLink>
-              ))}
-            </nav>
-          </div>
-
-          {/* Colonne 4: Contact */}
-          <div>
+          {/* Colonne 3: Contact */}
+          <div className="lg:col-span-2">
             <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-night-text">
               {t('nav.contact')}
             </h3>
-            <div className="space-y-3">
+            <div className="min-w-0 space-y-3">
               {contactInfo.map((info, index) => (
-                <div key={index} className="flex items-start gap-2">
-                  <div className="mt-0.5 text-accent-400">{info.icon}</div>
+                <div key={index} className="flex min-w-0 items-start gap-2">
+                  <div className="mt-0.5 shrink-0 text-accent-400">{info.icon}</div>
                   {info.link ? (
                     <a
                       href={info.link}
-                      className="text-sm text-night-muted transition-colors duration-200 hover:text-brand-400 focus:outline-none rounded"
+                      className="min-w-0 break-all text-sm text-night-muted transition-colors duration-200 hover:text-brand-400 focus:outline-none rounded"
                     >
                       {info.value}
                     </a>
                   ) : (
-                    <p className="text-sm text-night-muted">
+                    <p className="min-w-0 break-words text-sm text-night-muted">
                       {info.value}
                     </p>
                   )}
                 </div>
               ))}
-              <p className="text-xs text-night-muted">
-                {language === 'fr' ? 'Disponible ' : 'Available '}
-                <span className="font-semibold text-accent-400">24/7</span>
-              </p>
             </div>
           </div>
-        </div>
 
-        {/* Newsletter — bande dédiée, bien visible */}
-        <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-6 md:p-7">
-          <NewsletterSubscribe />
+          {/* Colonne 4: Newsletter (à droite de Contact) */}
+          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5 md:col-span-2 lg:col-span-4">
+            <NewsletterSubscribe compact />
+          </div>
         </div>
 
         {/* Réseaux + copyright */}

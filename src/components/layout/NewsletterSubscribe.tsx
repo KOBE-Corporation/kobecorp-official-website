@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useLanguage } from '../../contexts/LanguageContext'
 import { sendNewsletterEmail } from '../../utils/contactEmail'
 
-export function NewsletterSubscribe() {
+export function NewsletterSubscribe({ compact = false }: { compact?: boolean }) {
   const { language } = useLanguage()
   const [email, setEmail] = useState('')
   const [consent, setConsent] = useState(false)
@@ -38,11 +38,15 @@ export function NewsletterSubscribe() {
   }
 
   return (
-    <div className="w-full max-w-2xl">
-      <h3 className="mb-2 font-display text-lg font-semibold tracking-tight text-night-text sm:text-xl">
+    <div className="w-full">
+      <h3
+        className={`mb-2 font-display font-semibold tracking-tight text-night-text ${
+          compact ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'
+        }`}
+      >
         {language === 'fr' ? 'Abonnez-vous à la newsletter' : 'Subscribe to the newsletter'}
       </h3>
-      <p className="mb-4 text-sm leading-relaxed text-night-muted">
+      <p className={`leading-relaxed text-night-muted ${compact ? 'mb-3 text-xs' : 'mb-4 text-sm'}`}>
         {language === 'fr'
           ? 'Recevez les actus KOBE : projets, écosystème et nouveautés — sans spam.'
           : 'Get KOBE updates: projects, ecosystem and news — no spam.'}
@@ -67,7 +71,7 @@ export function NewsletterSubscribe() {
             />
           </div>
 
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
+          <div className={`flex gap-2 ${compact ? 'flex-col' : 'flex-col sm:flex-row sm:items-stretch'}`}>
             <label htmlFor="footer-newsletter-email" className="sr-only">
               Email
             </label>
@@ -82,12 +86,16 @@ export function NewsletterSubscribe() {
                 if (status === 'error') setStatus('idle')
               }}
               placeholder={language === 'fr' ? 'votre@email.com' : 'you@email.com'}
-              className="min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-night-text placeholder:text-night-muted/70 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
+              className={`min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 text-sm text-night-text placeholder:text-night-muted/70 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/30 ${
+                compact ? 'px-3 py-2.5' : 'px-4 py-3'
+              }`}
             />
             <button
               type="submit"
               disabled={status === 'loading' || !consent}
-              className="shrink-0 rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/50"
+              className={`shrink-0 rounded-xl bg-brand-500 text-sm font-semibold text-white transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/50 ${
+                compact ? 'px-4 py-2.5' : 'px-5 py-3'
+              }`}
             >
               {status === 'loading'
                 ? language === 'fr'

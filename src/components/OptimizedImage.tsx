@@ -11,6 +11,8 @@ interface OptimizedImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   webpSrc?: string
   /** Variante AVIF explicite (imports Vite hashés). */
   avifSrc?: string
+  /** Désactive la dérivation auto .webp/.avif (quand ces fichiers n’existent pas). */
+  skipDerivedFormats?: boolean
   priority?: 'high' | 'low' | 'auto'
   className?: string
 }
@@ -28,6 +30,7 @@ export function OptimizedImage({
   height,
   webpSrc,
   avifSrc,
+  skipDerivedFormats = false,
   priority = 'auto',
   className = '',
   style,
@@ -36,7 +39,7 @@ export function OptimizedImage({
   const [isLoaded, setIsLoaded] = useState(false)
   const [error, setError] = useState(false)
 
-  const derived = deriveLocalFormatSources(src)
+  const derived = skipDerivedFormats ? {} : deriveLocalFormatSources(src)
   const avif = avifSrc ?? derived.avif
   const webp = webpSrc ?? derived.webp
   const usePicture = Boolean(avif || webp)

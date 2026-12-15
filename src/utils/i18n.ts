@@ -40,15 +40,27 @@ export const translations = {
     // Home Page
     home: {
       hero: {
-        title: 'Nous bâtissons votre héritage numérique',
-        subtitle: 'KOBE Corporation conçoit, héberge et fait évoluer vos logiciels sur mesure',
-        description: 'Pour indépendants, PME et organisations : un accompagnement clair, de la première idée jusqu’à la mise en ligne — et après.',
-        cta1: 'Découvrir nos services',
-        cta2: 'Parler de votre projet',
+        eyebrow: 'Build Your Own Legacy',
+        title: 'Construisez votre propre héritage',
+        titleAccent: 'numérique',
+        subtitle:
+          'KOBE Corporation, votre partenaire technologique en Afrique et au-delà, pour innover, développer et grandir ensemble.',
+        description:
+          'Pour indépendants, PME et organisations : un accompagnement clair, de la première idée jusqu’à la mise en ligne — et après.',
+        cta1: 'Découvrir nos solutions',
+        cta2: 'Voir nos services',
       },
       mission: {
         title: 'Notre mission',
-        text: 'Concevoir et faire vivre des logiciels utiles : clairs pour vos équipes, solides en production, et évolutifs avec votre activité.',
+        headline: 'Bâtir un écosystème numérique',
+        headlineAccent: 'africain innovant et inclusif',
+        text: 'Chez KOBE, nous croyons en une Afrique connectée, compétitive et souveraine dans le numérique.',
+        cta: 'En savoir plus',
+        pillars: {
+          innovate: 'Innover avec impact',
+          train: 'Former les talents',
+          support: 'Accompagner la croissance',
+        },
       },
       missions: {
         eyebrow: 'Engagement',
@@ -269,15 +281,27 @@ export const translations = {
     // Home Page
     home: {
       hero: {
-        title: 'Build Your Own Legacy',
-        subtitle: 'KOBE Corporation designs, hosts, and grows your custom software',
-        description: 'For independents, SMEs, and organizations: clear support from the first idea through launch — and beyond.',
-        cta1: 'Discover our services',
-        cta2: 'Talk about your project',
+        eyebrow: 'Build Your Own Legacy',
+        title: 'Build your own',
+        titleAccent: 'digital legacy',
+        subtitle:
+          'KOBE Corporation, your technology partner in Africa and beyond — to innovate, build, and grow together.',
+        description:
+          'For independents, SMEs, and organizations: clear support from the first idea through launch — and beyond.',
+        cta1: 'Discover our solutions',
+        cta2: 'See our services',
       },
       mission: {
         title: 'Our Mission',
-        text: 'Design and sustain useful software: clear for your teams, solid in production, and ready to grow with your business.',
+        headline: 'Build a digital ecosystem that is',
+        headlineAccent: 'African, innovative and inclusive',
+        text: 'At KOBE, we believe in an Africa that is connected, competitive and sovereign in digital.',
+        cta: 'Learn more',
+        pillars: {
+          innovate: 'Innovate with impact',
+          train: 'Train talent',
+          support: 'Support growth',
+        },
       },
       missions: {
         eyebrow: 'Commitment',
