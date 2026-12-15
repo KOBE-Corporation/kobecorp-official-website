@@ -26,23 +26,34 @@ const Header = memo(function Header() {
   const navItems = useNavigationItems()
   const lp = useLocalizedPath()
   const location = useLocation()
-  const overHero = useHeroOverlap(64)
-  const [atTop, setAtTop] = useState(true)
+  const overHeroHook = useHeroOverlap(64)
+  const [overHeroLocal, setOverHeroLocal] = useState(true)
 
   const isHome =
     /^\/(fr|en)\/?$/.test(location.pathname) || location.pathname === '/'
   const activeSection = useActiveSection(HOME_SECTION_IDS, isHome)
 
   useEffect(() => {
-    const onScroll = () => {
-      const next = window.scrollY < 72
-      setAtTop((prev) => (prev === next ? prev : next))
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [location.pathname])
+    if (!isHome) return
 
-  const dark = !mobileMenuOpen && (overHero || (isHome && atTop))
+    const onScroll = () => {
+      const hero = document.getElementById('hero')
+      if (!hero) return
+      const next = hero.getBoundingClientRect().bottom > 72
+      setOverHeroLocal((prev) => (prev === next ? prev : next))
+    }
+
+    const raf = requestAnimationFrame(onScroll)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [isHome, location.pathname])
+
+  // Local scroll measure is authoritative (hook can lag after HMR / programmatic scroll)
+  const overHero = isHome ? overHeroLocal : overHeroHook
+  const dark = Boolean(overHero) && !mobileMenuOpen
 
   const slogan = language === 'fr' ? companyInfo.sloganFr : companyInfo.slogan
 

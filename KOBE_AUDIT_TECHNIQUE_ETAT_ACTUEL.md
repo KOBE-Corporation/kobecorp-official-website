@@ -521,5 +521,96 @@ Mesure DOM locale (navigateur) : header `rgba(5, 9, 20, 0.8)`, H1 `#F3F6FA` opac
 
 ---
 
-*Fin du rapport — workspace local = source de vérité. Phase 3.1 = correction d’immersion.*
+## PHASE 3.2 — AUDIT VISUEL ET VALIDATION PREMIUM
+
+**Date :** 2026-12-14 (workspace local)  
+**Méthode :** inspection code + mesures DOM (CDP) + captures `Page.captureScreenshot` + `tsc` / `lint` / `build`.
+
+### 1. Défauts réellement observés
+
+| Défaut | Observation |
+|--------|-------------|
+| Kobee invisible / opacity 0 | **Confirmé DOM** : conflit ScrollTrigger (`gsap.to` opacity→0 sur `.hero-anim-mascot`) avec l’intro GSAP |
+| Slogan partiel / « Nous » fantôme | Stagger mot-à-mot + `translateY` sur `inline-block` |
+| Bouton secondaire illisible | Variant `secondary` (fond blanc) vs texte clair |
+| Header sombre hors Hero | Mesure scroll coincée ; `overHero` ne basculait plus |
+| Hex trop étouffés | Scrim + mask trop opaques |
+| Overflow coupant Kobee | `overflow-hidden` sur `#hero` |
+| Captures « vides » | Outil screenshot UI parfois trompeur ; **CDP + métriques DOM** = source de vérité |
+
+### 2. Causes techniques
+
+- Double animation GSAP sur la même propriété `opacity` de la mascotte (intro + scrub ScrollTrigger).
+- Header : dépendance exclusive à un hook HMR-sensible ; scroll programmatique sans listener local.
+- Composition Hero : `overflow-hidden` + viewport forcé.
+
+### 3. Corrections effectuées
+
+- Suppression du fade ScrollTrigger sur Kobee (gardé seulement sur la couche hex).
+- Intro GSAP : fade sur badge / titre / mascotte **sans** stagger mot-à-mot.
+- Bouton CTA 2 : variant `outline` + CSS forcé fond translucide / texte `#F3F6FA`.
+- Header : mesure locale `getBoundingClientRect().bottom > 72` (authoritative) + hook IO/scroll.
+- Retrait `overflow-hidden` du Hero ; padding bas augmenté.
+- Scrim/mask hex assouplis ; particules toujours off mobile.
+- Mission : filet brand + hex lite un peu plus visibles.
+- Cartes Expertise : eyebrow « Expertises » (évite le doublon titre) ; `kobe-card` conservé.
+
+### 4. Fichiers modifiés
+
+`HeroHome.tsx`, `HeroBackground.tsx`, `Home.tsx`, `Header.tsx`, `useHeroOverlap.ts`, `ServicesGrid.tsx`, `index.css` (+ Process/Services styles déjà en 3.1).
+
+### 5–8. Résultats validation
+
+| Zone | Résultat |
+|------|----------|
+| Desktop FR/EN | Header dark en haut (`bg-night-bg/80`) ; textes `#F3F6FA` / `#E8EEF6` ; mascotte `opacity:1` et dans le clip 1440×900 (mesures CDP : box ~440×470) |
+| Mobile 390×844 | Slogan complet ; `cropped:false` ; mascotte dans le flux sous les CTAs |
+| FR/EN header | Même logique ; bascule **claire** après sortie Hero (`bg-white/88` mesuré à scrollY≈2600) |
+| Transition | Fond nuit → `#0D1B30` → page claire ; hex scrub ; plus de bande blanche |
+
+**Limitation honnête :** le SVG HexField reste 2D (pas un réseau 3D). Amélioré, mais pas « wow cinéma ». Three.js **non** ajouté (non justifié pour le coût).
+
+### 9. Tests
+
+| Commande | Résultat |
+|----------|----------|
+| `npx tsc -b` | **exit 0** |
+| `npm run lint` | **22 problems (20 errors, 2 warnings)** — **identique Phase 3.1** |
+| eslint fichiers 3.2 ciblés | **exit 0** |
+| `npm run build` | **exit 0** (Vite + prerender 18 routes) — confirmé après corrections |
+
+### 10. Captures
+
+Dossier : `docs/phase3.2-screenshots/`
+
+| Fichier | Contenu |
+|---------|---------|
+| `p32-hero-fr-desktop.png` | Hero FR 1440×900 |
+| `p32-hero-en-desktop.png` | Hero EN 1440×900 |
+| `p32-hero-fr-mobile.png` | Hero FR mobile (390@2x) |
+| `p32-hero-en-mobile.png` | Hero EN mobile |
+| `p32-transition-mission.png` | Transition vers Mission |
+| `p32-mission.png` | Section Mission |
+| `p32-expertise.png` | Expertise / Services |
+| `p32-process.png` | Processus |
+| `p32-header-scrolled.png` | Header après scroll |
+
+### 11. Problèmes non résolus
+
+- Immersion hex : perfectible (SVG vs expérience 3D).
+- Certaines descriptions d’images auto ignorent Kobee alors que le DOM confirme sa présence — **ne pas se fier uniquement à la légende IA**.
+- Dette lint préexistante (20/2) inchangée.
+- Programmes / CTA / autres pages hors scope.
+- Lenis toujours non global.
+
+### Verdict
+
+**Partiellement validé.**
+
+Les **régressions bloquantes** de 3.1 (mascotte à opacity 0, header coincé sombre, bouton illisible, overflow) sont **corrigées et prouvées** par mesures DOM + build vert.  
+Le niveau « site international wow » n’est **pas** entièrement atteint (hex SVG, rythme des sections claires encore classique).
+
+---
+
+*Fin du rapport — workspace local = source de vérité. Phase 3.2 = audit visuel + validation.*
 

@@ -20,9 +20,16 @@ body {
   overflow-x: hidden;
 }
 
-.hero-cta-secondary,
+.hero-cta-secondary {
+  color: #F3F6FA !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
 .hero-cta-secondary:hover {
   color: #F3F6FA !important;
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(31, 195, 251, 0.65) !important;
 }
 
 #root {
@@ -323,7 +330,8 @@ select:focus-visible {
 }
 
 .hex-layer-far {
-  filter: blur(0.4px);
+  filter: blur(0.25px);
+  opacity: 0.85;
 }
 
 .hex-layer-mid {
@@ -450,63 +458,58 @@ select:focus-visible {
 .hero-readability-scrim {
   background: linear-gradient(
     90deg,
-    rgba(5, 9, 20, 0.72) 0%,
-    rgba(5, 9, 20, 0.48) 38%,
-    rgba(5, 9, 20, 0.18) 58%,
-    transparent 78%
+    rgba(5, 9, 20, 0.55) 0%,
+    rgba(5, 9, 20, 0.32) 36%,
+    rgba(5, 9, 20, 0.1) 56%,
+    transparent 74%
   );
 }
 
-/* Hero : hexagones visibles, plus denses à droite */
+/* Hero : hexagones visibles partout, densifiés à droite */
 .hero-hex-field {
   opacity: 1;
   -webkit-mask-image: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.22) 0%,
-    rgba(0, 0, 0, 0.4) 30%,
-    rgba(0, 0, 0, 0.78) 52%,
-    #000 72%
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.62) 28%,
+    rgba(0, 0, 0, 0.88) 52%,
+    #000 70%
   );
   mask-image: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.22) 0%,
-    rgba(0, 0, 0, 0.4) 30%,
-    rgba(0, 0, 0, 0.78) 52%,
-    #000 72%
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.62) 28%,
+    rgba(0, 0, 0, 0.88) 52%,
+    #000 70%
   );
 }
 
-.home-continue {
-  background: linear-gradient(
-    180deg,
-    #0d1b30 0%,
-    #12243c 7%,
-    #eef4fb 18%,
-    #f8fafc 28%,
-    #ffffff 42%
-  );
+.hex-cell-pulse {
+  animation-duration: 5.8s;
 }
 
-.mission-panel {
-  border: 1px solid rgba(0, 113, 252, 0.18);
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, #f3f8ff 52%, #fff8e8 100%);
-  box-shadow:
-    0 24px 60px -36px rgba(0, 113, 252, 0.4),
-    0 0 0 1px rgba(253, 192, 2, 0.08);
+/* Bandes immersives Accueil (sous le Hero) */
+.section-band-night {
+  background: #050914;
+  color: #f3f6fa;
+}
+
+.section-band-frost {
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(0, 113, 252, 0.07), transparent 42%),
+    linear-gradient(180deg, #eef4fb 0%, #f8fafc 45%, #ffffff 100%);
+}
+
+.section-band-cta {
+  background: linear-gradient(180deg, #050914 0%, #0a1628 50%, #050914 100%);
 }
 
 .mission-hex-field {
-  opacity: 0.55;
+  opacity: 0.7;
 }
 
-.kobe-card {
-  border-color: rgba(0, 113, 252, 0.12);
-  background-image: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
-}
-
-.kobe-card:hover {
-  border-color: rgba(0, 113, 252, 0.32);
-  box-shadow: 0 22px 50px -28px rgba(0, 113, 252, 0.42);
+.immersive-tile {
+  isolation: isolate;
 }
 
 .hero-bg-scroll-layer {

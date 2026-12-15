@@ -2,52 +2,80 @@ import { ArrowRightIcon } from '@heroicons/react/24/outline'
 import { useLanguage } from '../../contexts/LanguageContext'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import { Button } from '../ui/Button'
+import { HexField } from './HexField'
 
 function CTASection() {
-  const { t } = useLanguage()
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.2 })
+  const { language, t } = useLanguage()
+  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.15 })
 
   return (
-    <section ref={elementRef}>
+    <section
+      id="cta"
+      ref={elementRef}
+      className="section-band section-band-cta relative overflow-hidden"
+    >
+      <div className="pointer-events-none absolute inset-0 opacity-45" aria-hidden="true">
+        <HexField density="lite" idPrefix="cta-hex" />
+      </div>
       <div
-        className={`relative mx-auto max-w-4xl overflow-hidden rounded-[1.75rem] border border-white/10 bg-night-bg px-8 py-12 text-center shadow-[0_28px_70px_-40px_rgba(0,113,252,0.55)] md:px-14 md:py-16 ${
-          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-        } transition-all duration-1000 ease-out`}
-      >
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(0,113,252,0.28),transparent_45%),radial-gradient(ellipse_at_90%_80%,rgba(253,192,2,0.16),transparent_40%)]"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -right-16 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full border border-brand-400/20"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -left-10 bottom-6 h-28 w-28 rounded-2xl border border-accent-400/15"
-          aria-hidden="true"
-        />
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_0%_50%,rgba(0,113,252,0.4),transparent_45%),radial-gradient(ellipse_at_100%_80%,rgba(253,192,2,0.2),transparent_40%)]"
+        aria-hidden="true"
+      />
 
-        <p className="relative mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-accent-400">
-          KOBE · Legacy
-        </p>
-        <h2 className="relative mb-5 font-display text-3xl text-white md:text-4xl">
-          {t('home.cta.title')}
-        </h2>
-        <p className="relative mx-auto mb-10 max-w-2xl text-base leading-relaxed text-white/70 md:text-lg">
-          {t('home.cta.text')}
-        </p>
+      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+        <div
+          className={`grid items-center gap-12 overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 backdrop-blur-md md:grid-cols-12 md:gap-8 md:p-12 lg:p-16 transition-all duration-1000 ease-out ${
+            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
+          }`}
+        >
+          <div className="md:col-span-7">
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-accent-400">
+              KOBE · Legacy
+            </p>
+            <h2 className="mt-5 font-display text-3xl leading-tight text-white md:text-5xl lg:text-6xl">
+              {t('home.cta.title')}
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
+              {t('home.cta.text')}
+            </p>
+            <div className="mt-10">
+              <Button
+                to="/contact"
+                variant="primary"
+                size="lg"
+                className="btn-premium !px-10 !py-4 !text-base"
+                icon={<ArrowRightIcon className="h-5 w-5" />}
+                iconPosition="right"
+              >
+                {t('home.cta.button')}
+              </Button>
+            </div>
+          </div>
 
-        <div className="relative flex justify-center">
-          <Button
-            to="/contact"
-            variant="primary"
-            size="lg"
-            className="btn-premium"
-            icon={<ArrowRightIcon className="h-5 w-5" />}
-            iconPosition="right"
-          >
-            {t('home.cta.button')}
-          </Button>
+          <div className="relative md:col-span-5">
+            <div
+              className="pointer-events-none absolute -inset-6 rounded-full bg-brand-500/20 blur-3xl"
+              aria-hidden="true"
+            />
+            <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-brand-600/40 via-[#022D8F]/60 to-[#050914] p-8 md:p-10">
+              <p className="font-display text-6xl leading-none text-white/15 md:text-7xl">01</p>
+              <p className="mt-6 font-display text-2xl text-white md:text-3xl">
+                {language === 'fr' ? 'Un partenaire, un héritage.' : 'One partner, one legacy.'}
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-white/65 md:text-base">
+                {language === 'fr'
+                  ? 'De la première conversation à la mise en production — et bien après.'
+                  : 'From the first conversation to production — and long after.'}
+              </p>
+              <div
+                className="mt-8 h-px w-full bg-gradient-to-r from-accent-400/80 via-brand-400/40 to-transparent"
+                aria-hidden="true"
+              />
+              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.25em] text-brand-300">
+                Build Your Own Legacy
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

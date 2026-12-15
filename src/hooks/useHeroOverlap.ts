@@ -6,32 +6,45 @@ function isHomePath(pathname: string) {
 }
 
 /**
- * True tant que le Hero chevauche le header, ou que l’accueil est en haut de page.
+ * True tant que le bas du Hero est encore sous le header sticky.
  */
 export function useHeroOverlap(headerOffset = 64) {
   const location = useLocation()
   const onHome = isHomePath(location.pathname)
-  const [heroActive, setHeroActive] = useState(true)
+  const [heroActive, setHeroActive] = useState(() => onHome)
 
   useEffect(() => {
-    if (!onHome) return
+    if (!onHome) {
+      return
+    }
 
     const hero = document.getElementById('hero')
     if (!hero) return
 
-    const update = () => {
-      const rect = hero.getBoundingClientRect()
-      const next = window.scrollY < 48 || rect.bottom > headerOffset + 16
+    const measure = () => {
+      const bottom = hero.getBoundingClientRect().bottom
+      const next = bottom > headerOffset + 8
       setHeroActive((prev) => (prev === next ? prev : next))
     }
 
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
-  }, [location.pathname, headerOffset, onHome])
+    const raf = requestAnimationFrame(measure)
+    window.addEventListener('scroll', measure, { passive: true })
+    window.addEventListener('resize', measure, { passive: true })
 
-  return onHome && heroActive
+    const io = new IntersectionObserver(() => measure(), {
+      threshold: [0, 0.01, 0.1, 0.25, 0.5, 1],
+      rootMargin: `-${headerOffset}px 0px 0px 0px`,
+    })
+    io.observe(hero)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', measure)
+      window.removeEventListener('resize', measure)
+      io.disconnect()
+    }
+  }, [onHome, location.pathname, headerOffset])
+
+  if (!onHome) return false
+  return heroActive
 }

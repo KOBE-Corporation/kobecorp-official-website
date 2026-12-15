@@ -10,7 +10,7 @@ import { Button } from '../ui/Button'
 
 function MissionsSection() {
   const { t } = useLanguage()
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.2 })
+  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.15 })
 
   const missions = [
     {
@@ -32,110 +32,103 @@ function MissionsSection() {
 
   return (
     <section
+      id="missions"
       ref={elementRef}
-      className="relative overflow-hidden rounded-[2rem] border border-neutral-200/80 bg-white"
+      className="section-band section-band-frost relative overflow-hidden"
     >
-      {/* Atmosphere légère sur toute la section */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(11,92,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,92,255,0.06)_1px,transparent_1px)] bg-[size:32px_32px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-brand-400/15 blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(0,113,252,0.05)_0%,transparent_40%,rgba(253,192,2,0.06)_100%)]"
         aria-hidden="true"
       />
 
-      <div className="relative grid gap-10 p-8 md:grid-cols-2 md:items-stretch md:gap-0 md:p-0 lg:grid-cols-[1.05fr_0.95fr]">
-        {/* Colonne gauche */}
-        <div
-          className={`flex flex-col justify-center space-y-8 md:p-10 lg:p-12 transition-all duration-1000 ${
-            isVisible ? 'translate-x-0 opacity-100' : '-translate-x-8 opacity-0'
-          }`}
-        >
-          <div className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-600">
+      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+        <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+          <div
+            className={`lg:col-span-5 transition-all duration-700 ${
+              isVisible ? 'translate-x-0 opacity-100' : '-translate-x-8 opacity-0'
+            }`}
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-600">
               {t('home.missions.eyebrow')}
             </p>
-            <h2 className="font-display text-3xl leading-tight text-ink md:text-4xl">
+            <h2 className="mt-3 font-display text-3xl leading-tight text-ink md:text-4xl lg:text-5xl">
               {t('home.missions.title')}
             </h2>
-            <p className="max-w-md text-base leading-relaxed text-neutral-600">
+            <p className="mt-5 max-w-md text-base leading-relaxed text-neutral-600 md:text-lg">
               {t('home.missions.subtitle')}
             </p>
+
+            <ul className="mt-10 space-y-4">
+              {missions.map((mission, index) => {
+                const Icon = mission.icon
+                return (
+                  <li
+                    key={mission.title}
+                    className={`group flex gap-4 rounded-2xl border border-brand-100/80 bg-white/80 p-4 shadow-sm backdrop-blur transition-all duration-500 hover:border-brand-300 hover:shadow-md ${
+                      isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+                    }`}
+                    style={{ transitionDelay: `${150 + index * 100}ms` }}
+                  >
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-500/20 transition-transform duration-300 group-hover:scale-105">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-display text-base font-semibold text-ink">
+                        {mission.title}
+                      </span>
+                      <span className="mt-1 block text-sm leading-relaxed text-neutral-600">
+                        {mission.text}
+                      </span>
+                    </span>
+                  </li>
+                )
+              })}
+            </ul>
           </div>
 
-          <ul className="space-y-4">
-            {missions.map((mission, index) => {
-              const Icon = mission.icon
-              return (
-                <li
-                  key={mission.title}
-                  className={`group/item flex gap-4 rounded-2xl border border-transparent bg-transparent p-3 transition-all duration-500 hover:border-brand-100 hover:bg-brand-50/50 ${
-                    isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-                  }`}
-                  style={{ transitionDelay: `${180 + index * 120}ms` }}
-                >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition-colors duration-300 group-hover/item:bg-brand-500 group-hover/item:text-white">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block font-display text-base font-semibold text-ink">
-                      {mission.title}
-                    </span>
-                    <span className="mt-0.5 block text-sm leading-relaxed text-neutral-600">
-                      {mission.text}
-                    </span>
-                  </span>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+          <div
+            className={`relative overflow-hidden rounded-[2rem] lg:col-span-7 transition-all duration-700 ${
+              isVisible ? 'translate-x-0 opacity-100' : 'translate-x-10 opacity-0'
+            }`}
+            style={{ transitionDelay: '180ms' }}
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-[#022D8F] via-[#0071FC] to-[#050914]" />
+            <div
+              className="absolute inset-0 opacity-40"
+              style={{
+                backgroundImage:
+                  'radial-gradient(circle at 20% 20%, rgba(253,192,2,0.25), transparent 35%), radial-gradient(circle at 80% 70%, rgba(31,195,251,0.3), transparent 40%)',
+              }}
+              aria-hidden="true"
+            />
+            <div
+              className="absolute -right-10 top-16 h-40 w-40 rounded-full border border-white/20"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute bottom-20 left-10 h-24 w-24 rotate-12 rounded-3xl border border-accent-400/30"
+              aria-hidden="true"
+            />
 
-        {/* Panneau « Pourquoi KOBE » */}
-        <div
-          className={`relative overflow-hidden bg-brand-600 text-white md:min-h-[420px] transition-all duration-1000 ${
-            isVisible ? 'translate-x-0 opacity-100' : 'translate-x-10 opacity-0'
-          }`}
-          style={{ transitionDelay: '200ms' }}
-        >
-          {/* Fond expressif */}
-          <div className="absolute inset-0 bg-gradient-to-br from-brand-500 via-brand-600 to-brand-800" />
-          <div
-            className="absolute -right-16 top-10 h-48 w-48 rounded-full border border-white/20"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-accent-500/25 blur-2xl"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute right-10 bottom-16 h-16 w-16 rotate-12 rounded-2xl border-2 border-white/25"
-            aria-hidden="true"
-          />
-
-          <div className="relative z-10 flex h-full flex-col justify-between gap-10 p-8 md:p-10 lg:p-12">
-            <div className="space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90 backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
-                {t('home.missions.whyEyebrow')}
+            <div className="relative z-10 flex min-h-[420px] flex-col justify-between gap-12 p-8 md:p-12 lg:min-h-full lg:p-14">
+              <div className="space-y-6">
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/90 backdrop-blur">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
+                  {t('home.missions.whyEyebrow')}
+                </div>
+                <h3 className="max-w-md font-display text-3xl leading-snug text-white md:text-4xl">
+                  {t('home.missions.whyTitle')}
+                </h3>
+                <p className="max-w-lg text-base leading-relaxed text-white/80 md:text-lg">
+                  {t('home.missions.whyText')}
+                </p>
               </div>
 
-              <h3 className="max-w-sm font-display text-2xl leading-snug md:text-3xl">
-                {t('home.missions.whyTitle')}
-              </h3>
-
-              <p className="max-w-md text-base leading-relaxed text-white/85">
-                {t('home.missions.whyText')}
-              </p>
-            </div>
-
-            <div className="space-y-4">
               <Button
                 to="/contact"
                 variant="secondary"
                 size="md"
-                className="w-full justify-center border-0 bg-white text-brand-700 hover:bg-brand-50 hover:text-brand-800"
+                className="w-full justify-center border-0 bg-white text-brand-700 hover:bg-brand-50 sm:w-auto"
                 icon={<ArrowRightIcon className="h-4 w-4" />}
                 iconPosition="right"
               >

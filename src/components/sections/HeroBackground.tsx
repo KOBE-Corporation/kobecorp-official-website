@@ -37,8 +37,8 @@ export const HeroBackground = forwardRef<HTMLElement, HeroBackgroundProps>(
       const ctx = gsap.context(() => {
         if (hex) {
           gsap.to(hex, {
-            opacity: 0.2,
-            y: -32,
+            opacity: 0.25,
+            y: -28,
             ease: 'none',
             scrollTrigger: {
               trigger: '#hero',
@@ -48,28 +48,14 @@ export const HeroBackground = forwardRef<HTMLElement, HeroBackgroundProps>(
             },
           })
         }
-
-        const mascot = document.querySelector('.hero-anim-mascot')
-        if (mascot) {
-          gsap.to(mascot, {
-            opacity: 0,
-            y: -24,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '#hero',
-              start: '60% top',
-              end: 'bottom top',
-              scrub: 0.4,
-            },
-          })
-        }
+        // Ne pas animer l'opacité de Kobee ici : conflit avec l'intro GSAP (mascotte coincée à 0).
       })
 
       return () => ctx.revert()
     }, [isViewportHero])
 
     const sizeClasses = isViewportHero
-      ? 'flex bg-night-bg max-md:min-h-0 max-md:items-start md:min-h-[calc(100svh-4rem)] md:items-center overflow-hidden py-8 pb-10 md:py-10 md:pb-12 lg:py-12'
+      ? 'flex bg-night-bg max-md:min-h-0 max-md:items-start md:min-h-[calc(100svh-4rem)] md:items-center py-8 pb-12 md:py-10 md:pb-14 lg:py-12 lg:pb-16'
       : variant === 'compact'
         ? 'pt-4 pb-6 md:pt-6 md:pb-8 lg:pt-8 lg:pb-10 min-h-[380px] lg:min-h-[420px] mb-16 md:mb-20'
         : isDark
@@ -105,7 +91,7 @@ export const HeroBackground = forwardRef<HTMLElement, HeroBackgroundProps>(
                 />
               </div>
               <div className="hero-readability-scrim pointer-events-none absolute inset-0" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-[#0D1B30] sm:h-24" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent via-[#0D1B30]/70 to-[#0D1B30] sm:h-20" />
             </div>
           ) : (
             <>
