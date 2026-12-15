@@ -248,6 +248,7 @@ function SEO({
           companyInfo.social.linkedin,
           companyInfo.social.facebook,
           companyInfo.social.instagram,
+          companyInfo.social.x,
           companyInfo.social.whatsapp,
         ],
         numberOfEmployees: {

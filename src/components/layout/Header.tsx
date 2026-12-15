@@ -21,16 +21,17 @@ import { ScrollProgress } from '../ScrollProgress'
 const HOME_SECTION_IDS = [
   'hero',
   'mission',
-  'stack',
   'services',
-  'impact',
   'programs',
+  'impact',
   'portfolio',
-  'missions',
-  'principles',
   'process',
+  'principles',
+  'stack',
+  'missions',
   'voices',
   'cta',
+  'partners',
 ]
 
 const Header = memo(function Header() {
@@ -86,6 +87,7 @@ const Header = memo(function Header() {
               width={48}
               height={48}
               priority="high"
+              skipDerivedFormats
               className="h-full w-full rounded-lg object-contain"
             />
           </div>
@@ -162,7 +164,7 @@ const Header = memo(function Header() {
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`inline-flex items-center justify-center rounded-full border p-2 transition-all duration-200 focus:outline-none focus-visible:ring-2 ${
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-200 focus:outline-none focus-visible:ring-2 ${
               heroGlass
                 ? 'border-white/25 bg-white/10 text-white focus-visible:ring-accent-400/40'
                 : 'border-neutral-200 bg-white text-neutral-700 shadow-subtle focus-visible:ring-brand-500/30'

@@ -56,7 +56,7 @@ const SPOTS: Spot[] = [
 
 function ServicesGrid({ showIntro = true }: ServicesGridProps) {
   const { language, t } = useLanguage()
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.08 })
+  const { elementRef } = useScrollAnimation({ threshold: 0.08 })
   const lp = useLocalizedPath()
   const nodes = services.slice(0, 4)
 
@@ -79,9 +79,8 @@ function ServicesGrid({ showIntro = true }: ServicesGridProps) {
       <div className="relative mx-auto max-w-7xl px-4 pt-20 sm:px-6 md:pt-24 lg:px-8 lg:pt-28">
         {showIntro && (
           <div
-            className={`mx-auto max-w-3xl text-center transition-all duration-700 ${
-              isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-            }`}
+            data-home-header
+            className="mx-auto max-w-3xl text-center"
           >
             <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#0071FC]">
               {language === 'fr' ? 'Expertises' : 'Expertise'}
@@ -105,13 +104,12 @@ function ServicesGrid({ showIntro = true }: ServicesGridProps) {
 
       {/* Desktop / tablette large : image pleine largeur + textes + hotspots */}
       <div
-        className={`relative mt-6 hidden w-full transition-all duration-700 md:mt-8 lg:block ${
-          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-        }`}
-        style={{ transitionDelay: '100ms' }}
+        data-home-panel
+        className="relative mt-6 hidden w-full md:mt-8 lg:block"
       >
         <div className="relative mx-auto w-full max-w-[1600px]">
           <OptimizedImage
+            data-parallax="-5"
             src={BRAND_SERVICES_HUB_PATH}
             alt={
               language === 'fr'
@@ -201,11 +199,7 @@ function ServicesGrid({ showIntro = true }: ServicesGridProps) {
       </div>
 
       {/* Mobile / tablette : image + liste claire (hotspots trop petits) */}
-      <div
-        className={`relative mt-8 block px-4 transition-all duration-700 sm:px-6 lg:hidden ${
-          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-        }`}
-      >
+      <div data-home-panel className="relative mt-8 block px-4 sm:px-6 lg:hidden">
         <OptimizedImage
           src={BRAND_SERVICES_HUB_PATH}
           alt={

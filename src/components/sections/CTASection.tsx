@@ -5,7 +5,7 @@ import { Button } from '../ui/Button'
 
 function CTASection() {
   const { language, t } = useLanguage()
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.15 })
+  const { elementRef } = useScrollAnimation({ threshold: 0.15 })
 
   return (
     <section
@@ -15,9 +15,8 @@ function CTASection() {
     >
       <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-4 sm:px-6 md:pb-28 md:pt-2 lg:px-8">
         <div
-          className={`grid items-center gap-12 overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 backdrop-blur-md md:grid-cols-12 md:gap-8 md:p-12 lg:p-16 transition-all duration-1000 ease-out ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
-          }`}
+          data-home-panel
+          className="grid items-center gap-12 overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 backdrop-blur-md md:grid-cols-12 md:gap-8 md:p-12 lg:p-16"
         >
           <div className="md:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-accent-400">
@@ -34,7 +33,7 @@ function CTASection() {
                 to="/contact"
                 variant="primary"
                 size="lg"
-                className="btn-premium !px-10 !py-4 !text-base"
+                className="btn-premium w-full justify-center !border-0 !bg-accent-400 !px-10 !py-4 !text-base !text-ink shadow-[0_14px_36px_-12px_rgba(253,192,2,0.65)] hover:!bg-accent-300 hover:!shadow-[0_18px_40px_-12px_rgba(253,192,2,0.75)] sm:w-auto"
                 icon={<ArrowRightIcon className="h-5 w-5" />}
                 iconPosition="right"
               >

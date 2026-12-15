@@ -12,6 +12,7 @@ import ProcessSection from '../components/sections/ProcessSection'
 import TestimonialsSection from '../components/sections/TestimonialsSection'
 import CTASection from '../components/sections/CTASection'
 import SEO from '../components/SEO'
+import { HomeScrollPolish } from '../components/motion/HomeScrollPolish'
 import { HexField } from '../components/sections/HexField'
 import { useLanguage } from '../contexts/LanguageContext'
 import { getSEOData } from '../data/seoData'
@@ -23,28 +24,26 @@ function Home() {
   return (
     <>
       <SEO title={seo.title} description={seo.description} keywords={seo.keywords} />
+      <HomeScrollPolish />
 
-      {/* Bande nuit continue Hero + Mission (même fond + même header glass) */}
-      <div id="night-band" className="relative isolate bg-night-bg">
+      {/* Bande nuit continue Hero + Mission — un seul fond, sans couture */}
+      <div id="night-band" className="relative isolate bg-[#050914]">
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="pointer-events-none absolute inset-0 bg-[#050914]" />
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_10%,rgba(0,113,252,0.32),transparent_48%),radial-gradient(ellipse_at_85%_16%,rgba(253,192,2,0.16),transparent_42%),radial-gradient(ellipse_at_72%_48%,rgba(31,195,251,0.12),transparent_44%),radial-gradient(ellipse_at_40%_92%,rgba(2,45,143,0.45),transparent_52%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_8%,rgba(0,113,252,0.28),transparent_52%),radial-gradient(ellipse_at_88%_18%,rgba(253,192,2,0.12),transparent_46%),radial-gradient(ellipse_at_70%_55%,rgba(31,195,251,0.1),transparent_50%),radial-gradient(ellipse_at_45%_100%,rgba(0,113,252,0.16),transparent_55%)]" />
           <div
-            className="pointer-events-none absolute inset-0 opacity-[0.28]"
+            className="pointer-events-none absolute inset-0 opacity-[0.22]"
             style={{
               backgroundImage:
-                'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)',
+                'linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)',
               backgroundSize: '64px 64px',
-              maskImage: 'radial-gradient(ellipse at 50% 35%, black 15%, transparent 72%)',
-              WebkitMaskImage: 'radial-gradient(ellipse at 50% 35%, black 15%, transparent 72%)',
+              maskImage: 'radial-gradient(ellipse at 50% 45%, black 25%, transparent 78%)',
+              WebkitMaskImage: 'radial-gradient(ellipse at 50% 45%, black 25%, transparent 78%)',
             }}
           />
-          <div className="pointer-events-none absolute inset-x-0 top-[42%] h-[58%] bg-[radial-gradient(ellipse_at_50%_100%,rgba(0,113,252,0.22),transparent_55%)]" />
-          <div className="pointer-events-none absolute bottom-[-18%] left-1/2 h-[38vw] max-h-[420px] w-[130vw] -translate-x-1/2 rounded-[100%] border-t border-brand-400/20 bg-[radial-gradient(ellipse_at_50%_0%,rgba(31,195,251,0.16),transparent_60%)]" />
           <div className="absolute inset-0 hero-hex-field">
             <HexField density="full" idPrefix="hero-mission-hex" interactive />
           </div>
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,9,20,0.25)_0%,transparent_18%,transparent_82%,rgba(5,9,20,0.45)_100%)]" />
         </div>
 
         <HeroHome />

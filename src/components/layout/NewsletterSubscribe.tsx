@@ -107,7 +107,7 @@ export function NewsletterSubscribe({ compact = false }: { compact?: boolean }) 
             </button>
           </div>
 
-          <div className="flex items-start gap-2.5">
+          <div className="flex cursor-pointer items-start gap-2.5">
             <input
               type="checkbox"
               id="footer-newsletter-consent"
@@ -118,11 +118,11 @@ export function NewsletterSubscribe({ compact = false }: { compact?: boolean }) 
                 setConsent(e.target.checked)
                 if (status === 'error') setStatus('idle')
               }}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-white/25 bg-white/5 text-brand-500 focus:ring-2 focus:ring-brand-500/30"
+              className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-white/25 bg-white/5 text-brand-500 focus:ring-2 focus:ring-brand-500/30"
             />
             <label
               htmlFor="footer-newsletter-consent"
-              className="text-xs leading-relaxed text-night-muted"
+              className="cursor-pointer text-xs leading-relaxed text-night-muted"
             >
               {language === 'fr'
                 ? 'J’accepte de m’abonner à la newsletter KOBE et de recevoir des emails d’actualité. *'

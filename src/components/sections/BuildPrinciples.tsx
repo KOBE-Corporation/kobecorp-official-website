@@ -45,11 +45,7 @@ function BuildPrinciples() {
       onMouseLeave={() => setPaused(false)}
     >
       <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-4 sm:px-6 md:pb-28 md:pt-2 lg:px-8">
-        <div
-          className={`mx-auto mb-12 max-w-3xl text-center transition-all duration-700 md:mb-16 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-          }`}
-        >
+        <div data-home-header className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
           <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-accent-400">
             <span className="h-px w-8 bg-accent-400" aria-hidden="true" />
             {t('home.principles.eyebrow')}
@@ -73,9 +69,8 @@ function BuildPrinciples() {
 
         {/* Stepper */}
         <div
-          className={`mb-8 grid grid-cols-2 gap-3 md:mb-10 md:grid-cols-4 md:gap-4 transition-all duration-700 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-          }`}
+          data-stagger
+          className="mb-8 grid grid-cols-2 gap-3 md:mb-10 md:grid-cols-4 md:gap-4"
         >
           {PRINCIPLE_KEYS.map((item, index) => {
             const Icon = item.icon
@@ -161,9 +156,8 @@ function BuildPrinciples() {
 
         {/* Panneau détail */}
         <div
-          className={`principles-detail relative overflow-hidden rounded-[1.75rem] border border-brand-400/35 bg-[#07111f]/70 shadow-[0_0_0_1px_rgba(31,195,251,0.08),0_28px_80px_-28px_rgba(0,113,252,0.55)] backdrop-blur-md transition-all duration-700 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-          }`}
+          data-home-panel
+          className="principles-detail relative overflow-hidden rounded-[1.75rem] border border-brand-400/35 bg-[#07111f]/70 shadow-[0_0_0_1px_rgba(31,195,251,0.08),0_28px_80px_-28px_rgba(0,113,252,0.55)] backdrop-blur-md"
         >
           <div className="grid lg:grid-cols-12 lg:min-h-[420px]">
             <div className="relative flex min-h-[260px] items-end overflow-hidden p-8 md:min-h-[300px] md:p-10 lg:col-span-5 lg:min-h-full lg:p-12">
@@ -220,20 +214,24 @@ function BuildPrinciples() {
                 </p>
               </div>
 
-              <div className="mt-10 flex gap-2">
+              <div className="mt-10 flex gap-1">
                 {PRINCIPLE_KEYS.map((item, index) => (
                   <button
                     key={item.key}
                     type="button"
                     onClick={() => setActive(index)}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      active === index
-                        ? 'w-9 bg-brand-400 shadow-[0_0_12px_rgba(0,113,252,0.55)]'
-                        : 'w-2 bg-white/20 hover:bg-white/40'
-                    }`}
+                    className="flex h-11 w-11 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/50"
                     aria-label={t(`home.principles.items.${item.key}.title`)}
                     aria-current={active === index}
-                  />
+                  >
+                    <span
+                      className={`block rounded-full transition-all duration-300 ${
+                        active === index
+                          ? 'h-2 w-9 bg-brand-400 shadow-[0_0_12px_rgba(0,113,252,0.55)]'
+                          : 'h-2 w-2 bg-white/20 group-hover:bg-white/40'
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             </div>

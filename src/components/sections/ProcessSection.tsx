@@ -188,11 +188,7 @@ function ProcessSection() {
     >
       <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-20 sm:px-6 md:pb-12 md:pt-28 lg:px-8">
         {/* En-tête */}
-        <div
-          className={`mx-auto max-w-3xl text-center transition-all duration-700 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-          }`}
-        >
+        <div data-home-header className="mx-auto max-w-3xl text-center">
           <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-accent-400">
             <span className="h-px w-8 bg-accent-400" aria-hidden="true" />
             {language === 'fr' ? 'Notre Approche' : 'Our Approach'}
@@ -218,10 +214,18 @@ function ProcessSection() {
         </div>
 
         {/* Timeline hexagonale */}
+        <div className="relative mt-14 md:mt-16">
+          <div
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#050914] to-transparent md:hidden"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#050914] to-transparent md:hidden"
+            aria-hidden="true"
+          />
         <ol
-          className={`relative mt-14 flex gap-0 overflow-x-auto pb-4 md:mt-16 md:overflow-visible md:pb-0 transition-all duration-700 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-          }`}
+          data-stagger
+          className="relative flex snap-x snap-mandatory gap-0 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] md:grid md:grid-cols-5 md:gap-0 md:overflow-visible md:pb-0 md:snap-none [&::-webkit-scrollbar]:hidden"
         >
           {processSteps.map((item, index) => {
             const Icon = item.icon
@@ -229,12 +233,15 @@ function ProcessSection() {
             const isDone = index < active
             const isLast = index === processSteps.length - 1
             return (
-              <li key={item.image} className="relative min-w-[11rem] flex-1 md:min-w-0">
+              <li
+                key={item.image}
+                className="relative min-w-[78%] flex-1 snap-center sm:min-w-[11rem] md:min-w-0"
+              >
                 <button
                   type="button"
                   onClick={() => setActive(index)}
                   onMouseEnter={() => setActive(index)}
-                  className="group relative z-10 flex w-full flex-col items-center gap-3.5 px-2 text-center focus:outline-none"
+                  className="group relative z-10 flex w-full flex-col items-center gap-3.5 px-2 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/50"
                   aria-pressed={isActive}
                 >
                   <div className="relative flex h-[4.75rem] w-full items-center justify-center md:h-[5.25rem]">
@@ -305,12 +312,29 @@ function ProcessSection() {
             )
           })}
         </ol>
+          <div className="mt-3 flex justify-center gap-1.5 md:hidden">
+            {processSteps.map((item, index) => (
+              <button
+                key={`dot-${item.image}`}
+                type="button"
+                onClick={() => setActive(index)}
+                className="flex h-10 w-10 items-center justify-center"
+                aria-label={language === 'fr' ? `${item.title} ${item.highlight}` : `${item.titleEn} ${item.highlightEn}`}
+              >
+                <span
+                  className={`block rounded-full transition-all ${
+                    active === index ? 'h-2 w-6 bg-brand-400' : 'h-2 w-2 bg-white/25'
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+        </div>
 
         {/* Panneau détail */}
         <div
-          className={`process-detail mt-10 overflow-hidden rounded-[1.75rem] border border-brand-400/35 bg-[#07111f]/70 shadow-[0_0_0_1px_rgba(31,195,251,0.08),0_28px_80px_-28px_rgba(0,113,252,0.55)] backdrop-blur-md transition-all duration-700 md:mt-12 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-          }`}
+          data-home-panel
+          className="process-detail mt-10 overflow-hidden rounded-[1.75rem] border border-brand-400/35 bg-[#07111f]/70 shadow-[0_0_0_1px_rgba(31,195,251,0.08),0_28px_80px_-28px_rgba(0,113,252,0.55)] backdrop-blur-md md:mt-12"
         >
           <div className="grid md:grid-cols-12 md:min-h-[460px] lg:min-h-[520px]">
             <div className="relative min-h-[280px] overflow-hidden md:col-span-5 md:min-h-full">
@@ -371,9 +395,8 @@ function ProcessSection() {
 
         {/* Galerie miniatures */}
         <div
-          className={`mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:mt-8 md:grid-cols-5 transition-all duration-700 delay-150 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-          }`}
+          data-stagger
+          className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:mt-8 md:grid-cols-5"
         >
           {processSteps.map((item, index) => {
             const isActive = active === index

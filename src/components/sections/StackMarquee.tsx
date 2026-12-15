@@ -36,7 +36,7 @@ function StackChip({
 
 function StackMarquee() {
   const { t } = useLanguage()
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.1 })
+  const { elementRef } = useScrollAnimation({ threshold: 0.1 })
   const loop = [...techStackItems, ...techStackItems]
   const reverseLoop = [...techStackItems].reverse()
   const reverse = [...reverseLoop, ...reverseLoop]
@@ -53,9 +53,8 @@ function StackMarquee() {
       />
 
       <div
-        className={`relative mx-auto mb-10 max-w-7xl px-4 text-center transition-all duration-700 sm:px-6 lg:px-8 ${
-          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-        }`}
+        data-home-header
+        className="relative mx-auto mb-10 max-w-7xl px-4 text-center sm:px-6 lg:px-8"
       >
         <p className="text-xs font-semibold uppercase tracking-[0.35em] text-brand-600">
           {t('home.stack.eyebrow')}

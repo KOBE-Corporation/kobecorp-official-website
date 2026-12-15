@@ -12,14 +12,14 @@ function PartnerChip({ partner }: { partner: Partner }) {
       height={120}
       loading="lazy"
       decoding="async"
-      className="h-[7.5rem] w-auto max-w-[24rem] shrink-0 object-contain opacity-90"
+      className="h-12 w-auto max-w-[10rem] shrink-0 object-contain opacity-90 sm:h-16 sm:max-w-[16rem] md:h-[7.5rem] md:max-w-[24rem]"
     />
   )
 }
 
 function PartnersSection() {
   const { t } = useLanguage()
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.1 })
+  const { elementRef } = useScrollAnimation({ threshold: 0.1 })
   const loop = [...partners, ...partners, ...partners]
 
   return (
@@ -29,9 +29,8 @@ function PartnersSection() {
       className="section-band section-band-paper relative overflow-hidden bg-white py-16 md:py-20"
     >
       <div
-        className={`relative mx-auto mb-10 max-w-7xl px-4 text-center transition-all duration-700 sm:px-6 lg:px-8 ${
-          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-        }`}
+        data-home-header
+        className="relative mx-auto mb-10 max-w-7xl px-4 text-center sm:px-6 lg:px-8"
       >
         <p className="text-xs font-semibold uppercase tracking-[0.35em] text-brand-600">
           {t('home.partners.eyebrow')}
@@ -51,7 +50,7 @@ function PartnersSection() {
           aria-hidden="true"
         />
 
-        <div className="stack-marquee-track flex w-max gap-4 py-2" aria-hidden="true">
+        <div className="stack-marquee-track flex w-max max-w-none gap-4 py-2" aria-hidden="true">
           {loop.map((item, index) => (
             <PartnerChip key={`${item.id}-${index}`} partner={item} />
           ))}

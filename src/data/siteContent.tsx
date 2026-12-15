@@ -45,6 +45,7 @@ export const companyInfo = {
     facebook: 'https://www.facebook.com/share/14cRYHeBKCY/',
     linkedin: 'https://www.linkedin.com/company/kobe-corporation/',
     instagram: 'https://www.instagram.com/kobecorporation?igsh=MWVyZWs0eGk3MnVwNA==',
+    x: 'https://x.com/kobecorporation',
     website: 'www.kobecorporation.com',
   },
 }

@@ -22,6 +22,7 @@ export const translations = {
         programs: 'Écosystème',
         missions: 'Missions',
         process: 'Processus',
+        principles: 'Principes',
         contact: 'Contact',
         saasPlans: 'Forfaits SaaS',
         development: 'Développement Logiciel',
@@ -47,7 +48,7 @@ export const translations = {
           'KOBE Corporation, votre partenaire technologique en Afrique et au-delà, pour innover, développer et grandir ensemble.',
         description:
           'Pour indépendants, PME et organisations : un accompagnement clair, de la première idée jusqu’à la mise en ligne — et après.',
-        cta1: 'Découvrir nos solutions',
+        cta1: 'Démarrer un Projet',
         cta2: 'Voir nos services',
       },
       mission: {
@@ -81,6 +82,11 @@ export const translations = {
         whyEyebrow: 'Pourquoi KOBE',
         whyTitle: 'Vision stratégique, exécution terrain.',
         whyText: 'Un partenaire de confiance qui aligne ambition et livraison, avec un accompagnement humain et réactif à chaque étape.',
+        whyPoints: {
+          africa: { label: 'Ancré en Afrique', text: 'Contexte local, ambition continentale.' },
+          delivery: { label: 'Livraison nette', text: 'Des sprints clairs jusqu’à la prod.' },
+          legacy: { label: 'Héritage durable', text: 'On reste après le go-live.' },
+        },
         cta: 'Parler de votre projet',
       },
       stats: {
@@ -271,6 +277,7 @@ export const translations = {
         programs: 'Ecosystem',
         missions: 'Missions',
         process: 'Process',
+        principles: 'Principles',
         contact: 'Contact',
         saasPlans: 'SaaS Plans',
         development: 'Software Development',
@@ -296,7 +303,7 @@ export const translations = {
           'KOBE Corporation, your technology partner in Africa and beyond — to innovate, build, and grow together.',
         description:
           'For independents, SMEs, and organizations: clear support from the first idea through launch — and beyond.',
-        cta1: 'Discover our solutions',
+        cta1: 'Start a Project',
         cta2: 'See our services',
       },
       mission: {
@@ -330,6 +337,11 @@ export const translations = {
         whyEyebrow: 'Why KOBE',
         whyTitle: 'Strategic vision, field execution.',
         whyText: 'A trusted partner that aligns ambition and delivery, with human and responsive support at every step.',
+        whyPoints: {
+          africa: { label: 'Rooted in Africa', text: 'Local context, continental ambition.' },
+          delivery: { label: 'Clean delivery', text: 'Clear sprints all the way to prod.' },
+          legacy: { label: 'Lasting legacy', text: 'We stay after go-live.' },
+        },
         cta: 'Talk about your project',
       },
       stats: {

@@ -8,7 +8,7 @@ import { useLocalizedPath } from '../../hooks/useLocalizedPath'
 
 function ProgramsPreview() {
   const { language, t } = useLanguage()
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.1 })
+  const { elementRef } = useScrollAnimation({ threshold: 0.1 })
   const lp = useLocalizedPath()
   const [hovered, setHovered] = useState<string | null>(programmes[0]?.id ?? null)
 
@@ -25,9 +25,8 @@ function ProgramsPreview() {
 
       <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
         <div
-          className={`mb-12 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between transition-all duration-700 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-          }`}
+          data-home-header
+          className="mb-12 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between"
         >
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent-400">
@@ -52,16 +51,13 @@ function ProgramsPreview() {
         </div>
 
         {/* Rail éditorial — une rangée par programme */}
-        <ul className="relative border-t border-white/10">
+        <ul data-stagger className="relative border-t border-white/10">
           {programmes.map((programme, index) => {
             const isActive = hovered === programme.id
             return (
               <li
                 key={programme.id}
-                className={`group border-b border-white/10 transition-all duration-500 ${
-                  isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-                }`}
-                style={{ transitionDelay: `${index * 80}ms` }}
+                className="group border-b border-white/10 transition-colors duration-500"
                 onMouseEnter={() => setHovered(programme.id)}
                 onFocus={() => setHovered(programme.id)}
               >

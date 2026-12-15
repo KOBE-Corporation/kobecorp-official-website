@@ -24,7 +24,7 @@ const SLOTS = [
 
 function PortfolioPreview() {
   const { language } = useLanguage()
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.1 })
+  const { elementRef } = useScrollAnimation({ threshold: 0.1 })
   const lp = useLocalizedPath()
 
   return (
@@ -48,9 +48,8 @@ function PortfolioPreview() {
 
       <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
         <div
-          className={`mb-12 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between transition-all duration-700 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-          }`}
+          data-home-header
+          className="mb-12 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between"
         >
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-600">
@@ -74,15 +73,12 @@ function PortfolioPreview() {
           </NavLink>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SLOTS.map((slot, index) => (
             <NavLink
               key={slot.id}
               to={lp('/portfolio')}
-              className={`group relative flex min-h-[300px] flex-col overflow-hidden rounded-[1.5rem] border border-brand-100/80 bg-white shadow-[0_18px_40px_-28px_rgba(0,113,252,0.35)] transition-all duration-500 hover:-translate-y-1 hover:border-brand-300 hover:shadow-[0_28px_55px_-28px_rgba(0,113,252,0.45)] ${
-                isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-              }`}
-              style={{ transitionDelay: `${120 + index * 90}ms` }}
+              className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-[1.5rem] border border-brand-100/80 bg-white shadow-[0_18px_40px_-28px_rgba(0,113,252,0.35)] transition-all duration-500 hover:-translate-y-1 hover:border-brand-300 hover:shadow-[0_28px_55px_-28px_rgba(0,113,252,0.45)]"
             >
               {/* Cadre mockup */}
               <div className={`relative m-4 overflow-hidden rounded-2xl ${slot.frame}`}>

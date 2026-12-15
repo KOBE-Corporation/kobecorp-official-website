@@ -10,7 +10,7 @@ const AUTO_MS = 6000
 
 function TestimonialsSection() {
   const { language, t } = useLanguage()
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.12 })
+  const { elementRef } = useScrollAnimation({ threshold: 0.12 })
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
 
@@ -35,11 +35,7 @@ function TestimonialsSection() {
       onMouseLeave={() => setPaused(false)}
     >
       <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-20 sm:px-6 md:pb-12 md:pt-28 lg:px-8">
-        <div
-          className={`mb-12 text-center transition-all duration-700 md:mb-16 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-          }`}
-        >
+        <div data-home-header className="mb-12 text-center md:mb-16">
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-accent-400">
             {t('home.testimonials.eyebrow')}
           </p>
@@ -48,11 +44,7 @@ function TestimonialsSection() {
           </h2>
         </div>
 
-        <div
-          className={`relative transition-all duration-700 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-          }`}
-        >
+        <div data-home-panel className="relative">
           <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 backdrop-blur-md md:p-12 lg:p-14">
             <div
               className="pointer-events-none absolute -left-4 -top-8 font-display text-[10rem] leading-none text-brand-500/15 md:text-[14rem]"
@@ -71,7 +63,7 @@ function TestimonialsSection() {
                 <button
                   type="button"
                   onClick={prev}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition-colors hover:border-brand-400/40 hover:bg-white/10 hover:text-white"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition-colors hover:border-brand-400/40 hover:bg-white/10 hover:text-white"
                   aria-label={language === 'fr' ? 'Témoignage précédent' : 'Previous testimonial'}
                 >
                   <ChevronLeftIcon className="h-5 w-5" />
@@ -79,7 +71,7 @@ function TestimonialsSection() {
                 <button
                   type="button"
                   onClick={next}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition-colors hover:border-brand-400/40 hover:bg-white/10 hover:text-white"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition-colors hover:border-brand-400/40 hover:bg-white/10 hover:text-white"
                   aria-label={language === 'fr' ? 'Témoignage suivant' : 'Next testimonial'}
                 >
                   <ChevronRightIcon className="h-5 w-5" />

@@ -658,6 +658,26 @@ select:focus-visible {
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
+/* Missions — orbite carte Afrique */
+.missions-orbit {
+  animation: missions-orbit-spin 18s linear infinite;
+}
+
+@keyframes missions-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .missions-orbit {
+    animation: none !important;
+  }
+}
+
 /* Principles — fond sombre animé */
 .principles-bg-glow {
   background:

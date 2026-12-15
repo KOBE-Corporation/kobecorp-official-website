@@ -111,14 +111,14 @@ function HeroHome() {
               transition={{ type: 'spring', stiffness: 420, damping: 28 }}
             >
               <Button
-                to="/services"
+                to="/contact"
                 variant="primary"
                 size="md"
                 className="btn-premium hero-cta-primary w-full justify-center !border-0 !bg-accent-400 !text-ink shadow-[0_14px_36px_-12px_rgba(253,192,2,0.65)] hover:!bg-[#FDCF02] hover:!shadow-[0_18px_40px_-12px_rgba(253,192,2,0.75)] sm:w-auto sm:!px-8 sm:!py-4 sm:!text-base"
                 icon={<ArrowRightIcon className="h-4 w-4 sm:h-5 sm:w-5" />}
                 iconPosition="right"
               >
-                {t('home.hero.cta1')}
+                {t('nav.startProject')}
               </Button>
             </motion.div>
             <motion.div
@@ -161,6 +161,7 @@ function HeroHome() {
               width={520}
               height={560}
               priority="high"
+              skipDerivedFormats
               className="relative h-auto w-[min(78vw,240px)] object-contain object-bottom drop-shadow-[0_28px_56px_rgba(0,113,252,0.48)] sm:w-[300px] md:w-[380px] lg:w-[440px] xl:w-[500px]"
             />
           </div>

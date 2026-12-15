@@ -86,7 +86,7 @@ function MissionShowcase() {
     <section
       id="mission"
       ref={rootRef}
-      className="relative z-10 overflow-hidden bg-transparent"
+      className="relative z-10 bg-transparent"
     >
       <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16">
