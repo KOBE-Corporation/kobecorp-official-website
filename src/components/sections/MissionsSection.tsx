@@ -47,15 +47,15 @@ function MissionsSection() {
         />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-        <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-28 lg:px-8">
+        <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Colonne gauche */}
           <div data-home-header className="lg:col-span-5">
             <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-brand-600">
               <span className="h-px w-7 bg-accent-400" aria-hidden="true" />
               {t('home.missions.eyebrow')}
             </p>
-            <h2 className="mt-4 font-display text-3xl leading-tight text-ink md:text-4xl lg:text-5xl">
+            <h2 className="mt-4 text-balance font-display text-[1.75rem] leading-tight text-ink sm:text-3xl md:text-4xl lg:text-5xl">
               {language === 'fr' ? (
                 <>
                   Nos <span className="text-brand-500">missions</span> prioritaires
@@ -70,7 +70,7 @@ function MissionsSection() {
               {t('home.missions.subtitle')}
             </p>
 
-            <div className="relative mt-10">
+            <div className="relative mt-7 md:mt-10">
               <span
                 className="pointer-events-none absolute bottom-8 left-[1.375rem] top-8 hidden w-px bg-gradient-to-b from-accent-400/80 via-accent-400/50 to-accent-400/20 sm:block"
                 aria-hidden="true"
@@ -123,7 +123,7 @@ function MissionsSection() {
           <div className="relative lg:col-span-7">
             <div
               data-home-panel
-              className="missions-why relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-[1.75rem] border border-brand-400/30 bg-[#050914] shadow-[0_0_0_1px_rgba(31,195,251,0.1),0_32px_80px_-28px_rgba(0,113,252,0.55)] lg:min-h-[580px]"
+              className="missions-why relative flex h-full min-h-[28rem] flex-col overflow-hidden rounded-[1.75rem] border border-brand-400/30 bg-[#050914] shadow-[0_0_0_1px_rgba(31,195,251,0.1),0_32px_80px_-28px_rgba(0,113,252,0.55)] sm:min-h-[420px] lg:min-h-[580px]"
             >
               {/* Horizon Terre */}
               <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -139,7 +139,7 @@ function MissionsSection() {
               </div>
 
               {/* Contenu — briefing legacy */}
-              <div className="relative z-10 flex h-full flex-1 flex-col p-7 md:p-9 lg:p-11">
+              <div className="relative z-10 flex h-full flex-1 flex-col p-5 sm:p-7 md:p-9 lg:p-11">
                 <p
                   className="pointer-events-none absolute right-6 top-4 font-display text-[5.5rem] leading-none text-white/[0.06] md:right-8 md:top-6 md:text-[7rem]"
                   aria-hidden="true"
@@ -153,7 +153,7 @@ function MissionsSection() {
                     {t('home.missions.whyEyebrow')}
                   </div>
 
-                  <h3 className="mt-6 font-display text-3xl leading-[1.12] text-white md:text-4xl">
+                  <h3 className="mt-5 text-balance font-display text-[1.65rem] leading-[1.12] text-white sm:mt-6 sm:text-3xl md:text-4xl">
                     {language === 'fr' ? (
                       <>
                         Construire un{' '}
@@ -205,7 +205,7 @@ function MissionsSection() {
                     </p>
                     <NavLink
                       to={localizePath('/contact', language)}
-                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-accent-400 px-7 py-3 text-sm font-semibold text-[#171717] shadow-[0_12px_32px_-10px_rgba(253,192,2,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-300"
+                      className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full bg-accent-400 px-7 py-3 text-sm font-semibold text-[#171717] shadow-[0_12px_32px_-10px_rgba(253,192,2,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-300 sm:w-auto"
                     >
                       {t('home.missions.cta')}
                       <ArrowRightIcon className="h-4 w-4" />

@@ -23,16 +23,16 @@ function ProgramsPreview() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-28 lg:px-8">
         <div
           data-home-header
-          className="mb-12 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between"
+          className="mb-8 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between md:gap-6"
         >
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent-400">
               {language === 'fr' ? 'Communauté' : 'Community'}
             </p>
-            <h2 className="mt-3 font-display text-3xl text-white md:text-5xl">
+            <h2 className="mt-3 text-balance font-display text-[1.75rem] text-white sm:text-3xl md:text-5xl">
               {t('home.programs.title')}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-white/60 md:text-lg">
@@ -43,7 +43,7 @@ function ProgramsPreview() {
           </div>
           <NavLink
             to={lp('/programmes')}
-            className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur transition-all duration-300 hover:border-brand-400/50 hover:bg-white/10 md:self-auto"
+            className="group inline-flex w-full shrink-0 items-center justify-center gap-2 self-start rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition-all duration-300 hover:border-brand-400/50 hover:bg-white/10 sm:w-auto md:self-auto"
           >
             {language === 'fr' ? "Découvrir l’écosystème" : 'Explore the ecosystem'}
             <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -63,10 +63,10 @@ function ProgramsPreview() {
               >
                 <NavLink
                   to={lp(`/programmes#${programme.id}`)}
-                  className="relative grid items-center gap-4 py-6 md:grid-cols-[5.5rem_1fr_auto] md:gap-8 md:py-8 lg:grid-cols-[6.5rem_minmax(0,1.1fr)_minmax(0,1fr)_auto]"
+                  className="relative grid grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-3 py-4 md:grid-cols-[5.5rem_1fr_auto] md:gap-8 md:py-8 lg:grid-cols-[6.5rem_minmax(0,1.1fr)_minmax(0,1fr)_auto]"
                 >
                   <span
-                    className={`font-display text-4xl leading-none transition-colors duration-300 md:text-5xl ${
+                    className={`font-display text-2xl leading-none transition-colors duration-300 sm:text-4xl md:text-5xl ${
                       isActive ? 'text-brand-400' : 'text-white/15 group-hover:text-white/30'
                     }`}
                   >
@@ -87,7 +87,7 @@ function ProgramsPreview() {
                         </span>
                       </span>
                       <span>
-                        <span className="block font-display text-xl text-white md:text-2xl">
+                        <span className="block font-display text-base text-white sm:text-xl md:text-2xl">
                           {language === 'fr' ? programme.title : programme.titleEn}
                         </span>
                         <span className="mt-0.5 block text-sm font-medium text-accent-400">
@@ -108,7 +108,7 @@ function ProgramsPreview() {
                   </span>
 
                   <span
-                    className={`ml-auto flex h-12 w-12 items-center justify-center rounded-full border transition-all duration-300 ${
+                    className={`flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300 md:h-12 md:w-12 ${
                       isActive
                         ? 'border-brand-400 bg-brand-500 text-white'
                         : 'border-white/15 text-white/50 group-hover:border-white/30 group-hover:text-white'
@@ -119,11 +119,7 @@ function ProgramsPreview() {
                 </NavLink>
 
                 {/* Description mobile */}
-                <p
-                  className={`pb-5 text-sm leading-relaxed text-white/55 transition-all duration-300 lg:hidden ${
-                    isActive ? 'max-h-24 opacity-100' : 'max-h-0 overflow-hidden opacity-0'
-                  }`}
-                >
+                <p className="pb-4 pl-[2.75rem] text-sm leading-relaxed text-white/55 md:pl-0 lg:hidden">
                   {language === 'fr'
                     ? programme.description.substring(0, 130) + '…'
                     : programme.descriptionEn.substring(0, 130) + '…'}

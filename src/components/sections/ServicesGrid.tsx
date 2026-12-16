@@ -76,7 +76,7 @@ function ServicesGrid({ showIntro = true }: ServicesGridProps) {
         }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 pt-20 sm:px-6 md:pt-24 lg:px-8 lg:pt-28">
+      <div className="relative mx-auto max-w-7xl px-4 pt-12 sm:px-6 md:pt-24 lg:px-8 lg:pt-28">
         {showIntro && (
           <div
             data-home-header
@@ -86,7 +86,7 @@ function ServicesGrid({ showIntro = true }: ServicesGridProps) {
               {language === 'fr' ? 'Expertises' : 'Expertise'}
             </p>
             <h2
-              className="mt-4 font-display text-[1.85rem] font-semibold leading-[1.15] tracking-tight sm:text-4xl md:text-[2.75rem] lg:text-[3.15rem]"
+              className="mt-4 text-balance font-display text-[1.7rem] font-semibold leading-[1.15] tracking-tight sm:text-4xl md:text-[2.75rem] lg:text-[3.15rem]"
               style={{ color: INK }}
             >
               <span className="md:block">{t('home.services.headlineLine1')}</span>{' '}
@@ -214,7 +214,7 @@ function ServicesGrid({ showIntro = true }: ServicesGridProps) {
           className="mx-auto h-auto w-full max-w-3xl select-none"
         />
 
-        <ul className="mx-auto mt-6 grid max-w-3xl gap-3 sm:grid-cols-2">
+        <ul className="mx-auto mt-6 grid max-w-3xl gap-3 pb-10 sm:grid-cols-2 md:pb-14">
           {nodes.map((service, index) => {
             const anchor = sectionIdMap[service.slug] || service.slug
             const title = language === 'fr' ? service.title : service.titleEn

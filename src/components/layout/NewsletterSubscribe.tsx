@@ -86,15 +86,15 @@ export function NewsletterSubscribe({ compact = false }: { compact?: boolean }) 
                 if (status === 'error') setStatus('idle')
               }}
               placeholder={language === 'fr' ? 'votre@email.com' : 'you@email.com'}
-              className={`min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 text-sm text-night-text placeholder:text-night-muted/70 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/30 ${
-                compact ? 'px-3 py-2.5' : 'px-4 py-3'
+              className={`min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 text-base text-night-text placeholder:text-night-muted/70 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/30 sm:text-sm ${
+                compact ? 'px-3 py-3 sm:py-2.5' : 'px-4 py-3'
               }`}
             />
             <button
               type="submit"
               disabled={status === 'loading' || !consent}
               className={`shrink-0 rounded-xl bg-brand-500 text-sm font-semibold text-white transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/50 ${
-                compact ? 'px-4 py-2.5' : 'px-5 py-3'
+                compact ? 'w-full px-4 py-3 sm:w-auto sm:py-2.5' : 'px-5 py-3'
               }`}
             >
               {status === 'loading'

@@ -14,7 +14,7 @@ import { OptimizedImage } from '../OptimizedImage'
 import { useLocalizedPath } from '../../hooks/useLocalizedPath'
 import { LanguageFlag } from '../icons/LanguageFlag'
 import { BRAND_IMAGE_PATH } from '../../constants/brand'
-import { useHeroOverlap } from '../../hooks/useHeroOverlap'
+import { isImmersiveNightRoute, useHeroOverlap } from '../../hooks/useHeroOverlap'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { ScrollProgress } from '../ScrollProgress'
 
@@ -34,6 +34,17 @@ const HOME_SECTION_IDS = [
   'partners',
 ]
 
+const ECOSYSTEM_SECTION_IDS = [
+  'overview',
+  'freelances',
+  'etudiants',
+  'open-source',
+  'networking',
+  'stack',
+  'partners',
+  'cta',
+]
+
 const Header = memo(function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { language, setLanguage, t } = useLanguage()
@@ -44,10 +55,15 @@ const Header = memo(function Header() {
 
   const isHome =
     /^\/(fr|en)\/?$/.test(location.pathname) || location.pathname === '/'
-  const activeSection = useActiveSection(HOME_SECTION_IDS, isHome)
+  const isEcosystem = /\/programmes\/?$/.test(location.pathname)
+  const isImmersive = isImmersiveNightRoute(location.pathname)
+  const activeSection = useActiveSection(
+    isHome ? HOME_SECTION_IDS : isEcosystem ? ECOSYSTEM_SECTION_IDS : [],
+    isHome || isEcosystem,
+  )
 
-  /** Sur Hero + Mission (bande nuit) : nav transparente. Ensuite : barre blanche. */
-  const onNightBand = isHome && overHero
+  /** Sur bande nuit immersive (Home / Écosystème) : nav transparente. Ensuite : barre blanche. */
+  const onNightBand = isImmersive && overHero
   const heroGlass = onNightBand && !mobileMenuOpen
 
   useEffect(() => {
@@ -65,8 +81,8 @@ const Header = memo(function Header() {
 
   return (
     <header
-      className={`z-50 overflow-visible transition-[transform,opacity,background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        isHome ? 'fixed inset-x-0 top-0' : 'sticky top-0'
+      className={`z-50 overflow-visible pt-[env(safe-area-inset-top)] transition-[transform,opacity,background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isImmersive ? 'fixed inset-x-0 top-0' : 'sticky top-0'
       } ${
         heroGlass
           ? 'border-b border-transparent bg-transparent shadow-none backdrop-blur-0'
@@ -116,7 +132,7 @@ const Header = memo(function Header() {
             items={navItems}
             className="flex-nowrap justify-center"
             tone={heroGlass ? 'dark' : 'light'}
-            activeSectionId={isHome ? activeSection : null}
+            activeSectionId={isHome || isEcosystem ? activeSection : null}
           />
         </div>
 
@@ -184,7 +200,7 @@ const Header = memo(function Header() {
       <div
         className={`overflow-hidden border-t border-neutral-200 bg-white transition-all duration-200 ease-in-out xl:hidden ${
           mobileMenuOpen
-            ? 'max-h-screen opacity-100'
+            ? 'max-h-[min(32rem,calc(100dvh-4.25rem-env(safe-area-inset-top)))] overflow-y-auto opacity-100'
             : 'pointer-events-none max-h-0 opacity-0'
         }`}
         style={{ zIndex: 40 }}

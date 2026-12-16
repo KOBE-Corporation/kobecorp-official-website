@@ -46,16 +46,16 @@ function PortfolioPreview() {
         }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-28 lg:px-8">
         <div
           data-home-header
-          className="mb-12 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between"
+          className="mb-8 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between md:gap-6"
         >
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-600">
               Portfolio
             </p>
-            <h2 className="mt-3 font-display text-3xl text-ink md:text-5xl">
+            <h2 className="mt-3 text-balance font-display text-[1.75rem] text-ink sm:text-3xl md:text-5xl">
               {language === 'fr' ? 'Nos réalisations' : 'Our work'}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-neutral-600 md:text-lg">
@@ -66,7 +66,7 @@ function PortfolioPreview() {
           </div>
           <NavLink
             to={lp('/portfolio')}
-            className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-brand-200 bg-white px-5 py-2.5 text-sm font-semibold text-brand-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md md:self-auto"
+            className="group inline-flex w-full shrink-0 items-center justify-center gap-2 self-start rounded-full border border-brand-200 bg-white px-5 py-2.5 text-sm font-semibold text-brand-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md sm:w-auto md:self-auto"
           >
             {language === 'fr' ? 'Voir le portfolio' : 'View portfolio'}
             <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -78,7 +78,7 @@ function PortfolioPreview() {
             <NavLink
               key={slot.id}
               to={lp('/portfolio')}
-              className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-[1.5rem] border border-brand-100/80 bg-white shadow-[0_18px_40px_-28px_rgba(0,113,252,0.35)] transition-all duration-500 hover:-translate-y-1 hover:border-brand-300 hover:shadow-[0_28px_55px_-28px_rgba(0,113,252,0.45)]"
+              className="group relative flex min-h-[240px] flex-col overflow-hidden rounded-[1.5rem] border border-brand-100/80 bg-white shadow-[0_18px_40px_-28px_rgba(0,113,252,0.35)] transition-all duration-500 hover:-translate-y-1 hover:border-brand-300 hover:shadow-[0_28px_55px_-28px_rgba(0,113,252,0.45)] sm:min-h-[300px]"
             >
               {/* Cadre mockup */}
               <div className={`relative m-4 overflow-hidden rounded-2xl ${slot.frame}`}>

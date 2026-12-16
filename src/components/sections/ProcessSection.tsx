@@ -186,14 +186,14 @@ function ProcessSection() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-20 sm:px-6 md:pb-12 md:pt-28 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-12 sm:px-6 md:pb-12 md:pt-28 lg:px-8">
         {/* En-tête */}
         <div data-home-header className="mx-auto max-w-3xl text-center">
           <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-accent-400">
             <span className="h-px w-8 bg-accent-400" aria-hidden="true" />
             {language === 'fr' ? 'Notre Approche' : 'Our Approach'}
           </p>
-          <h2 className="mt-4 font-display text-3xl text-white md:text-5xl md:leading-tight">
+          <h2 className="mt-4 text-balance font-display text-[1.75rem] text-white sm:text-3xl md:text-5xl md:leading-tight">
             {language === 'fr' ? (
               <>
                 Un processus structuré pour votre{' '}
@@ -214,7 +214,7 @@ function ProcessSection() {
         </div>
 
         {/* Timeline hexagonale */}
-        <div className="relative mt-14 md:mt-16">
+        <div className="relative mt-10 md:mt-16">
           <div
             className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#050914] to-transparent md:hidden"
             aria-hidden="true"
@@ -235,7 +235,7 @@ function ProcessSection() {
             return (
               <li
                 key={item.image}
-                className="relative min-w-[78%] flex-1 snap-center sm:min-w-[11rem] md:min-w-0"
+                className="relative min-w-[82%] flex-1 snap-center sm:min-w-[11rem] md:min-w-0"
               >
                 <button
                   type="button"
@@ -337,7 +337,7 @@ function ProcessSection() {
           className="process-detail mt-10 overflow-hidden rounded-[1.75rem] border border-brand-400/35 bg-[#07111f]/70 shadow-[0_0_0_1px_rgba(31,195,251,0.08),0_28px_80px_-28px_rgba(0,113,252,0.55)] backdrop-blur-md md:mt-12"
         >
           <div className="grid md:grid-cols-12 md:min-h-[460px] lg:min-h-[520px]">
-            <div className="relative min-h-[280px] overflow-hidden md:col-span-5 md:min-h-full">
+            <div className="relative min-h-[200px] overflow-hidden sm:min-h-[240px] md:col-span-5 md:min-h-full">
               <OptimizedImage
                 key={step.image}
                 src={step.image}
@@ -354,7 +354,7 @@ function ProcessSection() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-center p-8 md:col-span-7 md:p-12 lg:p-14 xl:p-16">
+            <div className="flex flex-col justify-center p-5 sm:p-8 md:col-span-7 md:p-12 lg:p-14 xl:p-16">
               <div key={`copy-${step.image}`} className="animate-fadeInUp">
                 <div className="flex items-center gap-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.28em] text-white/55 md:text-sm">
@@ -371,7 +371,7 @@ function ProcessSection() {
                   </div>
                 </div>
 
-                <h3 className="mt-5 font-display text-3xl text-white md:text-4xl lg:text-[2.75rem] lg:leading-tight">
+                <h3 className="mt-5 text-balance font-display text-[1.65rem] text-white sm:text-3xl md:text-4xl lg:text-[2.75rem] lg:leading-tight">
                   {language === 'fr' ? step.title : step.titleEn}{' '}
                   <span className="text-brand-400">
                     {language === 'fr' ? step.highlight : step.highlightEn}
@@ -383,7 +383,7 @@ function ProcessSection() {
 
                 <NavLink
                   to={localizePath('/contact', language)}
-                  className="mt-10 inline-flex items-center gap-2 rounded-full border border-accent-400/80 bg-transparent px-7 py-3.5 text-sm font-semibold text-accent-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-accent-400/10 hover:shadow-[0_0_24px_-6px_rgba(253,192,2,0.45)] md:text-base"
+                  className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full border border-accent-400/80 bg-transparent px-5 py-3.5 text-center text-sm font-semibold text-accent-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-accent-400/10 hover:shadow-[0_0_24px_-6px_rgba(253,192,2,0.45)] sm:mt-10 sm:w-auto sm:px-7 md:text-base"
                 >
                   {language === 'fr' ? 'Discutons de votre projet' : "Let's discuss your project"}
                   <ArrowRightIcon className="h-4 w-4" />

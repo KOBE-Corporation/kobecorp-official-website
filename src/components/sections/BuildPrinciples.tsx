@@ -44,13 +44,13 @@ function BuildPrinciples() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-4 sm:px-6 md:pb-28 md:pt-2 lg:px-8">
-        <div data-home-header className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
+      <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-4 sm:px-6 md:pb-28 md:pt-2 lg:px-8">
+        <div data-home-header className="mx-auto mb-8 max-w-3xl text-center md:mb-16">
           <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-accent-400">
             <span className="h-px w-8 bg-accent-400" aria-hidden="true" />
             {t('home.principles.eyebrow')}
           </p>
-          <h2 className="mt-4 font-display text-3xl text-white md:text-5xl md:leading-tight">
+          <h2 className="mt-4 text-balance font-display text-[1.75rem] text-white sm:text-3xl md:text-5xl md:leading-tight">
             {language === 'fr' ? (
               <>
                 Comment nous{' '}
@@ -81,7 +81,7 @@ function BuildPrinciples() {
                 key={item.key}
                 type="button"
                 onClick={() => setActive(index)}
-                className={`principles-step group relative overflow-hidden rounded-2xl border px-4 py-5 text-left transition-all duration-300 md:px-5 md:py-6 ${
+                className={`principles-step group relative overflow-hidden rounded-2xl border px-3 py-4 text-left transition-all duration-300 sm:px-4 sm:py-5 md:px-5 md:py-6 ${
                   isActive
                     ? 'border-brand-400/55 bg-brand-500/10 shadow-[0_0_36px_-10px_rgba(0,113,252,0.55)]'
                     : isDone
@@ -160,7 +160,7 @@ function BuildPrinciples() {
           className="principles-detail relative overflow-hidden rounded-[1.75rem] border border-brand-400/35 bg-[#07111f]/70 shadow-[0_0_0_1px_rgba(31,195,251,0.08),0_28px_80px_-28px_rgba(0,113,252,0.55)] backdrop-blur-md"
         >
           <div className="grid lg:grid-cols-12 lg:min-h-[420px]">
-            <div className="relative flex min-h-[260px] items-end overflow-hidden p-8 md:min-h-[300px] md:p-10 lg:col-span-5 lg:min-h-full lg:p-12">
+            <div className="relative flex min-h-[180px] items-end overflow-hidden p-5 sm:min-h-[220px] sm:p-8 md:min-h-[300px] md:p-10 lg:col-span-5 lg:min-h-full lg:p-12">
               <div
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_80%,rgba(0,113,252,0.35),transparent_55%),radial-gradient(ellipse_at_90%_10%,rgba(253,192,2,0.14),transparent_40%)]"
                 aria-hidden="true"
@@ -180,7 +180,7 @@ function BuildPrinciples() {
                 <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl border border-brand-400/40 bg-[#050914]/45 text-brand-300 backdrop-blur-sm">
                   <CurrentIcon className="h-7 w-7" />
                 </div>
-                <p className="font-display text-7xl leading-none text-white md:text-8xl">
+                <p className="font-display text-5xl leading-none text-white sm:text-7xl md:text-8xl">
                   {String(active + 1).padStart(2, '0')}
                 </p>
                 <p className="mt-3 text-xs font-semibold uppercase tracking-[0.28em] text-white/40">
@@ -189,7 +189,7 @@ function BuildPrinciples() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-center border-t border-white/5 p-8 md:p-12 lg:col-span-7 lg:border-l lg:border-t-0 lg:p-14 xl:p-16">
+            <div className="flex flex-col justify-center border-t border-white/5 p-5 sm:p-8 md:p-12 lg:col-span-7 lg:border-l lg:border-t-0 lg:p-14 xl:p-16">
               <div key={`copy-${current.key}`} className="animate-fadeInUp">
                 <div className="flex items-center gap-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.28em] text-white/55 md:text-sm">
@@ -206,7 +206,7 @@ function BuildPrinciples() {
                   </div>
                 </div>
 
-                <h3 className="mt-5 font-display text-3xl text-white md:text-4xl lg:text-[2.75rem] lg:leading-tight">
+                <h3 className="mt-5 text-balance font-display text-[1.65rem] text-white sm:text-3xl md:text-4xl lg:text-[2.75rem] lg:leading-tight">
                   {t(`home.principles.items.${current.key}.title`)}
                 </h3>
                 <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65 md:text-lg lg:text-xl">
@@ -214,7 +214,7 @@ function BuildPrinciples() {
                 </p>
               </div>
 
-              <div className="mt-10 flex gap-1">
+              <div className="mt-7 flex gap-1 sm:mt-10">
                 {PRINCIPLE_KEYS.map((item, index) => (
                   <button
                     key={item.key}

@@ -92,7 +92,7 @@ function HeroHome() {
             </p>
           </div>
 
-          <h1 className="hero-title mb-4 font-display text-[1.85rem] font-semibold leading-[1.08] tracking-tight text-[#F3F6FA] sm:mb-5 sm:text-[2.75rem] md:text-5xl lg:text-[3.2rem] xl:text-[3.6rem]">
+          <h1 className="hero-title mb-4 text-balance font-display text-[1.7rem] font-semibold leading-[1.1] tracking-tight text-[#F3F6FA] sm:mb-5 sm:text-[2.75rem] md:text-5xl lg:text-[3.2rem] xl:text-[3.6rem]">
             <SloganWords text={t('home.hero.title')} />
             <br className="hidden sm:block" />
             <span className="sm:ml-0"> </span>
@@ -162,7 +162,7 @@ function HeroHome() {
               height={560}
               priority="high"
               skipDerivedFormats
-              className="relative h-auto w-[min(78vw,240px)] object-contain object-bottom drop-shadow-[0_28px_56px_rgba(0,113,252,0.48)] sm:w-[300px] md:w-[380px] lg:w-[440px] xl:w-[500px]"
+              className="relative h-auto w-[min(68vw,210px)] object-contain object-bottom drop-shadow-[0_28px_56px_rgba(0,113,252,0.48)] sm:w-[300px] md:w-[380px] lg:w-[440px] xl:w-[500px]"
             />
           </div>
         </div>

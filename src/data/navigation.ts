@@ -40,7 +40,7 @@ export function useNavigationItems(): NavItem[] {
       label: t('nav.programs'),
       path: localizePath('/programmes', language),
       sections: [
-        { label: t('nav.sections.home'), anchor: 'hero' },
+        { label: t('nav.sections.programs'), anchor: 'overview' },
         { label: t('nav.sections.freelances'), anchor: 'freelances' },
         { label: t('nav.sections.students'), anchor: 'etudiants' },
         { label: t('nav.sections.openSource'), anchor: 'open-source' },

@@ -8,6 +8,8 @@ interface ImportMetaEnv {
   readonly VITE_EMAILJS_SERVICE_ID?: string
   readonly VITE_EMAILJS_CONTACT_TEMPLATE_ID?: string
   readonly VITE_EMAILJS_NEWSLETTER_TEMPLATE_ID?: string
+  /** URL backend des stats écosystème (JSON `EcosystemStatsPayload`) */
+  readonly VITE_ECOSYSTEM_STATS_URL?: string
 }
 
 interface ImportMeta {

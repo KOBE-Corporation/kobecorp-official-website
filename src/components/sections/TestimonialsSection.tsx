@@ -34,20 +34,20 @@ function TestimonialsSection() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-20 sm:px-6 md:pb-12 md:pt-28 lg:px-8">
-        <div data-home-header className="mb-12 text-center md:mb-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-accent-400">
+      <div className="relative mx-auto max-w-6xl px-4 pb-8 pt-12 sm:px-6 md:pb-12 md:pt-28 lg:px-8">
+        <div data-home-header className="mb-8 text-center md:mb-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-accent-400 sm:tracking-[0.35em]">
             {t('home.testimonials.eyebrow')}
           </p>
-          <h2 className="mt-3 font-display text-3xl text-white md:text-5xl">
+          <h2 className="mt-3 text-balance font-display text-[1.75rem] text-white sm:text-3xl md:text-5xl">
             {t('home.testimonials.title')}
           </h2>
         </div>
 
         <div data-home-panel className="relative">
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 backdrop-blur-md md:p-12 lg:p-14">
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md sm:p-8 md:p-12 lg:p-14">
             <div
-              className="pointer-events-none absolute -left-4 -top-8 font-display text-[10rem] leading-none text-brand-500/15 md:text-[14rem]"
+              className="pointer-events-none absolute -left-2 -top-6 font-display text-[6.5rem] leading-none text-brand-500/15 sm:-left-4 sm:-top-8 sm:text-[10rem] md:text-[14rem]"
               aria-hidden="true"
             >
               “
@@ -81,12 +81,12 @@ function TestimonialsSection() {
 
             <blockquote
               key={current.id}
-              className="relative mt-8 max-w-4xl font-display text-2xl leading-snug text-white animate-fadeInUp md:text-3xl lg:text-4xl lg:leading-tight"
+              className="relative mt-6 max-w-4xl font-display text-[1.2rem] leading-snug text-white animate-fadeInUp sm:mt-8 sm:text-2xl md:text-3xl lg:text-4xl lg:leading-tight"
             >
               {language === 'fr' ? current.content : current.contentEn}
             </blockquote>
 
-            <div className="relative mt-10 flex flex-col gap-6 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative mt-7 flex flex-col gap-5 border-t border-white/10 pt-6 sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:pt-8">
               <div className="flex items-center gap-4">
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-500/30">
                   <UserIcon className="h-7 w-7" />
@@ -118,7 +118,7 @@ function TestimonialsSection() {
           </div>
 
           {/* Sélecteur avatars */}
-          <div className="mt-8 flex flex-wrap justify-center gap-3 md:gap-4">
+          <div className="mt-6 flex flex-wrap justify-center gap-2.5 sm:mt-8 md:gap-4">
             {testimonials.map((item, index) => {
               const isActive = active === index
               return (
@@ -126,7 +126,7 @@ function TestimonialsSection() {
                   key={item.id}
                   type="button"
                   onClick={() => setActive(index)}
-                  className={`group flex min-w-[140px] items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition-all duration-300 md:min-w-[160px] ${
+                  className={`group flex min-w-[9.5rem] flex-1 items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition-all duration-300 sm:min-w-[140px] sm:flex-none md:min-w-[160px] ${
                     isActive
                       ? 'border-brand-400/50 bg-brand-500/15 shadow-[0_0_32px_-12px_rgba(0,113,252,0.55)]'
                       : 'border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.06]'

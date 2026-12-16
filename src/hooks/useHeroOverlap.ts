@@ -1,21 +1,21 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 
-function isHomePath(pathname: string) {
+function isImmersiveNightPath(pathname: string) {
   return /^\/(fr|en)\/?$/.test(pathname) || pathname === '/'
 }
 
 /**
- * True tant que la bande nuit Home (#night-band = Hero + Mission)
- * est encore sous le seuil du header. Fallback : #hero puis #mission.
+ * True tant qu’une bande nuit immersive (#night-band)
+ * est encore sous le seuil du header (Home).
  */
 export function useHeroOverlap(headerOffset = 64) {
   const location = useLocation()
-  const onHome = isHomePath(location.pathname)
-  const [nightActive, setNightActive] = useState(() => onHome)
+  const immersive = isImmersiveNightPath(location.pathname)
+  const [nightActive, setNightActive] = useState(() => immersive)
 
   useEffect(() => {
-    if (!onHome) {
+    if (!immersive) {
       setNightActive(false)
       return
     }
@@ -78,8 +78,12 @@ export function useHeroOverlap(headerOffset = 64) {
       mo?.disconnect()
       detach()
     }
-  }, [onHome, location.pathname, headerOffset])
+  }, [immersive, location.pathname, headerOffset])
 
-  if (!onHome) return false
+  if (!immersive) return false
   return nightActive
+}
+
+export function isImmersiveNightRoute(pathname: string) {
+  return isImmersiveNightPath(pathname)
 }

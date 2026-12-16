@@ -13,7 +13,7 @@ function StackChip({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-3 rounded-full border px-5 py-2.5 text-sm font-medium tracking-wide shadow-sm backdrop-blur-sm ${
+      className={`inline-flex items-center gap-2.5 rounded-full border px-4 py-2 text-[0.8rem] font-medium tracking-wide shadow-sm backdrop-blur-sm sm:gap-3 sm:px-5 sm:py-2.5 sm:text-sm ${
         tone === 'accent'
           ? 'border-accent-400/30 bg-accent-400/10 text-neutral-800'
           : 'border-brand-100 bg-white text-neutral-700'
@@ -45,7 +45,7 @@ function StackMarquee() {
     <section
       id="stack"
       ref={elementRef}
-      className="section-band section-band-paper relative overflow-hidden bg-white py-16 md:py-20"
+      className="section-band section-band-paper relative overflow-hidden bg-white py-12 md:py-20"
     >
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(0,113,252,0.06),transparent_55%)]"
@@ -54,12 +54,12 @@ function StackMarquee() {
 
       <div
         data-home-header
-        className="relative mx-auto mb-10 max-w-7xl px-4 text-center sm:px-6 lg:px-8"
+        className="relative mx-auto mb-7 max-w-7xl px-4 text-center sm:mb-10 sm:px-6 lg:px-8"
       >
-        <p className="text-xs font-semibold uppercase tracking-[0.35em] text-brand-600">
+        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-brand-600 sm:tracking-[0.35em]">
           {t('home.stack.eyebrow')}
         </p>
-        <h2 className="mx-auto mt-3 max-w-2xl font-display text-2xl text-ink md:text-3xl">
+        <h2 className="mx-auto mt-3 max-w-2xl text-balance font-display text-[1.35rem] text-ink sm:text-2xl md:text-3xl">
           {t('home.stack.title')}
         </h2>
       </div>

@@ -18,6 +18,14 @@ body {
   min-height: 100vh;
   background: #ffffff;
   overflow-x: hidden;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+html {
+  scroll-padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 .hero-cta-secondary {
@@ -810,6 +818,16 @@ select:focus-visible {
   animation-duration: 190s;
 }
 
+@media (max-width: 767px) {
+  .stack-marquee-track {
+    animation-duration: 42s;
+  }
+
+  .stack-marquee-track--reverse {
+    animation-duration: 52s;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .stack-marquee-track,
   .stack-marquee-track--reverse,
@@ -849,6 +867,19 @@ select:focus-visible {
 @media (max-width: 767px) {
   .hex-field {
     opacity: 0.75;
+  }
+
+  a,
+  button,
+  [role='button'],
+  [role='link'] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  img,
+  video {
+    max-width: 100%;
   }
 
   .hero-readability-scrim {

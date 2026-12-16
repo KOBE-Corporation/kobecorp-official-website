@@ -4,7 +4,8 @@ Emplacement recommandé : `src/components/motion/`
 
 | Composant | Responsabilité | Lib prévue |
 |-----------|----------------|------------|
-| `HomeScrollPolish.tsx` | Orchestrateur scroll Home (headers / stagger / panels / parallax) | GSAP ScrollTrigger — **actif** |
+| `PageScrollPolish.tsx` | Orchestrateur scroll générique (headers / stagger / panels / parallax) | GSAP ScrollTrigger — **actif** |
+| `HomeScrollPolish.tsx` | Wrapper Home → `PageScrollPolish` | GSAP ScrollTrigger — **actif** |
 | `ScrollReveal.tsx` | Apparition au scroll (fade / slide) | Hook `useGsapScrollReveal` + `useScrollAnimation` |
 | `TextReveal.tsx` | Révélation typo (mots / lignes) | GSAP ou Motion |
 | `ImageReveal.tsx` | Masque / clip images | GSAP |

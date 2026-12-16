@@ -61,7 +61,7 @@ function ImpactSplit() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 md:py-28 lg:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 py-12 text-center sm:px-6 md:py-28 lg:px-8">
         <div
           data-home-header
           className="mx-auto max-w-3xl"
@@ -73,7 +73,7 @@ function ImpactSplit() {
             </p>
           </div>
 
-          <h2 className="font-display text-3xl leading-tight text-ink md:text-4xl lg:text-5xl">
+          <h2 className="text-balance font-display text-[1.75rem] leading-tight text-ink sm:text-3xl md:text-4xl lg:text-5xl">
             {t('home.impact.titleBefore')}{' '}
             <span className="bg-gradient-to-r from-accent-400 to-[#E8A800] bg-clip-text text-transparent">
               {t('home.impact.titleAccent1')}
@@ -90,14 +90,14 @@ function ImpactSplit() {
         </div>
 
         <div
-          className="relative mx-auto mt-16 max-w-5xl md:mt-20"
+          className="relative mx-auto mt-10 max-w-5xl md:mt-20"
         >
           <div
             className="pointer-events-none absolute left-[12%] right-[12%] top-[1.65rem] hidden h-px bg-gradient-to-r from-transparent via-accent-400/70 to-transparent md:block"
             aria-hidden="true"
           />
 
-          <ul data-stagger className="grid grid-cols-2 gap-10 md:grid-cols-4 md:gap-4">
+          <ul data-stagger className="grid grid-cols-2 gap-6 sm:gap-10 md:grid-cols-4 md:gap-4">
             {METRICS.map(({ key, Icon }) => (
               <li
                 key={key}
@@ -119,7 +119,7 @@ function ImpactSplit() {
 
         {/* Visuel de poids avant le CTA */}
         <div
-          className="mx-auto mt-14 max-w-3xl md:mt-16"
+          className="mx-auto mt-10 max-w-3xl md:mt-16"
         >
           <div data-parallax="-8">
             <ImpactVisual />
@@ -129,7 +129,7 @@ function ImpactSplit() {
         <div data-home-header className="mt-10 md:mt-12">
           <NavLink
             to={lp('/about')}
-            className="group inline-flex items-center gap-2 rounded-full border border-accent-400 bg-transparent px-7 py-3 text-sm font-semibold text-accent-400 transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-400/10"
+            className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-accent-400 bg-transparent px-7 py-3 text-sm font-semibold text-accent-400 transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-400/10 sm:w-auto"
           >
             {language === 'fr' ? 'Découvrir notre impact' : 'Discover our impact'}
             <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />

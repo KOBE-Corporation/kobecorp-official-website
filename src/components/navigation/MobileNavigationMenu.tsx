@@ -87,7 +87,7 @@ export function MobileNavigationMenu({ items, onClose }: MobileNavigationMenuPro
                   </button>
                   <button
                     onClick={() => toggleItem(item.path)}
-                    className="rounded-lg p-2.5 text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40"
                     aria-label={`${item.label} - ${isOpen ? 'Close' : 'Open'} sections`}
                     aria-expanded={isOpen}
                     aria-haspopup="true"

@@ -16,11 +16,6 @@ export const programmeDetails = {
       'Recognized professional status',
       'Access to premium projects',
     ],
-    stats: [
-      { label: 'Freelances actifs', labelEn: 'Active freelancers', value: '50+' },
-      { label: 'Projets livrés', labelEn: 'Projects delivered', value: '200+' },
-      { label: 'Satisfaction', labelEn: 'Satisfaction', value: '98%' },
-    ],
     guarantees: [
       'Cadre administratif structuré',
       'Support dédié aux freelances',
@@ -50,11 +45,6 @@ export const programmeDetails = {
       'Valued professional portfolio',
       'Skills certification',
       'Hiring opportunities',
-    ],
-    stats: [
-      { label: 'Stagiaires formés', labelEn: 'Trainees trained', value: '100+' },
-      { label: 'Taux d\'embauche', labelEn: 'Hiring rate', value: '75%' },
-      { label: 'Projets en prod', labelEn: 'Projects in prod', value: '150+' },
     ],
     guarantees: [
       'Travail sur des projets concrets',
@@ -86,11 +76,6 @@ export const programmeDetails = {
       'Strong technical portfolio',
       'Community recognition',
     ],
-    stats: [
-      { label: 'Contributeurs', labelEn: 'Contributors', value: '200+' },
-      { label: 'Projets actifs', labelEn: 'Active projects', value: '30+' },
-      { label: 'Stars GitHub', labelEn: 'GitHub stars', value: '5K+' },
-    ],
     guarantees: [
       'Projets professionnels uniquement',
       'Code review par experts',
@@ -120,11 +105,6 @@ export const programmeDetails = {
       'Workshops with experts',
       'Developer meetups',
       'Technical conferences',
-    ],
-    stats: [
-      { label: 'Membres actifs', labelEn: 'Active members', value: '300+' },
-      { label: 'Événements/an', labelEn: 'Events/year', value: '50+' },
-      { label: 'Clients partenaires', labelEn: 'Partner clients', value: '100+' },
     ],
     guarantees: [
       'Accès réseau exclusif',
