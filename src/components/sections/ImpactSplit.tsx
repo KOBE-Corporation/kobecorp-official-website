@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import { shouldSimplifyMotion } from '../../lib/animation'
 import {
   ArrowRightIcon,
   GlobeAltIcon,
@@ -10,6 +12,8 @@ import { useLanguage } from '../../contexts/LanguageContext'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import { useLocalizedPath } from '../../hooks/useLocalizedPath'
 import { HexField } from './HexField'
+import { OptimizedImage } from '../OptimizedImage'
+import { BRAND_SYMBOL_512_PATH } from '../../constants/brand'
 
 const METRICS = [
   { key: 'talents' as const, Icon: UserGroupIcon },
@@ -18,21 +22,69 @@ const METRICS = [
   { key: 'legacy' as const, Icon: SparklesIcon },
 ]
 
+const COUNT_UP_MS = 1400
+
+/** Anime la partie numérique d’une valeur (« +20 ») à son entrée dans la vue. */
+function CountUp({ value }: { value: string }) {
+  const match = value.match(/^(\D*)(\d+)(\D*)$/)
+  const target = match ? Number(match[2]) : 0
+  const ref = useRef<HTMLSpanElement>(null)
+  const [current, setCurrent] = useState(target)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!match || !el || shouldSimplifyMotion()) return
+
+    setCurrent(0)
+    let frame = 0
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        const start = performance.now()
+        const tick = (now: number) => {
+          const p = Math.min(1, (now - start) / COUNT_UP_MS)
+          setCurrent(Math.round(target * (1 - Math.pow(1 - p, 3))))
+          if (p < 1) frame = requestAnimationFrame(tick)
+        }
+        frame = requestAnimationFrame(tick)
+      },
+      { threshold: 0.6 },
+    )
+    observer.observe(el)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value])
+
+  if (!match) return <>{value}</>
+  return (
+    <span ref={ref} className="tabular-nums">
+      <span className="sr-only">{value}</span>
+      <span aria-hidden="true">
+        {match[1]}
+        {current}
+        {match[3]}
+      </span>
+    </span>
+  )
+}
+
 function ImpactVisual() {
   return (
     <div className="relative mx-auto flex w-full max-w-3xl items-center justify-center py-2">
       <div
-        className="pointer-events-none absolute inset-0 rounded-[2rem] bg-[radial-gradient(ellipse_at_50%_40%,rgba(0,113,252,0.12),transparent_60%),radial-gradient(ellipse_at_80%_80%,rgba(253,192,2,0.14),transparent_50%)]"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[min(320px,70vw)] w-[min(320px,70vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(0,113,252,0.2),rgba(253,192,2,0.1)_45%,transparent_70%)] blur-2xl"
         aria-hidden="true"
       />
-      <img
-        src="/favicon.png"
+      <OptimizedImage
+        src={BRAND_SYMBOL_512_PATH}
         alt="Logo KOBE Corporation"
-        width={242}
-        height={245}
+        width={512}
+        height={512}
         className="relative z-10 h-[min(220px,48vw)] w-auto max-w-full drop-shadow-[0_18px_40px_rgba(0,113,252,0.28)] sm:h-[min(245px,42vw)]"
-        decoding="async"
-        loading="lazy"
       />
     </div>
   )
@@ -107,7 +159,7 @@ function ImpactSplit() {
                   <Icon className="h-6 w-6" strokeWidth={1.5} />
                 </span>
                 <p className="mt-5 font-display text-3xl font-semibold text-ink md:text-4xl">
-                  {t(`home.impact.items.${key}.value`)}
+                  <CountUp value={t(`home.impact.items.${key}.value`)} />
                 </p>
                 <p className="mt-2 text-sm font-medium text-neutral-600 md:text-[0.95rem]">
                   {t(`home.impact.items.${key}.label`)}

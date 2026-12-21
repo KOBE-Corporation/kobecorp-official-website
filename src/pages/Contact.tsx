@@ -13,7 +13,7 @@ import {
   QuestionMarkCircleIcon,
 } from '@heroicons/react/24/outline'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
-import { WhatsAppIcon, FacebookIcon, LinkedInIcon, InstagramIcon } from '../components/icons/SocialIcons'
+import { WhatsAppIcon, FacebookIcon, LinkedInIcon, InstagramIcon, XIcon } from '../components/icons/SocialIcons'
 import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { PageHero } from '../components/sections/PageHero'
@@ -658,6 +658,16 @@ function Contact() {
                 aria-label="Instagram"
               >
                 <InstagramIcon className="h-6 w-6 transition-transform duration-300 group-hover/social:scale-110" />
+              </a>
+              <a
+                href={companyInfo.social.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/social flex h-12 w-12 items-center justify-center rounded-xl bg-neutral-900/10 text-neutral-900 transition-all duration-300 hover:scale-110 hover:bg-neutral-900 hover:text-white hover:shadow-lg"
+                aria-label="X (Twitter)"
+                title="X (Twitter)"
+              >
+                <XIcon className="h-6 w-6 transition-transform duration-300 group-hover/social:scale-110" />
               </a>
             </div>
             <a

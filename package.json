@@ -9,6 +9,7 @@
     "sitemap": "node scripts/generate-sitemap.mjs",
     "seo-assets": "node scripts/generate-seo-assets.mjs",
     "optimize-images": "node scripts/optimize-images.mjs",
+    "optimize-images:force": "node scripts/optimize-images.mjs --force",
     "prerender": "node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview"

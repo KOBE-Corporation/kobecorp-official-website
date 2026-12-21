@@ -10,9 +10,11 @@ const AUTO_MS = 6000
 
 function TestimonialsSection() {
   const { language, t } = useLanguage()
-  const { elementRef } = useScrollAnimation({ threshold: 0.12 })
+  // triggerOnce: false — l’autoplay ne tourne que lorsque la section est à l’écran
+  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.12, triggerOnce: false })
   const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const paused = hovered || !isVisible
 
   useEffect(() => {
     if (shouldSimplifyMotion() || paused) return
@@ -20,7 +22,7 @@ function TestimonialsSection() {
       setActive((prev) => (prev + 1) % testimonials.length)
     }, AUTO_MS)
     return () => window.clearInterval(id)
-  }, [paused])
+  }, [paused, active])
 
   const current = testimonials[active]
   const prev = () => setActive((i) => (i - 1 + testimonials.length) % testimonials.length)
@@ -31,8 +33,8 @@ function TestimonialsSection() {
       id="voices"
       ref={elementRef}
       className="section-band relative"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
     >
       <div className="relative mx-auto max-w-6xl px-4 pb-8 pt-12 sm:px-6 md:pb-12 md:pt-28 lg:px-8">
         <div data-home-header className="mb-8 text-center md:mb-16">
@@ -81,13 +83,13 @@ function TestimonialsSection() {
 
             <blockquote
               key={current.id}
-              className="relative mt-6 max-w-4xl font-display text-[1.2rem] leading-snug text-white animate-fadeInUp sm:mt-8 sm:text-2xl md:text-3xl lg:text-4xl lg:leading-tight"
+              className="relative mt-6 max-w-4xl font-display text-[1.2rem] leading-snug text-white voices-quote-enter sm:mt-8 sm:text-2xl md:text-3xl lg:text-4xl lg:leading-tight"
             >
               {language === 'fr' ? current.content : current.contentEn}
             </blockquote>
 
             <div className="relative mt-7 flex flex-col gap-5 border-t border-white/10 pt-6 sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:pt-8">
-              <div className="flex items-center gap-4">
+              <div key={current.id} className="voices-quote-enter flex items-center gap-4 [animation-delay:90ms]">
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-500/30">
                   <UserIcon className="h-7 w-7" />
                 </div>

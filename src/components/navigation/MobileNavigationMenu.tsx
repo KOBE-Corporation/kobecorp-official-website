@@ -2,14 +2,17 @@ import { useState, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { ChevronDownIcon } from '@heroicons/react/24/outline'
 import type { NavItem } from '../../data/navigation'
-import { HEADER_SCROLL_OFFSET } from '../../constants/layout'
+import { scrollToSection, scrollToTop } from '../../utils/scrollToSection'
+
+const MENU_COLLAPSE_MS = 220
 
 interface MobileNavigationMenuProps {
   items: NavItem[]
   onClose: () => void
+  activeSectionId?: string | null
 }
 
-export function MobileNavigationMenu({ items, onClose }: MobileNavigationMenuProps) {
+export function MobileNavigationMenu({ items, onClose, activeSectionId = null }: MobileNavigationMenuProps) {
   const location = useLocation()
   const navigate = useNavigate()
   const [openItems, setOpenItems] = useState<string[]>([])
@@ -21,30 +24,23 @@ export function MobileNavigationMenu({ items, onClose }: MobileNavigationMenuPro
     )
   }
 
+  const goToPage = (path: string) => {
+    onClose()
+    if (location.pathname === path) {
+      window.setTimeout(() => scrollToTop(), MENU_COLLAPSE_MS)
+      return
+    }
+    navigate(path)
+  }
+
   const handleNavClick = (path: string, anchor?: string) => {
     // Fermer le menu immédiatement pour une meilleure UX
     onClose()
     
     if (anchor) {
-      // Si on est déjà sur la page, scroll vers la section
       if (location.pathname === path) {
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            const element = document.getElementById(anchor)
-            if (element) {
-              const headerOffset = HEADER_SCROLL_OFFSET
-              const elementPosition = element.getBoundingClientRect().top
-              const offsetPosition = elementPosition + window.pageYOffset - headerOffset
-
-              window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth',
-              })
-              // Mettre à jour l'URL avec le hash
-              window.history.replaceState(null, '', `${path}#${anchor}`)
-            }
-          })
-        })
+        // Attendre la fermeture du menu : sa hauteur décale le contenu sous un header sticky
+        window.setTimeout(() => scrollToSection(anchor), MENU_COLLAPSE_MS)
       } else {
         // Sinon, naviguer puis scroll après chargement
         navigate(`${path}#${anchor}`)
@@ -69,10 +65,7 @@ export function MobileNavigationMenu({ items, onClose }: MobileNavigationMenuPro
               <>
                 <div className="flex w-full items-center gap-1">
                   <button
-                    onClick={() => {
-                      navigate(item.path)
-                      onClose()
-                    }}
+                    onClick={() => goToPage(item.path)}
                     className={`relative flex flex-1 items-center rounded-lg px-4 py-2.5 text-left text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 ${
                       isActive
                         ? 'text-brand-500 font-semibold'
@@ -112,9 +105,11 @@ export function MobileNavigationMenu({ items, onClose }: MobileNavigationMenuPro
                 >
                   <div className="space-y-1">
                     {item.sections?.map((section, index) => {
-                      // Vérifier si cette section est actuellement visible (basé sur le hash de l'URL)
-                      const currentHash = window.location.hash.replace('#', '')
-                      const isSectionActive = location.pathname === item.path && currentHash === section.anchor
+                      const isSectionActive =
+                        isActive &&
+                        (activeSectionId
+                          ? activeSectionId === section.anchor
+                          : window.location.hash.replace('#', '') === section.anchor)
                       
                       return (
                         <button
@@ -140,10 +135,7 @@ export function MobileNavigationMenu({ items, onClose }: MobileNavigationMenuPro
               </>
             ) : (
               <button
-                onClick={() => {
-                  navigate(item.path)
-                  onClose()
-                }}
+                onClick={() => goToPage(item.path)}
                 className={`relative block w-full rounded-lg px-4 py-2.5 text-left text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-0 focus:border-0 ${
                   isActive
                     ? 'text-brand-500 font-semibold'

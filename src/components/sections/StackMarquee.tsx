@@ -64,17 +64,15 @@ function StackMarquee() {
         </h2>
       </div>
 
-      <div className="relative">
-        <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent md:w-28"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent md:w-28"
-          aria-hidden="true"
-        />
+      <ul className="sr-only">
+        {techStackItems.map((item) => (
+          <li key={item.label}>{item.label}</li>
+        ))}
+      </ul>
 
-        <div className="stack-marquee-track flex w-max gap-4 py-2" aria-hidden="true">
+      {/* Marges plutôt que gap : la boucle à -50 % doit tomber pile sur la deuxième copie */}
+      <div className="marquee-viewport relative">
+        <div className="stack-marquee-track flex w-max py-2 [&>*]:mr-4" aria-hidden="true">
           {loop.map((item, index) => (
             <StackChip
               key={`${item.label}-${index}`}
@@ -85,7 +83,7 @@ function StackMarquee() {
         </div>
 
         <div
-          className="stack-marquee-track stack-marquee-track--reverse mt-4 flex w-max gap-4 py-2"
+          className="stack-marquee-track stack-marquee-track--reverse mt-4 flex w-max py-2 [&>*]:mr-4"
           aria-hidden="true"
         >
           {reverse.map((item, index) => (

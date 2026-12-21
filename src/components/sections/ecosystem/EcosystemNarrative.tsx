@@ -8,7 +8,7 @@ import {
 import { useLanguage } from '../../../contexts/LanguageContext'
 import { Button } from '../../ui/Button'
 import { OptimizedImage } from '../../OptimizedImage'
-import { BRAND_MASCOT_PATH } from '../../../constants/brand'
+import { BRAND_MASCOT_ECOSYSTEM_PATH } from '../../../constants/brand'
 
 const PILLARS = [
   {
@@ -46,7 +46,6 @@ function EcosystemNarrative() {
         <OptimizedImage
           src="/assets/brand/missions/missions-section-bg.jpg"
           alt=""
-          skipDerivedFormats
           className="h-full w-full object-cover object-center"
         />
       </div>
@@ -112,12 +111,11 @@ function EcosystemNarrative() {
             />
             <OptimizedImage
               data-parallax="-5"
-              src={BRAND_MASCOT_PATH}
+              src={BRAND_MASCOT_ECOSYSTEM_PATH}
               alt=""
-              width={320}
-              height={320}
+              width={720}
+              height={720}
               priority="high"
-              skipDerivedFormats
               className="relative z-10 h-auto w-full object-contain"
               aria-hidden="true"
             />

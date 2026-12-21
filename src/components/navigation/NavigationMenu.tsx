@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { ChevronDownIcon } from '@heroicons/react/24/outline'
 import { useLanguage } from '../../contexts/LanguageContext'
 import type { NavItem } from '../../data/navigation'
-import { HEADER_SCROLL_OFFSET } from '../../constants/layout'
+import { scrollToSection, scrollToTop } from '../../utils/scrollToSection'
 
 interface NavigationMenuProps {
   items: NavItem[]
@@ -65,23 +65,8 @@ export function NavigationMenu({
     setOpenDropdown(null)
     
     if (anchor) {
-      // Si on est déjà sur la page, scroll vers la section
       if (location.pathname === path) {
-        setTimeout(() => {
-          const element = document.getElementById(anchor)
-          if (element) {
-            const headerOffset = HEADER_SCROLL_OFFSET
-              const elementPosition = element.getBoundingClientRect().top
-              const offsetPosition = elementPosition + window.pageYOffset - headerOffset
-
-            window.scrollTo({
-              top: offsetPosition,
-              behavior: 'smooth',
-            })
-            // Mettre à jour l'URL avec le hash
-            window.history.replaceState(null, '', `${path}#${anchor}`)
-          }
-        }, 100)
+        scrollToSection(anchor)
       } else {
         // Sinon, naviguer avec le hash - le useEffect gérera le scroll
         navigate(`${path}#${anchor}`)
@@ -96,6 +81,10 @@ export function NavigationMenu({
     e.preventDefault()
     e.stopPropagation()
     setOpenDropdown(null)
+    if (isCurrentPage(item)) {
+      scrollToTop()
+      return
+    }
     navigate(item.path)
   }
 
@@ -127,8 +116,11 @@ export function NavigationMenu({
     ? 'bg-brand-500/20 font-semibold text-accent-400'
     : 'bg-brand-50/80 font-semibold text-brand-600'
 
+  /** Les ids de section (`hero`…) se répètent d’une page à l’autre : ne comparer que sur la page courante. */
+  const isCurrentPage = (item: NavItem) => location.pathname.replace(/\/$/, '') === item.path.replace(/\/$/, '')
+
   const sectionMatchesItem = (item: NavItem) => {
-    if (!activeSectionId || !item.sections) return false
+    if (!activeSectionId || !item.sections || !isCurrentPage(item)) return false
     return item.sections.some((s) => s.anchor === activeSectionId)
   }
 
@@ -139,7 +131,7 @@ export function NavigationMenu({
         const isOpen = openDropdown === item.path
 
         if (hasSections) {
-          const isActive = location.pathname === item.path || sectionMatchesItem(item)
+          const isActive = isCurrentPage(item) || sectionMatchesItem(item)
           return (
             <div
               key={item.path}
@@ -192,10 +184,11 @@ export function NavigationMenu({
                   )}
                   <div className="relative py-2">
                     {item.sections?.map((section, index) => {
-                      const currentHash = window.location.hash.replace('#', '')
                       const isSectionActive =
-                        location.pathname === item.path &&
-                        (currentHash === section.anchor || activeSectionId === section.anchor)
+                        isCurrentPage(item) &&
+                        (activeSectionId
+                          ? activeSectionId === section.anchor
+                          : window.location.hash.replace('#', '') === section.anchor)
 
                       return (
                         <button
@@ -222,11 +215,11 @@ export function NavigationMenu({
           )
         }
 
-        const isActive = location.pathname === item.path
+        const isActive = isCurrentPage(item)
         return (
           <button
             key={item.path}
-            onClick={() => navigate(item.path)}
+            onClick={(e) => handleMainNavClick(e, item)}
             className={`relative ${isVertical ? 'w-full text-left rounded-lg px-3 py-2' : 'rounded-full px-2 py-1.5 whitespace-nowrap 2xl:px-3 2xl:py-2'} text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-0 focus:border-0 ${
               isActive ? activeText : idleText
             }`}

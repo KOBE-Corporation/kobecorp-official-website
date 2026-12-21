@@ -84,7 +84,6 @@ export function HeroMascot({ alt }: { alt: string }) {
         width={520}
         height={560}
         priority="high"
-        skipDerivedFormats
         className={`relative ${MASCOT_CLASS} ${playing ? '!opacity-0' : ''}`}
       />
       {enabled && state !== 'done' && (

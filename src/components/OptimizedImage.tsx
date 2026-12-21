@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import type { ImgHTMLAttributes, CSSProperties } from 'react'
-import { deriveLocalFormatSources } from '../utils/imageUrl'
+import { deriveLocalFormatSources, withUnsplashAutoFormat } from '../utils/imageUrl'
 
 interface OptimizedImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   src: string
@@ -13,14 +13,15 @@ interface OptimizedImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   avifSrc?: string
   /** Désactive la dérivation auto .webp/.avif (quand ces fichiers n’existent pas). */
   skipDerivedFormats?: boolean
+  /** high = au-dessus de la ligne de flottaison (eager + fetchpriority), sinon lazy. */
   priority?: 'high' | 'low' | 'auto'
   className?: string
 }
 
 /**
  * Image optimisée SEO / perf :
- * - <picture> avec AVIF → WebP → raster original
- * - Lazy / eager selon priority
+ * - <picture> avec AVIF → WebP → raster original (générés par scripts/optimize-images.mjs)
+ * - Lazy par défaut, eager + fetchpriority=high pour priority="high"
  * - width/height (+ aspect-ratio) pour limiter le CLS
  */
 export function OptimizedImage({
@@ -39,39 +40,30 @@ export function OptimizedImage({
   const [isLoaded, setIsLoaded] = useState(false)
   const [error, setError] = useState(false)
 
-  const derived = skipDerivedFormats ? {} : deriveLocalFormatSources(src)
+  const resolvedSrc = withUnsplashAutoFormat(src)
+  const derived = skipDerivedFormats ? {} : deriveLocalFormatSources(resolvedSrc)
   const avif = avifSrc ?? derived.avif
   const webp = webpSrc ?? derived.webp
   const usePicture = Boolean(avif || webp)
 
-  const fetchPriority = priority === 'high' ? 'high' : priority === 'low' ? 'low' : undefined
-  const loading = priority === 'high' ? 'eager' : priority === 'low' ? 'lazy' : undefined
-  const decoding = priority === 'high' ? 'sync' : 'async'
+  const isHigh = priority === 'high'
+  const fetchPriority = isHigh ? 'high' : priority === 'low' ? 'low' : undefined
 
   const sizingStyle: CSSProperties | undefined =
     width && height
       ? { aspectRatio: `${width} / ${height}`, ...style }
       : style
 
-  useEffect(() => {
-    if (priority === 'high' && src) {
-      const img = new Image()
-      img.onload = () => setIsLoaded(true)
-      img.onerror = () => setError(true)
-      img.src = src
-    }
-  }, [src, priority])
-
   const imgClassName = `${className} ${!isLoaded && !error ? 'opacity-0 bg-transparent' : 'opacity-100'} transition-opacity duration-300`
 
   const image = (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       width={width}
       height={height}
-      loading={loading}
-      decoding={decoding}
+      loading={isHigh ? 'eager' : 'lazy'}
+      decoding={isHigh ? 'sync' : 'async'}
       fetchPriority={fetchPriority}
       className={imgClassName}
       style={sizingStyle}

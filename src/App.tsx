@@ -8,6 +8,7 @@ import CookieConsent from './components/CookieConsent'
 import AnalyticsConsent from './components/AnalyticsConsent'
 import { PageLoader } from './components/PageLoader'
 import { BeeLoader } from './components/BeeLoader'
+import { BackToTop } from './components/navigation/BackToTop'
 import { LoaderPreviewFab } from './components/dev/LoaderPreviewFab'
 import { useNavigation } from './contexts/NavigationContext'
 import { useLanguage } from './contexts/LanguageContext'
@@ -183,6 +184,7 @@ function AppContent() {
         </Suspense>
       </main>
       <Footer />
+      <BackToTop />
       <CookieConsent />
       <AnalyticsConsent />
       {import.meta.env.DEV && <LoaderPreviewFab />}

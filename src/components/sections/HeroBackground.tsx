@@ -11,6 +11,8 @@ interface HeroBackgroundProps {
   fillViewport?: boolean
   /** Fond fourni par un parent (continuum Hero→Mission) */
   omitBackground?: boolean
+  /** Contenu ancré en bas de la section (ex. indicateur de défilement) */
+  footer?: ReactNode
 }
 
 export const HeroBackground = forwardRef<HTMLElement, HeroBackgroundProps>(
@@ -22,6 +24,7 @@ export const HeroBackground = forwardRef<HTMLElement, HeroBackgroundProps>(
       tone = 'light',
       fillViewport = false,
       omitBackground = false,
+      footer,
     },
     ref,
   ) {
@@ -56,7 +59,7 @@ export const HeroBackground = forwardRef<HTMLElement, HeroBackgroundProps>(
     }, [isViewportHero, omitBackground])
 
     const sizeClasses = isViewportHero
-      ? 'flex bg-transparent max-md:min-h-0 max-md:items-start md:min-h-svh md:items-center pt-[calc(6rem+env(safe-area-inset-top))] pb-10 md:pt-28 md:pb-14 lg:pt-28 lg:pb-16'
+      ? 'flex bg-transparent max-md:min-h-0 max-md:items-start md:min-h-svh md:items-center pt-[calc(6rem+env(safe-area-inset-top))] pb-10 md:pt-28 md:pb-20 lg:pt-28 lg:pb-20'
       : variant === 'compact'
         ? 'pt-4 pb-6 md:pt-6 md:pb-8 lg:pt-8 lg:pb-10 min-h-[380px] lg:min-h-[420px] mb-16 md:mb-20'
         : isDark
@@ -124,6 +127,7 @@ export const HeroBackground = forwardRef<HTMLElement, HeroBackgroundProps>(
         >
           {children}
         </div>
+        {footer}
       </section>
     )
   },

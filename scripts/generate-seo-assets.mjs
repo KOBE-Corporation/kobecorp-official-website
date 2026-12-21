@@ -4,7 +4,7 @@
  * - apple-touch-icon.png (180×180)
  * - favicon.ico (copie PNG pour les crawlers qui demandent .ico)
  */
-import { access } from 'node:fs/promises'
+import { access, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
@@ -96,6 +96,21 @@ async function ensureFaviconIco() {
   console.log('✓ favicon.ico (48×48)')
 }
 
+/** Symbole seul en 512px (affichages grands formats : section Impact). */
+async function generateSymbol512() {
+  if (!(await exists(faviconPngPath))) return
+  const outPath = path.join(publicDir, 'logo', 'icon-512.png')
+  if (await exists(outPath)) {
+    const [src, out] = await Promise.all([stat(faviconPngPath), stat(outPath)])
+    if (out.mtimeMs >= src.mtimeMs) return
+  }
+  await sharp(faviconPngPath)
+    .resize(512, 512, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png({ compressionLevel: 9 })
+    .toFile(outPath)
+  console.log('✓ logo/icon-512.png (512×512)')
+}
+
 async function main() {
   if (!(await exists(logoPath))) {
     throw new Error(`Logo introuvable: ${logoPath}`)
@@ -104,6 +119,7 @@ async function main() {
   await generateOgImage()
   await generateAppleTouchIcon()
   await ensureFaviconIco()
+  await generateSymbol512()
   console.log('Assets SEO Meta/Google générés.')
 }
 

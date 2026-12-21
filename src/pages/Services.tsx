@@ -478,7 +478,7 @@ function ServiceDetailSection({
                 alt={`${detail.title} - ${language === 'fr' ? 'Illustration' : 'Illustration'} ${imgIndex + 1}`}
                 width={800}
                 height={600}
-                priority={imgIndex === 0 ? "high" : "low"}
+                priority="low"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-115 group-hover:rotate-1"
               />
               

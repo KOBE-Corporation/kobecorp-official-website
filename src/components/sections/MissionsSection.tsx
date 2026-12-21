@@ -42,7 +42,6 @@ function MissionsSection() {
         <OptimizedImage
           src="/assets/brand/missions/missions-section-bg.jpg"
           alt=""
-          skipDerivedFormats
           className="h-full w-full object-cover object-center"
         />
       </div>
@@ -84,7 +83,10 @@ function MissionsSection() {
                       className="absolute left-[1.2rem] top-1/2 z-20 hidden h-2 w-2 -translate-y-1/2 rounded-full bg-accent-400 shadow-[0_0_8px_rgba(253,192,2,0.7)] sm:block"
                       aria-hidden="true"
                     />
-                    <div className="flex items-center gap-3 rounded-2xl border border-brand-100/90 bg-white p-4 shadow-[0_14px_36px_-24px_rgba(0,113,252,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-[0_20px_44px_-22px_rgba(0,113,252,0.4)] sm:gap-4 sm:pl-10 md:p-5 md:pl-12">
+                    <NavLink
+                      to={localizePath('/services', language)}
+                      className="flex items-center gap-3 rounded-2xl border border-brand-100/90 bg-white p-4 shadow-[0_14px_36px_-24px_rgba(0,113,252,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-[0_20px_44px_-22px_rgba(0,113,252,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 sm:gap-4 sm:pl-10 md:p-5 md:pl-12"
+                    >
                       <span className="relative flex h-12 w-12 shrink-0 items-center justify-center text-white">
                         <svg
                           className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_6px_14px_rgba(0,113,252,0.4)]"
@@ -109,9 +111,9 @@ function MissionsSection() {
                         </span>
                       </span>
                       <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-brand-200 bg-brand-50 text-brand-600 transition-colors group-hover:border-brand-400 group-hover:bg-brand-500 group-hover:text-white sm:flex">
-                        <ArrowRightIcon className="h-4 w-4" />
+                        <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                       </span>
-                    </div>
+                    </NavLink>
                   </li>
                 )
               })}
@@ -127,12 +129,12 @@ function MissionsSection() {
             >
               {/* Horizon Terre */}
               <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+                {/* Plus haute que le cadre : la parallaxe ne doit pas découvrir de bord vide */}
                 <OptimizedImage
                   data-parallax="-6"
                   src="/assets/brand/mission-africa-tech.jpg"
                   alt=""
-                  skipDerivedFormats
-                  className="h-full w-full object-cover object-center opacity-80"
+                  className="h-[112%] w-full object-cover object-center opacity-80"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#050914]/75 to-[#050914]/55" />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#050914]/70 via-[#050914]/35 to-transparent" />

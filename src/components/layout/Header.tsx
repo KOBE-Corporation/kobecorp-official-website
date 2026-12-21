@@ -17,6 +17,7 @@ import { BRAND_FAVICON_PATH } from '../../constants/brand'
 import { isImmersiveNightRoute, useHeroOverlap } from '../../hooks/useHeroOverlap'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { ScrollProgress } from '../ScrollProgress'
+import { useHideOnScroll } from '../../hooks/useHideOnScroll'
 
 const HOME_SECTION_IDS = [
   'hero',
@@ -65,6 +66,7 @@ const Header = memo(function Header() {
   /** Sur bande nuit immersive (Home / Écosystème) : nav transparente. Ensuite : barre blanche. */
   const onNightBand = isImmersive && overHero
   const heroGlass = onNightBand && !mobileMenuOpen
+  const hidden = useHideOnScroll({ enabled: !mobileMenuOpen })
 
   useEffect(() => {
     if (!onNightBand) setMobileMenuOpen(false)
@@ -80,16 +82,18 @@ const Header = memo(function Header() {
   }
 
   return (
+    <>
+    {!heroGlass && <ScrollProgress />}
     <header
-      className={`z-50 overflow-visible pt-[env(safe-area-inset-top)] transition-[transform,opacity,background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      data-hidden={hidden || undefined}
+      className={`z-50 overflow-visible pt-[env(safe-area-inset-top)] transition-[transform,opacity,background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:translate-y-0 ${
         isImmersive ? 'fixed inset-x-0 top-0' : 'sticky top-0'
-      } ${
+      } ${hidden ? '-translate-y-full shadow-none' : 'translate-y-0'} ${
         heroGlass
           ? 'border-b border-transparent bg-transparent shadow-none backdrop-blur-0'
           : 'border-b border-neutral-200/90 bg-white/[0.98] shadow-subtle backdrop-blur-md'
       }`}
     >
-      {!heroGlass && <ScrollProgress />}
       <div className="relative z-10 mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-4 xl:gap-3 xl:px-6 2xl:max-w-[90rem] 2xl:gap-4 2xl:px-8">
         <NavLink
           to={lp('/')}
@@ -103,7 +107,6 @@ const Header = memo(function Header() {
               width={48}
               height={48}
               priority="high"
-              skipDerivedFormats
               className="h-full w-full rounded-lg object-contain"
             />
           </div>
@@ -206,7 +209,11 @@ const Header = memo(function Header() {
         style={{ zIndex: 40 }}
       >
         <div className="mx-auto max-w-7xl px-4 py-4">
-          <MobileNavigationMenu items={navItems} onClose={() => setMobileMenuOpen(false)} />
+          <MobileNavigationMenu
+            items={navItems}
+            onClose={() => setMobileMenuOpen(false)}
+            activeSectionId={isHome || isEcosystem ? activeSection : null}
+          />
           <NavLink
             to={lp('/contact')}
             className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-brand-400 focus:outline-none"
@@ -219,6 +226,7 @@ const Header = memo(function Header() {
         </div>
       </div>
     </header>
+    </>
   )
 })
 

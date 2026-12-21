@@ -6,8 +6,6 @@ import { formatEcosystemStatValue, getProgrammeStats } from '../../../data/ecosy
 import { useEcosystemStats } from '../../../hooks/useEcosystemStats'
 import { Button } from '../../ui/Button'
 import { OptimizedImage } from '../../OptimizedImage'
-import { HexField } from '../HexField'
-
 /** Images d’origine de la page Programmes */
 const PROGRAMME_IMAGES: Record<string, string[]> = {
   freelances: [
@@ -54,22 +52,42 @@ const PROGRAMME_CTA: Record<
   },
 }
 
-function NightDecor({ idPrefix }: { idPrefix: string }) {
+/** Fond nuit sobre : un halo bleu côté visuels, une touche ambrée opposée, une trame de points estompée. */
+function NightDecor({ visualsRight }: { visualsRight: boolean }) {
   return (
-    <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-      <div className="pointer-events-none absolute inset-0 bg-[#050914]" />
-      <div className="process-bg-glow pointer-events-none absolute inset-0" />
-      <div className="process-bg-streaks pointer-events-none absolute inset-0" />
-      <div className="principles-bg-grid pointer-events-none absolute inset-0 opacity-70" />
-      <div className="process-bg-orbs pointer-events-none absolute inset-0">
-        <span className="process-orb process-orb--cyan" />
-        <span className="process-orb process-orb--amber" />
-        <span className="process-orb process-orb--blue" />
-      </div>
-      <div className="pointer-events-none absolute inset-0 opacity-40">
-        <HexField density="lite" idPrefix={idPrefix} />
-      </div>
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div className="absolute inset-0 bg-[#050914]" />
+      <div
+        className={`absolute top-1/2 h-[46rem] w-[46rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(0,113,252,0.2),transparent_62%)] ${
+          visualsRight ? '-right-56' : '-left-56'
+        }`}
+      />
+      <div
+        className={`absolute -bottom-48 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(253,192,2,0.07),transparent_62%)] ${
+          visualsRight ? '-left-32' : '-right-32'
+        }`}
+      />
+      <div className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_72%)]" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
     </div>
+  )
+}
+
+/** Pastille ronde des listes Avantages / Garanties */
+function ListMark({ tone, isNight }: { tone: 'brand' | 'accent'; isNight: boolean }) {
+  const styles =
+    tone === 'brand'
+      ? isNight
+        ? 'bg-brand-500/15 text-brand-300 ring-brand-400/30'
+        : 'bg-brand-50 text-brand-600 ring-brand-200'
+      : isNight
+        ? 'bg-accent-400/10 text-accent-300 ring-accent-400/30'
+        : 'bg-accent-400/15 text-[#A67C00] ring-accent-400/40'
+  return (
+    <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ring-1 ${styles}`}>
+      <CheckIcon className="h-3 w-3" strokeWidth={2.5} />
+    </span>
   )
 }
 
@@ -109,13 +127,12 @@ function EcosystemPrograms() {
               <div id="programs" className="absolute -top-24 h-px w-px" aria-hidden="true" />
             )}
             {isNight ? (
-              <NightDecor idPrefix={`eco-prog-${programme.id}-hex`} />
+              <NightDecor visualsRight={reverse} />
             ) : (
               <div className="pointer-events-none absolute inset-0" aria-hidden="true">
                 <OptimizedImage
                   src="/assets/brand/missions/missions-section-bg.jpg"
                   alt=""
-                  skipDerivedFormats
                   className="h-full w-full object-cover object-center"
                 />
               </div>
@@ -151,12 +168,18 @@ function EcosystemPrograms() {
 
               <div
                 data-home-panel
-                className={`grid items-stretch gap-0 overflow-hidden rounded-[1.75rem] lg:grid-cols-12 ${
+                className={`relative grid items-stretch gap-0 overflow-hidden rounded-[1.75rem] lg:grid-cols-12 ${
                   isNight
-                    ? 'border border-brand-400/30 bg-[#07111f]/70 shadow-[0_0_0_1px_rgba(31,195,251,0.08),0_28px_80px_-28px_rgba(0,113,252,0.55)] backdrop-blur-md'
+                    ? 'border border-white/[0.08] bg-[#0A1426] shadow-[0_40px_100px_-45px_rgba(0,113,252,0.6)]'
                     : 'border border-brand-100/90 bg-white shadow-[0_20px_50px_-28px_rgba(0,113,252,0.35)]'
                 }`}
               >
+                {isNight && (
+                  <span
+                    className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/70 to-transparent"
+                    aria-hidden="true"
+                  />
+                )}
                 <div
                   className={`relative flex flex-col gap-3 p-3 sm:p-4 lg:col-span-5 lg:gap-4 lg:p-5 ${
                     reverse ? 'lg:order-2' : ''
@@ -165,7 +188,7 @@ function EcosystemPrograms() {
                   {images.map((imageUrl, imgIndex) => (
                     <div
                       key={imageUrl}
-                      className={`relative overflow-hidden rounded-2xl ${
+                      className={`relative overflow-hidden rounded-2xl ${isNight ? 'ring-1 ring-white/10' : ''} ${
                         imgIndex === 0
                           ? 'min-h-[168px] flex-1 sm:min-h-[200px] lg:min-h-[260px]'
                           : 'min-h-[132px] flex-[0.85] sm:min-h-[160px] lg:min-h-[200px]'
@@ -177,28 +200,26 @@ function EcosystemPrograms() {
                         alt={`${title} — ${imgIndex + 1}`}
                         width={800}
                         height={600}
-                        priority={index === 0 && imgIndex === 0 ? 'high' : 'low'}
-                        className="absolute inset-0 h-full w-full object-cover"
+                        priority="low"
+                        className="absolute inset-x-0 -top-[6%] h-[112%] w-full object-cover"
                       />
                       <div
-                        className={`pointer-events-none absolute inset-0 bg-gradient-to-t via-transparent to-transparent ${
-                          isNight ? 'from-[#050914]/55' : 'from-ink/40'
+                        className={`pointer-events-none absolute inset-0 bg-gradient-to-t to-transparent ${
+                          isNight ? 'from-[#050914]/75 via-[#050914]/10' : 'from-ink/40 via-transparent'
                         }`}
                         aria-hidden="true"
                       />
                       {imgIndex === 0 && (
                         <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
                           <span
-                            className={`font-display text-4xl leading-none md:text-5xl ${
-                              isNight ? 'text-white/25' : 'text-white/70'
-                            }`}
+                            className="font-display text-4xl leading-none text-white/85 drop-shadow-[0_4px_16px_rgba(0,0,0,0.45)] md:text-5xl"
                           >
                             {String(index + 1).padStart(2, '0')}
                           </span>
                           <span
                             className={`flex h-11 w-11 items-center justify-center rounded-xl border backdrop-blur-sm ${
                               isNight
-                                ? 'border-brand-400/40 bg-[#050914]/55 text-brand-300'
+                                ? 'border-white/20 bg-white/10 text-white'
                                 : 'border-white/40 bg-white/90 text-brand-600'
                             }`}
                           >
@@ -232,7 +253,7 @@ function EcosystemPrograms() {
                     </h2>
                     <p
                       className={`mt-4 max-w-2xl text-base leading-relaxed md:text-lg ${
-                        isNight ? 'text-white/65' : 'text-neutral-600'
+                        isNight ? 'text-white/70' : 'text-neutral-600'
                       }`}
                     >
                       {language === 'fr' ? programme.description : programme.descriptionEn}
@@ -242,22 +263,29 @@ function EcosystemPrograms() {
                   {stats.length > 0 && (
                     <ul
                       data-stagger
-                      className={`mt-6 grid grid-cols-3 gap-2 border-y py-4 sm:mt-8 sm:gap-4 sm:py-5 ${
-                        isNight ? 'border-white/10' : 'border-neutral-200'
+                      className={`mt-6 grid grid-cols-3 gap-2 sm:mt-8 sm:gap-3 ${
+                        isNight ? '' : 'border-y border-neutral-200 py-4 sm:py-5'
                       }`}
                     >
                       {stats.map((stat) => (
-                        <li key={stat.id} className="min-w-0 text-center sm:text-left">
+                        <li
+                          key={stat.id}
+                          className={`min-w-0 text-center sm:text-left ${
+                            isNight
+                              ? 'rounded-2xl border border-white/[0.08] bg-white/[0.03] px-3 py-3 sm:px-4 sm:py-4'
+                              : ''
+                          }`}
+                        >
                           <p
                             className={`font-display text-xl sm:text-2xl md:text-3xl ${
-                              isNight ? 'text-brand-300' : 'text-brand-600'
+                              isNight ? 'text-white' : 'text-brand-600'
                             }`}
                           >
                             {formatEcosystemStatValue(stat, language)}
                           </p>
                           <p
                             className={`mt-1 break-words text-[0.58rem] font-semibold uppercase leading-tight tracking-[0.06em] sm:text-[0.7rem] sm:tracking-[0.18em] md:text-xs ${
-                              isNight ? 'text-white/45' : 'text-neutral-500'
+                              isNight ? 'text-brand-300/80' : 'text-neutral-500'
                             }`}
                           >
                             {stat.label[language]}
@@ -279,14 +307,10 @@ function EcosystemPrograms() {
                       <ul data-stagger className="mt-4 grid gap-2.5 sm:grid-cols-2">
                         {benefits.map((benefit) => (
                           <li key={benefit} className="flex items-start gap-2.5">
-                            <CheckIcon
-                              className={`mt-0.5 h-4 w-4 shrink-0 ${
-                                isNight ? 'text-brand-400' : 'text-brand-500'
-                              }`}
-                            />
+                            <ListMark tone="brand" isNight={isNight} />
                             <span
                               className={`text-sm leading-relaxed ${
-                                isNight ? 'text-white/75' : 'text-neutral-700'
+                                isNight ? 'text-white/80' : 'text-neutral-700'
                               }`}
                             >
                               {benefit}
@@ -309,10 +333,10 @@ function EcosystemPrograms() {
                       <ul data-stagger className="mt-4 grid gap-2.5 sm:grid-cols-2">
                         {guarantees.map((item) => (
                           <li key={item} className="flex items-start gap-2.5">
-                            <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-400" />
+                            <ListMark tone="accent" isNight={isNight} />
                             <span
                               className={`text-sm leading-relaxed ${
-                                isNight ? 'text-white/75' : 'text-neutral-700'
+                                isNight ? 'text-white/80' : 'text-neutral-700'
                               }`}
                             >
                               {item}

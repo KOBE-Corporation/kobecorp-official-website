@@ -162,7 +162,8 @@ function HexFrame({
 
 function ProcessSection() {
   const { language } = useLanguage()
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.08 })
+  // triggerOnce: false — l’autoplay ne tourne que lorsque la section est à l’écran
+  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.08, triggerOnce: false })
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
 
@@ -176,7 +177,7 @@ function ProcessSection() {
       setActive((prev) => (prev + 1) % processSteps.length)
     }, 5500)
     return () => window.clearInterval(id)
-  }, [paused, isVisible])
+  }, [paused, isVisible, active])
 
   return (
     <section
@@ -342,7 +343,6 @@ function ProcessSection() {
                 key={step.image}
                 src={step.image}
                 alt={language === 'fr' ? step.imageAlt : step.imageAltEn}
-                skipDerivedFormats
                 className="absolute inset-0 h-full w-full object-cover animate-fadeInUp"
               />
               <div
@@ -416,7 +416,6 @@ function ProcessSection() {
                 <OptimizedImage
                   src={item.image}
                   alt=""
-                  skipDerivedFormats
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
-import { HEADER_SCROLL_OFFSET } from '../constants/layout'
+import { scrollToSection } from '../utils/scrollToSection'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -15,17 +15,6 @@ function ScrollToTop() {
     const isPathChange = previousPathname.current !== pathname
     previousPathname.current = pathname
 
-    const scrollToElement = (element: HTMLElement, headerOffset: number) => {
-      const elementPosition = element.getBoundingClientRect().top
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset
-
-      window.scrollTo({
-        top: Math.max(0, offsetPosition),
-        left: 0,
-        behavior: 'auto',
-      })
-    }
-
     if (isPathChange && !hash) {
       scrollTimeoutRef.current = setTimeout(() => {
         requestAnimationFrame(() => {
@@ -36,21 +25,14 @@ function ScrollToTop() {
     }
 
     if (hash) {
-      const checkAndScroll = () => {
-        const element = document.querySelector(hash) as HTMLElement
-        if (element) {
-          scrollToElement(element, HEADER_SCROLL_OFFSET)
-          return true
-        }
-        return false
-      }
-
+      const id = decodeURIComponent(hash.slice(1))
       let attempts = 0
       const maxAttempts = 10
 
+      // Les pages sont chargées à la demande : la section peut arriver un peu plus tard
       const tryScroll = () => {
         attempts++
-        if (checkAndScroll() || attempts >= maxAttempts) {
+        if (scrollToSection(id, { smooth: false, updateHash: false }) || attempts >= maxAttempts) {
           return
         }
 

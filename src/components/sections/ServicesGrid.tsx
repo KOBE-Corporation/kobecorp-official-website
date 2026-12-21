@@ -107,9 +107,9 @@ function ServicesGrid({ showIntro = true }: ServicesGridProps) {
         data-home-panel
         className="relative mt-6 hidden w-full md:mt-8 lg:block"
       >
-        <div className="relative mx-auto w-full max-w-[1600px]">
+        {/* Parallaxe sur le cadre entier : image, textes et hotspots doivent rester alignés */}
+        <div data-parallax="-5" className="relative mx-auto w-full max-w-[1600px]">
           <OptimizedImage
-            data-parallax="-5"
             src={BRAND_SERVICES_HUB_PATH}
             alt={
               language === 'fr'
@@ -119,7 +119,6 @@ function ServicesGrid({ showIntro = true }: ServicesGridProps) {
             width={1600}
             height={900}
             priority="low"
-            skipDerivedFormats
             className="relative block h-auto w-full select-none"
           />
 
@@ -191,7 +190,7 @@ function ServicesGrid({ showIntro = true }: ServicesGridProps) {
             className="group absolute left-[43.5%] top-[38%] z-30 h-[24%] w-[13%] rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071FC]/70"
           >
             <span
-              className="absolute inset-0 rounded-2xl transition-all duration-300 group-hover:bg-[#0071FC]/08 group-hover:shadow-[0_0_0_6px_rgba(0,113,252,0.12)]"
+              className="absolute inset-0 rounded-2xl transition-all duration-300 group-hover:bg-[#0071FC]/[0.08] group-hover:shadow-[0_0_0_6px_rgba(0,113,252,0.12)]"
               aria-hidden="true"
             />
           </NavLink>
@@ -210,7 +209,6 @@ function ServicesGrid({ showIntro = true }: ServicesGridProps) {
           width={1600}
           height={900}
           priority="low"
-          skipDerivedFormats
           className="mx-auto h-auto w-full max-w-3xl select-none"
         />
 

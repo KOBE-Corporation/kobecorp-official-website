@@ -800,6 +800,80 @@ select:focus-visible {
   }
 }
 
+/* Indicateur de défilement du Hero */
+.hero-scroll-mouse {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  transition: border-color 0.3s ease;
+}
+
+.group:hover .hero-scroll-mouse {
+  border-color: rgba(253, 192, 2, 0.8);
+}
+
+.hero-scroll-dot {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 999px;
+  background: #fdc002;
+  animation: hero-scroll-dot 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes hero-scroll-dot {
+  0% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-dot {
+    animation: none;
+  }
+}
+
+@keyframes voices-quote-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.voices-quote-enter {
+  animation: voices-quote-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voices-quote-enter {
+    animation: none;
+  }
+}
+
 @keyframes voices-progress {
   from {
     width: 0%;
@@ -811,6 +885,16 @@ select:focus-visible {
 
 .stack-marquee-track {
   animation: stack-marquee 160s linear infinite;
+}
+
+/* Fondu des bords par masque : fonctionne sur n’importe quel fond (contrairement à un dégradé blanc) */
+.marquee-viewport {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.marquee-viewport:hover .stack-marquee-track {
+  animation-play-state: paused;
 }
 
 .stack-marquee-track--reverse {

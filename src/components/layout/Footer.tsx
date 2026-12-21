@@ -276,7 +276,6 @@ const Footer = memo(function Footer() {
                   width={80}
                   height={80}
                   priority="low"
-                  skipDerivedFormats
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -318,13 +317,13 @@ const Footer = memo(function Footer() {
                 width={176}
                 height={176}
                 priority="low"
-                skipDerivedFormats
                 className="relative h-auto w-[7.5rem] object-contain drop-shadow-[0_18px_36px_rgba(0,113,252,0.35)] sm:w-36 lg:w-44"
               />
             </div>
           </div>
 
-          <div className="flex flex-col items-start gap-6 lg:items-end lg:justify-between lg:justify-self-end">
+          {/* self-stretch : la colonne prend toute la hauteur de la rangée, les actions restent en bas */}
+          <div className="flex flex-col items-start gap-6 lg:items-end lg:justify-between lg:justify-self-end lg:self-stretch">
             <div data-footer-socials className="flex flex-wrap gap-2.5 sm:gap-3">
               {socials.map(({ href, label, title, Icon, color }) => (
                 <a
@@ -377,6 +376,7 @@ const Footer = memo(function Footer() {
                 <NavLink
                   key={item.path}
                   to={item.path}
+                  end
                   className={({ isActive }) =>
                     `text-sm transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 rounded ${
                       isActive ? 'font-semibold text-white' : 'text-white/55 hover:text-white'

@@ -14,17 +14,36 @@ import CTASection from '../components/sections/CTASection'
 import SEO from '../components/SEO'
 import { HomeScrollPolish } from '../components/motion/HomeScrollPolish'
 import { HexField } from '../components/sections/HexField'
+import { SectionRail } from '../components/navigation/SectionRail'
 import { useLanguage } from '../contexts/LanguageContext'
 import { getSEOData } from '../data/seoData'
 
+const RAIL_SECTIONS = [
+  ['hero', 'home'],
+  ['mission', 'mission'],
+  ['services', 'services'],
+  ['programs', 'programs'],
+  ['impact', 'impact'],
+  ['portfolio', 'portfolio'],
+  ['process', 'process'],
+  ['principles', 'principles'],
+  ['stack', 'stack'],
+  ['missions', 'missions'],
+  ['voices', 'voices'],
+  ['cta', 'contact'],
+  ['partners', 'partners'],
+] as const
+
 function Home() {
-  const { language } = useLanguage()
+  const { language, t } = useLanguage()
   const seo = getSEOData('/', language)
+  const railSections = RAIL_SECTIONS.map(([id, key]) => ({ id, label: t(`nav.sections.${key}`) }))
 
   return (
     <>
       <SEO title={seo.title} description={seo.description} keywords={seo.keywords} />
       <HomeScrollPolish />
+      <SectionRail sections={railSections} />
 
       {/* Bande nuit continue Hero + Mission — un seul fond, sans couture */}
       <div id="night-band" className="relative isolate bg-[#050914]">

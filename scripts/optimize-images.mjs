@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rename, rm, stat, utimes, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
@@ -14,6 +14,10 @@ const INPUT_DIRS = [
 const RASTER_EXT = new Set(['.png', '.jpg', '.jpeg'])
 const WRITE_RETRIES = 4
 const WRITE_RETRY_MS = 120
+/** Au-delà, les variantes sont réduites : aucun affichage du site ne dépasse cette largeur. */
+const MAX_WIDTH = 1920
+/** `--force` : réencode tout, même si les variantes sont plus récentes que la source. */
+const FORCE = process.argv.includes('--force')
 
 /**
  * Génère des variantes .webp et .avif à côté de chaque raster source.
@@ -59,7 +63,12 @@ function isTransientFsError(error) {
 async function writeIfChanged(outPath, buffer) {
   try {
     const existing = await readFile(outPath)
-    if (Buffer.compare(existing, buffer) === 0) return false
+    if (Buffer.compare(existing, buffer) === 0) {
+      // Rafraîchit la date pour que le prochain lancement saute ce fichier
+      const now = new Date()
+      await utimes(outPath, now, now).catch(() => {})
+      return false
+    }
   } catch {
     // fichier absent ou illisible → écrire
   }
@@ -95,39 +104,56 @@ function formatKb(bytes) {
   return `${(bytes / 1024).toFixed(1)} KB`
 }
 
+async function statOrNull(filePath) {
+  try {
+    return await stat(filePath)
+  } catch {
+    return null
+  }
+}
+
 async function optimizeOne(filePath) {
   const ext = path.extname(filePath).toLowerCase()
   const base = filePath.slice(0, -ext.length)
   const webpPath = `${base}.webp`
   const avifPath = `${base}.avif`
 
-  const input = sharp(filePath, { failOn: 'none' })
-  const meta = await input.metadata()
   const srcStat = await stat(filePath)
+  const [webpStat, avifStat] = await Promise.all([statOrNull(webpPath), statOrNull(avifPath)])
 
+  if (!FORCE && webpStat && avifStat && webpStat.mtimeMs >= srcStat.mtimeMs && avifStat.mtimeMs >= srcStat.mtimeMs) {
+    return { src: srcStat.size, webp: webpStat.size, avif: avifStat.size, skipped: true }
+  }
+
+  const meta = await sharp(filePath, { failOn: 'none' }).metadata()
   // PNG avec alpha : préserver la transparence
   const hasAlpha = Boolean(meta.hasAlpha)
+  const pipeline = () => {
+    const img = sharp(filePath, { failOn: 'none' })
+    return meta.width && meta.width > MAX_WIDTH ? img.resize({ width: MAX_WIDTH }) : img
+  }
 
-  const webpBuf = await sharp(filePath, { failOn: 'none' })
-    .webp({ quality: 82, alphaQuality: 90, effort: 4 })
+  const webpBuf = await pipeline()
+    .webp({ quality: 80, alphaQuality: 90, effort: 5, smartSubsample: true })
     .toBuffer()
 
-  const avifBuf = await sharp(filePath, { failOn: 'none' })
-    .avif({ quality: hasAlpha ? 60 : 55, effort: 4 })
+  const avifBuf = await pipeline()
+    .avif({ quality: hasAlpha ? 60 : 52, effort: 5 })
     .toBuffer()
 
-  const wroteWebp = await writeIfChanged(webpPath, webpBuf)
-  const wroteAvif = await writeIfChanged(avifPath, avifBuf)
+  await writeIfChanged(webpPath, webpBuf)
+  await writeIfChanged(avifPath, avifBuf)
 
   const rel = path.relative(rootDir, filePath)
   console.log(
-    `  ${rel} (${formatKb(srcStat.size)}) → webp ${formatKb(webpBuf.length)}${wroteWebp ? '' : ' (inchangé)'}, avif ${formatKb(avifBuf.length)}${wroteAvif ? '' : ' (inchangé)'}`,
+    `  ${rel} (${formatKb(srcStat.size)}) → webp ${formatKb(webpBuf.length)}, avif ${formatKb(avifBuf.length)}`,
   )
 
   return {
     src: srcStat.size,
     webp: webpBuf.length,
     avif: avifBuf.length,
+    skipped: false,
   }
 }
 
@@ -144,6 +170,7 @@ async function main() {
   let totalWebp = 0
   let totalAvif = 0
   let failed = 0
+  let skipped = 0
 
   for (const file of files) {
     try {
@@ -151,6 +178,7 @@ async function main() {
       totalSrc += sizes.src
       totalWebp += sizes.webp
       totalAvif += sizes.avif
+      if (sizes.skipped) skipped += 1
     } catch (error) {
       failed += 1
       const rel = path.relative(rootDir, file)
@@ -159,7 +187,7 @@ async function main() {
   }
 
   console.log(
-    `Terminé: ${files.length - failed}/${files.length} image(s). Originaux ${formatKb(totalSrc)} → WebP ${formatKb(totalWebp)} / AVIF ${formatKb(totalAvif)}`,
+    `Terminé: ${files.length - failed}/${files.length} image(s), ${skipped} déjà à jour. Originaux ${formatKb(totalSrc)} → WebP ${formatKb(totalWebp)} / AVIF ${formatKb(totalAvif)}`,
   )
 
   // Ne bloque plus npm run dev si un fichier Windows est momentanément verrouillé

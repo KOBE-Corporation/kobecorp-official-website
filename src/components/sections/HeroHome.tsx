@@ -7,6 +7,7 @@ import { HeroBackground } from './HeroBackground'
 import { HeroMascot } from './HeroMascot'
 import { ensureGsapPlugins, gsap, shouldSimplifyMotion } from '../../lib/animation'
 import { onBootSplashDone } from '../../utils/bootSplash'
+import { scrollToSection } from '../../utils/scrollToSection'
 
 /** L'intro immersive (header + fond + hero) ne se joue qu'au premier affichage de la session. */
 let immersiveIntroPlayed = false
@@ -38,6 +39,7 @@ function HeroHome() {
     const immersive = !immersiveIntroPlayed
     const headerParts = immersive ? Array.from(document.querySelectorAll('header > *')) : []
     const hexField = immersive ? document.querySelector<HTMLElement>('#night-band .hero-hex-field') : null
+    const scrollCue = document.querySelector<HTMLElement>('#hero .hero-anim-cue')
 
     const animated = [
       ...root.querySelectorAll(
@@ -45,6 +47,7 @@ function HeroHome() {
       ),
       ...headerParts,
       hexField,
+      scrollCue,
     ].filter(Boolean) as Element[]
 
     const reveal = () => {
@@ -115,6 +118,9 @@ function HeroHome() {
           { opacity: 1, y: 0, scale: 1, duration: 0.7, stagger: 0.12, ease: 'back.out(2)' },
           1,
         )
+      if (scrollCue) {
+        tl.fromTo(scrollCue, { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.8 }, 1.35)
+      }
 
       if (!immersive) tl.timeScale(1.6)
     }, root)
@@ -135,7 +141,27 @@ function HeroHome() {
   }, [language, t])
 
   return (
-    <HeroBackground variant="default" tone="dark" fillViewport omitBackground>
+    <HeroBackground
+      variant="default"
+      tone="dark"
+      fillViewport
+      omitBackground
+      footer={
+        <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 hidden justify-center md:flex lg:bottom-4">
+          <button
+            type="button"
+            onClick={() => scrollToSection('mission')}
+            className="hero-anim-cue group pointer-events-auto flex flex-col items-center gap-2 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/55 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/60"
+            aria-label={language === 'fr' ? 'Faire défiler vers la section suivante' : 'Scroll to the next section'}
+          >
+            <span className="hero-scroll-mouse" aria-hidden="true">
+              <span className="hero-scroll-dot" />
+            </span>
+            {language === 'fr' ? 'Défiler' : 'Scroll'}
+          </button>
+        </div>
+      }
+    >
       <div
         ref={rootRef}
         className="grid w-full items-center gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8 xl:gap-12"

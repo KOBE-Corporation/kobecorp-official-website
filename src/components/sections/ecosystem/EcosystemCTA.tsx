@@ -2,8 +2,6 @@ import { ArrowRightIcon } from '@heroicons/react/24/outline'
 import { useLanguage } from '../../../contexts/LanguageContext'
 import { useScrollAnimation } from '../../../hooks/useScrollAnimation'
 import { Button } from '../../ui/Button'
-import { HexField } from '../HexField'
-
 const TRAJECTORY = [
   { n: '01', fr: 'Premier message', en: 'First message' },
   { n: '02', fr: 'Parcours choisi', en: 'Chosen path' },
@@ -65,68 +63,63 @@ function EcosystemCTA() {
               className="pointer-events-none absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(0,113,252,0.28),transparent_68%)] blur-2xl"
               aria-hidden="true"
             />
-            <article className="relative overflow-hidden rounded-3xl border border-brand-400/30 bg-gradient-to-br from-brand-600 via-[#022D8F] to-[#050914] p-5 shadow-[0_28px_60px_-28px_rgba(0,40,140,0.7)] sm:p-7 md:p-9">
-              <div className="pointer-events-none absolute inset-0 opacity-40" aria-hidden="true">
-                <HexField density="lite" idPrefix="eco-cta-hex" />
-              </div>
+            <article className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0A1426] p-6 shadow-[0_40px_90px_-40px_rgba(0,60,180,0.7)] sm:p-8 md:p-10">
               <div
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_0%_0%,rgba(253,192,2,0.16),transparent_42%),radial-gradient(ellipse_at_100%_100%,rgba(31,195,251,0.18),transparent_46%)]"
+                className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(0,113,252,0.35),transparent_65%)]"
                 aria-hidden="true"
               />
               <div
-                className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-accent-400/80 to-transparent"
-                aria-hidden="true"
-              />
-              <div
-                className="pointer-events-none absolute inset-[10px] rounded-[1.35rem] border border-white/10"
+                className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/70 to-transparent"
                 aria-hidden="true"
               />
 
               <div className="relative">
-                <div className="flex items-start justify-between gap-4">
-                  <p className="inline-flex items-center gap-3 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-accent-400">
-                    <span className="h-px w-7 bg-accent-400" aria-hidden="true" />
-                    {language === 'fr' ? 'Trajectoire' : 'Trajectory'}
-                  </p>
-                  <p className="font-display text-5xl leading-none text-white/18 md:text-6xl">04</p>
-                </div>
+                <p className="inline-flex items-center gap-3 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-accent-400">
+                  <span className="h-px w-7 bg-accent-400" aria-hidden="true" />
+                  {language === 'fr' ? 'Trajectoire' : 'Trajectory'}
+                </p>
 
-                <p className="mt-5 text-balance font-display text-[1.35rem] text-white sm:text-2xl md:text-[1.85rem] md:leading-snug">
+                <p className="mt-5 text-balance font-display text-[1.4rem] leading-snug text-white sm:text-2xl md:text-[1.85rem]">
                   {language === 'fr' ? 'Un écosystème, une trajectoire.' : 'One ecosystem, one trajectory.'}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-white/70 md:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-white/60 md:text-base">
                   {language === 'fr'
                     ? 'Du premier message à la contribution en prod — et au réseau qui suit.'
                     : 'From the first message to a contribution in prod — and the network that follows.'}
                 </p>
 
-                <ol data-stagger className="relative mt-7 space-y-2.5">
+                <ol data-stagger className="relative mt-8">
                   <span
-                    className="pointer-events-none absolute bottom-3 left-[1.15rem] top-3 w-px bg-gradient-to-b from-accent-400/70 via-brand-300/40 to-transparent"
+                    className="pointer-events-none absolute bottom-5 left-[0.9375rem] top-5 w-px bg-gradient-to-b from-brand-400/60 via-brand-400/30 to-accent-400/70"
                     aria-hidden="true"
                   />
-                  {TRAJECTORY.map((step) => (
-                    <li
-                      key={step.n}
-                      className="relative flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-3 py-2.5 backdrop-blur-sm"
-                    >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent-400/50 bg-[#050914]/70 text-[0.65rem] font-semibold tracking-[0.12em] text-accent-400">
-                        {step.n}
-                      </span>
-                      <span className="text-sm font-medium text-white/90">
-                        {language === 'fr' ? step.fr : step.en}
-                      </span>
-                    </li>
-                  ))}
+                  {TRAJECTORY.map((step, index) => {
+                    const isLast = index === TRAJECTORY.length - 1
+                    return (
+                      <li key={step.n} className="relative flex items-center gap-4 py-2.5">
+                        <span
+                          className={`relative z-10 flex h-[1.875rem] w-[1.875rem] shrink-0 items-center justify-center rounded-full text-[0.62rem] font-semibold tracking-[0.08em] ${
+                            isLast
+                              ? 'bg-accent-400 text-ink shadow-[0_0_0_4px_rgba(253,192,2,0.15),0_0_20px_rgba(253,192,2,0.45)]'
+                              : 'bg-[#0A1426] text-brand-300 ring-1 ring-brand-400/50'
+                          }`}
+                        >
+                          {step.n}
+                        </span>
+                        <span className={`text-sm font-medium md:text-[0.95rem] ${isLast ? 'text-white' : 'text-white/75'}`}>
+                          {language === 'fr' ? step.fr : step.en}
+                        </span>
+                      </li>
+                    )
+                  })}
                 </ol>
 
-                <div
-                  className="mt-7 h-px w-full bg-gradient-to-r from-accent-400/85 via-brand-300/45 to-transparent"
-                  aria-hidden="true"
-                />
-                <p className="mt-5 text-xs font-semibold uppercase tracking-[0.28em] text-accent-400">
-                  Build Your Own Legacy
-                </p>
+                <div className="mt-8 flex items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
+                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-white/45">
+                    Build Your Own Legacy
+                  </p>
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent-400 shadow-[0_0_10px_rgba(253,192,2,0.8)]" aria-hidden="true" />
+                </div>
               </div>
             </article>
           </div>

@@ -5,6 +5,7 @@ import {
   ScrollTrigger,
   shouldSimplifyMotion,
 } from '../../lib/animation'
+import { onBootSplashDone } from '../../utils/bootSplash'
 
 type PageScrollPolishProps = {
   /** Sections déjà orchestrées localement */
@@ -28,6 +29,10 @@ export function PageScrollPolish({
 
     ensureGsapPlugins()
 
+    // États de départ posés tout de suite (sous le splash) ; les déclencheurs n'existent qu'après sa sortie,
+    // sinon les animations du premier écran se jouent cachées derrière lui.
+    const plays: Array<() => void> = []
+
     const ctx = gsap.context(() => {
       const sections = gsap.utils
         .toArray<HTMLElement>('main section[id]')
@@ -37,15 +42,15 @@ export function PageScrollPolish({
         const headers = section.querySelectorAll<HTMLElement>('[data-home-header]')
         headers.forEach((header) => {
           const parts = header.querySelectorAll<HTMLElement>(
-            ':scope > *, :scope p, :scope h2, :scope h3, :scope a',
+            ':scope > *, :scope p, :scope h1, :scope h2, :scope h3, :scope a',
           )
           const targets = gsap.utils
             .toArray<HTMLElement>(parts)
-            .filter((el, i, arr) => arr.indexOf(el) === i && !el.querySelector('h2, h3, p'))
+            .filter((el, i, arr) => arr.indexOf(el) === i && !el.querySelector('h1, h2, h3, p'))
           const animTargets = targets.length ? targets : [header]
 
           gsap.set(animTargets, { opacity: 0, y: 28 })
-          gsap.to(animTargets, {
+          plays.push(() => gsap.to(animTargets, {
             opacity: 1,
             y: 0,
             duration: 0.72,
@@ -56,7 +61,7 @@ export function PageScrollPolish({
               start: 'top 84%',
               once: true,
             },
-          })
+          }))
         })
 
         const groups = section.querySelectorAll<HTMLElement>('[data-stagger]')
@@ -66,7 +71,7 @@ export function PageScrollPolish({
           )
           if (!children.length) return
           gsap.set(children, { opacity: 0, y: 28 })
-          gsap.to(children, {
+          plays.push(() => gsap.to(children, {
             opacity: 1,
             y: 0,
             duration: 0.58,
@@ -77,27 +82,24 @@ export function PageScrollPolish({
               start: 'top 88%',
               once: true,
             },
-          })
+          }))
         })
 
         const panels = section.querySelectorAll<HTMLElement>('[data-home-panel]')
         panels.forEach((panel) => {
-          gsap.fromTo(
-            panel,
-            { opacity: 0, y: 42, scale: 0.98 },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.85,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: panel,
-                start: 'top 90%',
-                once: true,
-              },
+          gsap.set(panel, { opacity: 0, y: 42, scale: 0.98 })
+          plays.push(() => gsap.to(panel, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.85,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: panel,
+              start: 'top 90%',
+              once: true,
             },
-          )
+          }))
         })
 
         const layers = section.querySelectorAll<HTMLElement>('[data-parallax]')
@@ -138,12 +140,33 @@ export function PageScrollPolish({
           },
         )
       })
-
-      requestAnimationFrame(() => ScrollTrigger.refresh())
-      window.setTimeout(() => ScrollTrigger.refresh(), 700)
     })
 
-    return () => ctx.revert()
+    const unsubscribeSplash = onBootSplashDone(() => {
+      ctx.add(() => plays.forEach((play) => play()))
+      requestAnimationFrame(() => ScrollTrigger.refresh())
+    })
+
+    // Images, polices et contenus chargés à la demande changent la hauteur de la page :
+    // recalculer les positions des déclencheurs pour qu’ils restent justes à l’aller comme au retour.
+    let refreshTimer = 0
+    const scheduleRefresh = () => {
+      window.clearTimeout(refreshTimer)
+      refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 180)
+    }
+    const main = document.querySelector('main')
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleRefresh) : null
+    if (main) resizeObserver?.observe(main)
+    window.addEventListener('load', scheduleRefresh)
+    document.fonts?.ready.then(scheduleRefresh).catch(() => {})
+
+    return () => {
+      unsubscribeSplash()
+      window.clearTimeout(refreshTimer)
+      resizeObserver?.disconnect()
+      window.removeEventListener('load', scheduleRefresh)
+      ctx.revert()
+    }
   }, [skipIds.join('|'), bandSelectors.join('|')])
 
   return null

@@ -35,7 +35,8 @@ function PartnerChip({ partner }: { partner: Partner }) {
 function PartnersSection() {
   const { t } = useLanguage()
   const { elementRef } = useScrollAnimation({ threshold: 0.1 })
-  const loop = [...partners, ...partners, ...partners]
+  // Nombre pair de copies : l’animation à -50 % doit retomber exactement sur une copie identique
+  const loop = [...partners, ...partners, ...partners, ...partners]
 
   return (
     <section
@@ -55,17 +56,14 @@ function PartnersSection() {
         </h2>
       </div>
 
-      <div className="relative">
-        <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent md:w-28"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent md:w-28"
-          aria-hidden="true"
-        />
+      <ul className="sr-only">
+        {partners.map((partner) => (
+          <li key={partner.id}>{partner.name}</li>
+        ))}
+      </ul>
 
-        <div className="stack-marquee-track flex w-max max-w-none gap-4 py-2" aria-hidden="true">
+      <div className="marquee-viewport relative">
+        <div className="stack-marquee-track flex w-max max-w-none py-2 [&>*]:mr-4" aria-hidden="true">
           {loop.map((item, index) => (
             <PartnerChip key={`${item.id}-${index}`} partner={item} />
           ))}

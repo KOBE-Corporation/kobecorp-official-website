@@ -17,13 +17,17 @@ const PILLARS = [
   { key: 'support' as const, Icon: RocketLaunchIcon },
 ]
 
-function MissionWords({ text, className = '' }: { text: string; className?: string }) {
+/**
+ * `wordClassName` est posé sur chaque mot : un `bg-clip-text` sur le parent ne se peint pas
+ * dans des enfants transformés (les mots animés resteraient transparents).
+ */
+function MissionWords({ text, wordClassName = '' }: { text: string; wordClassName?: string }) {
   const words = text.trim().split(/\s+/)
   return (
-    <span className={`inline ${className}`}>
+    <span className="inline">
       {words.map((word, i) => (
         <span key={`${word}-${i}`} className="mission-word-wrap inline-block overflow-hidden align-bottom">
-          <span className="mission-word inline-block">
+          <span className={`mission-word inline-block ${wordClassName}`}>
             {word}
             {i < words.length - 1 ? '\u00A0' : ''}
           </span>
@@ -196,7 +200,7 @@ function MissionShowcase() {
               <MissionWords text={t('home.mission.headline')} />{' '}
               <MissionWords
                 text={t('home.mission.headlineAccent')}
-                className="bg-gradient-to-r from-accent-400 to-[#FDCF02] bg-clip-text text-transparent"
+                wordClassName="bg-gradient-to-r from-accent-400 to-[#FDCF02] bg-clip-text text-transparent"
               />
             </h2>
 
@@ -251,8 +255,6 @@ function MissionShowcase() {
                   }
                   width={1024}
                   height={828}
-                  priority="high"
-                  skipDerivedFormats
                   className="relative z-10 mx-auto h-auto w-full rounded-[1.75rem] object-cover object-center shadow-[0_28px_80px_-24px_rgba(0,113,252,0.55)] ring-1 ring-white/10 lg:min-h-[28rem] xl:min-h-[32rem]"
                 />
               </div>

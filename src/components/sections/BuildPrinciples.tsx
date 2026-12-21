@@ -20,7 +20,8 @@ const AUTO_MS = 5500
 
 function BuildPrinciples() {
   const { language, t } = useLanguage()
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.1 })
+  // triggerOnce: false — l’autoplay ne tourne que lorsque la section est à l’écran
+  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.1, triggerOnce: false })
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
 
@@ -30,7 +31,7 @@ function BuildPrinciples() {
       setActive((prev) => (prev + 1) % PRINCIPLE_KEYS.length)
     }, AUTO_MS)
     return () => window.clearInterval(id)
-  }, [paused, isVisible])
+  }, [paused, isVisible, active])
 
   const current = PRINCIPLE_KEYS[active]
   const CurrentIcon = current.icon
@@ -222,7 +223,7 @@ function BuildPrinciples() {
                     onClick={() => setActive(index)}
                     className="flex h-11 w-11 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/50"
                     aria-label={t(`home.principles.items.${item.key}.title`)}
-                    aria-current={active === index}
+                    aria-current={active === index ? 'step' : undefined}
                   >
                     <span
                       className={`block rounded-full transition-all duration-300 ${
