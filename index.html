@@ -91,8 +91,10 @@
         .bee-loader__pollen,.bee-loader__ring-runner--accent{display:none}
         .bee-loader__cells span{opacity:.6}
       }
-      .boot-splash{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,#fff 0%,#f4f8fc 70%);transition:opacity .4s ease,visibility 0s linear .4s}
-      .boot-splash.is-leaving{opacity:0;visibility:hidden}
+      .boot-splash{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,#fff 0%,#f4f8fc 70%);transition:opacity .7s cubic-bezier(.22,1,.36,1),visibility 0s linear .7s}
+      .boot-splash .bee-loader{transition:transform .7s cubic-bezier(.65,0,.35,1),opacity .45s ease}
+      .boot-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+      .boot-splash.is-leaving .bee-loader{transform:scale(1.35);opacity:0}
     </style>
     <noscript><style>#boot-splash{display:none}</style></noscript>
   </head>
@@ -130,8 +132,10 @@
       }
       setTimeout(function () {
         var splash = document.getElementById('boot-splash')
-        if (splash) splash.remove()
-      }, 10000)
+        if (!splash) return
+        splash.remove()
+        window.dispatchEvent(new Event('boot-splash-timeout'))
+      }, 15000)
     </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

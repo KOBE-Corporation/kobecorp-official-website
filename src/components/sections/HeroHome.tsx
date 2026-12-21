@@ -4,9 +4,12 @@ import { motion, useReducedMotion } from 'motion/react'
 import { useLanguage } from '../../contexts/LanguageContext'
 import { Button } from '../ui/Button'
 import { HeroBackground } from './HeroBackground'
-import { OptimizedImage } from '../OptimizedImage'
-import { BRAND_MASCOT_PATH } from '../../constants/brand'
+import { HeroMascot } from './HeroMascot'
 import { ensureGsapPlugins, gsap, shouldSimplifyMotion } from '../../lib/animation'
+import { onBootSplashDone } from '../../utils/bootSplash'
+
+/** L'intro immersive (header + fond + hero) ne se joue qu'au premier affichage de la session. */
+let immersiveIntroPlayed = false
 
 function SloganWords({ text, className = '' }: { text: string; className?: string }) {
   const words = text.trim().split(/\s+/)
@@ -32,46 +35,99 @@ function HeroHome() {
     const root = rootRef.current
     if (!root) return
 
+    const immersive = !immersiveIntroPlayed
+    const headerParts = immersive ? Array.from(document.querySelectorAll('header > *')) : []
+    const hexField = immersive ? document.querySelector<HTMLElement>('#night-band .hero-hex-field') : null
+
+    const animated = [
+      ...root.querySelectorAll(
+        '.hero-slogan-word, .hero-anim-eyebrow, .hero-anim-eyebrow-line, .hero-anim-mascot, .hero-anim-glow, .hero-anim-sub, .hero-anim-cta > *',
+      ),
+      ...headerParts,
+      hexField,
+    ].filter(Boolean) as Element[]
+
     const reveal = () => {
-      gsap.set(
-        root.querySelectorAll(
-          '.hero-slogan-word, .hero-anim-eyebrow, .hero-anim-badge, .hero-anim-mascot, .hero-anim-sub, .hero-anim-cta',
-        ),
-        {
-          opacity: 1,
-          clearProps: 'transform,filter',
-        },
-      )
+      gsap.set(animated, { clearProps: 'opacity,transform,filter' })
     }
 
     if (shouldSimplifyMotion()) {
+      immersiveIntroPlayed = true
       reveal()
       return
     }
 
     ensureGsapPlugins()
+    let tl: gsap.core.Timeline | null = null
     const ctx = gsap.context(() => {
-      const eyebrow = root.querySelector('.hero-anim-eyebrow')
-      const title = root.querySelector('.hero-title')
-      const sub = root.querySelector('.hero-anim-sub')
-      const cta = root.querySelector('.hero-anim-cta')
-      const mascot = root.querySelector('.hero-anim-mascot')
+      const q = (selector: string) => root.querySelector(selector)
+      const words = root.querySelectorAll('.hero-slogan-word')
+      const ctas = root.querySelectorAll('.hero-anim-cta > *')
 
-      const tl = gsap.timeline({
-        defaults: { ease: 'power3.out' },
-        onComplete: reveal,
-      })
+      // Les états de départ sont appliqués tout de suite (sous le splash), la lecture attend sa sortie
+      tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' }, onComplete: reveal })
 
-      if (eyebrow) tl.fromTo(eyebrow, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 0)
-      if (title) tl.fromTo(title, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55 }, 0.08)
-      if (sub) tl.fromTo(sub, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, 0.22)
-      if (cta) tl.fromTo(cta, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 0.32)
-      if (mascot) tl.fromTo(mascot, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.65 }, 0.15)
-      gsap.set(root.querySelectorAll('.hero-slogan-word'), { opacity: 1 })
+      if (hexField) {
+        tl.fromTo(hexField, { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.6, ease: 'power2.out' }, 0)
+      }
+      if (headerParts.length > 0) {
+        tl.fromTo(headerParts, { opacity: 0, y: -28 }, { opacity: 1, y: 0, duration: 0.8 }, 0.05)
+      }
+      tl.fromTo(
+        q('.hero-anim-eyebrow-line'),
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.7, ease: 'expo.out' },
+        0.15,
+      )
+        .fromTo(
+          q('.hero-anim-eyebrow'),
+          { opacity: 0, y: 14, filter: 'blur(6px)' },
+          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.6 },
+          0.15,
+        )
+        .fromTo(
+          words,
+          { opacity: 0, y: 40, rotateX: -55, filter: 'blur(10px)', transformPerspective: 600 },
+          { opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)', duration: 0.85, stagger: 0.07 },
+          0.3,
+        )
+        .fromTo(
+          q('.hero-anim-mascot'),
+          { opacity: 0, y: 90, scale: 0.82, rotate: -8 },
+          { opacity: 1, y: 0, scale: 1, rotate: 0, duration: 1.25, ease: 'back.out(1.5)' },
+          0.35,
+        )
+        .fromTo(
+          q('.hero-anim-glow'),
+          { opacity: 0, scale: 0.55 },
+          { opacity: 1, scale: 1, duration: 1.6, ease: 'power2.out' },
+          0.45,
+        )
+        .fromTo(
+          q('.hero-anim-sub'),
+          { opacity: 0, y: 22, filter: 'blur(6px)' },
+          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.75 },
+          0.8,
+        )
+        .fromTo(
+          ctas,
+          { opacity: 0, y: 22, scale: 0.92 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.7, stagger: 0.12, ease: 'back.out(2)' },
+          1,
+        )
+
+      if (!immersive) tl.timeScale(1.6)
     }, root)
 
-    const safety = window.setTimeout(reveal, 1800)
+    const play = () => {
+      immersiveIntroPlayed = true
+      tl?.play()
+    }
+    const unsubscribe = onBootSplashDone(play)
+    const safety = window.setTimeout(play, 16000)
+
     return () => {
+      unsubscribe()
       window.clearTimeout(safety)
       ctx.revert()
       reveal()
@@ -86,7 +142,10 @@ function HeroHome() {
       >
         <div className="relative z-10 text-center lg:pr-2 lg:text-left">
           <div className="hero-anim-eyebrow mb-4 flex items-center justify-center gap-3 sm:mb-5 lg:justify-start">
-            <span className="hidden h-px w-8 bg-accent-400 sm:block" aria-hidden="true" />
+            <span
+              className="hero-anim-eyebrow-line hidden h-px w-8 origin-left bg-accent-400 sm:block"
+              aria-hidden="true"
+            />
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent-400 sm:text-xs">
               {t('home.hero.eyebrow')}
             </p>
@@ -144,25 +203,19 @@ function HeroHome() {
         <div className="hero-anim-mascot relative z-10 flex justify-center lg:justify-end">
           <div className="hero-mascot-float relative flex max-w-full justify-center">
             <div
-              className="pointer-events-none absolute left-1/2 top-[52%] h-[105%] w-[105%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(0,113,252,0.5),rgba(31,195,251,0.18)_42%,transparent_70%)] blur-2xl"
+              className="hero-anim-glow pointer-events-none absolute inset-x-[-2.5%] bottom-[-4.5%] top-[-0.5%] rounded-full bg-[radial-gradient(circle,rgba(0,113,252,0.5),rgba(31,195,251,0.18)_42%,transparent_70%)] blur-2xl"
               aria-hidden="true"
             />
             <div
               className="pointer-events-none absolute -inset-x-8 bottom-0 h-14 rounded-[100%] bg-black/40 blur-2xl md:h-16"
               aria-hidden="true"
             />
-            <OptimizedImage
-              src={BRAND_MASCOT_PATH}
+            <HeroMascot
               alt={
                 language === 'fr'
                   ? 'Mascotte abeille Kobee — KOBE Corporation'
                   : 'Kobee bee mascot — KOBE Corporation'
               }
-              width={520}
-              height={560}
-              priority="high"
-              skipDerivedFormats
-              className="relative h-auto w-[min(68vw,210px)] object-contain object-bottom drop-shadow-[0_28px_56px_rgba(0,113,252,0.48)] sm:w-[300px] md:w-[380px] lg:w-[440px] xl:w-[500px]"
             />
           </div>
         </div>

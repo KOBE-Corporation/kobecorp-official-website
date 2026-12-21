@@ -15,6 +15,12 @@ export const BRAND_FAVICON_PATH = '/favicon.png'
 /** Mascotte abeille officielle — Hero et moments de marque */
 export const BRAND_MASCOT_PATH = '/assets/brand/kobe-bee-mascot-original.png'
 
+/**
+ * Animation d'accueil de la mascotte (10 s, WebM VP9 avec alpha, 576px).
+ * Commence et finit sur la pose de BRAND_MASCOT_PATH. Source : assets-src/bee-hero-welcome-source.mp4 (fond magenta détouré).
+ */
+export const BRAND_MASCOT_WELCOME_WEBM_PATH = '/assets/brand/hero/bee-welcome.webm'
+
 /** Mascotte animée (danse en boucle, 320px, fond blanc) — loader et splash. Source : assets-src/bee-dance-source.mp4 */
 export const BRAND_MASCOT_LOADER_WEBM_PATH = '/assets/brand/loader/bee-dance.webm'
 export const BRAND_MASCOT_LOADER_MP4_PATH = '/assets/brand/loader/bee-dance.mp4'

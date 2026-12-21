@@ -13,7 +13,7 @@ import { useNavigationItems } from '../../data/navigation'
 import { OptimizedImage } from '../OptimizedImage'
 import { useLocalizedPath } from '../../hooks/useLocalizedPath'
 import { LanguageFlag } from '../icons/LanguageFlag'
-import { BRAND_IMAGE_PATH } from '../../constants/brand'
+import { BRAND_FAVICON_PATH } from '../../constants/brand'
 import { isImmersiveNightRoute, useHeroOverlap } from '../../hooks/useHeroOverlap'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { ScrollProgress } from '../ScrollProgress'
@@ -98,7 +98,7 @@ const Header = memo(function Header() {
         >
           <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-transparent p-1 sm:h-12 sm:w-12">
             <OptimizedImage
-              src={BRAND_IMAGE_PATH}
+              src={BRAND_FAVICON_PATH}
               alt={`${companyInfo.name} - ${slogan}`}
               width={48}
               height={48}
