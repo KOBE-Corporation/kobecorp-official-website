@@ -9,6 +9,10 @@ import { useLanguage } from '../../../contexts/LanguageContext'
 import { Button } from '../../ui/Button'
 import { OptimizedImage } from '../../OptimizedImage'
 import { BRAND_MASCOT_ECOSYSTEM_PATH } from '../../../constants/brand'
+import { programmes } from '../../../data/siteContent'
+import { scrollToSection } from '../../../utils/scrollToSection'
+
+const FIRST_PROGRAMME_ID = programmes[0]?.id ?? 'programs'
 
 const PILLARS = [
   {
@@ -95,11 +99,14 @@ function EcosystemNarrative() {
                 {language === 'fr' ? 'Nous écrire' : 'Get in touch'}
               </Button>
               <a
-                href="#programs"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-neutral-200 bg-white px-6 py-3.5 text-sm font-semibold text-ink shadow-subtle transition-all duration-300 hover:border-brand-300 hover:bg-brand-50 sm:w-auto"
+                href={`#${FIRST_PROGRAMME_ID}`}
+                onClick={(event) => {
+                  if (scrollToSection(FIRST_PROGRAMME_ID)) event.preventDefault()
+                }}
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-neutral-200 bg-white px-6 py-3.5 text-sm font-semibold text-ink shadow-subtle transition-all duration-300 hover:border-brand-300 hover:bg-brand-50 sm:w-auto"
               >
                 {language === 'fr' ? 'Voir les parcours' : 'Browse paths'}
-                <ArrowDownIcon className="h-4 w-4 text-brand-500" />
+                <ArrowDownIcon className="h-4 w-4 text-brand-500 transition-transform duration-300 group-hover:translate-y-0.5" />
               </a>
             </div>
           </div>
@@ -109,16 +116,18 @@ function EcosystemNarrative() {
               className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(0,113,252,0.18),rgba(253,192,2,0.08)_50%,transparent_70%)] blur-2xl"
               aria-hidden="true"
             />
-            <OptimizedImage
-              data-parallax="-5"
-              src={BRAND_MASCOT_ECOSYSTEM_PATH}
-              alt=""
-              width={720}
-              height={720}
-              priority="high"
-              className="relative z-10 h-auto w-full object-contain"
-              aria-hidden="true"
-            />
+            <div className="hero-mascot-float relative z-10">
+              <OptimizedImage
+                data-parallax="-5"
+                src={BRAND_MASCOT_ECOSYSTEM_PATH}
+                alt=""
+                width={720}
+                height={720}
+                priority="high"
+                className="h-auto w-full object-contain"
+                aria-hidden="true"
+              />
+            </div>
           </div>
         </div>
 
@@ -131,13 +140,13 @@ function EcosystemNarrative() {
             return (
               <li
                 key={pillar.titleEn}
-                className="relative overflow-hidden rounded-[1.5rem] border border-brand-100/90 bg-white p-5 shadow-[0_14px_36px_-24px_rgba(0,113,252,0.35)] md:p-8"
+                className="group relative overflow-hidden rounded-[1.5rem] border border-brand-100/90 bg-white p-5 shadow-[0_14px_36px_-24px_rgba(0,113,252,0.35)] transition-[border-color,box-shadow] duration-300 hover:border-brand-200 hover:shadow-[0_22px_48px_-24px_rgba(0,113,252,0.5)] md:p-8"
               >
                 <div
-                  className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-brand-500/10 blur-2xl"
+                  className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-brand-500/10 blur-2xl transition-transform duration-500 group-hover:scale-150"
                   aria-hidden="true"
                 />
-                <span className="relative flex h-12 w-12 items-center justify-center rounded-xl border border-brand-200 bg-brand-50 text-brand-600">
+                <span className="relative flex h-12 w-12 items-center justify-center rounded-xl border border-brand-200 bg-brand-50 text-brand-600 transition-[transform,background-color,color] duration-300 group-hover:-translate-y-0.5 group-hover:bg-brand-500 group-hover:text-white">
                   <Icon className="h-6 w-6" />
                 </span>
                 <h3 className="relative mt-5 font-display text-xl text-ink md:text-2xl">

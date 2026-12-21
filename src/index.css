@@ -1005,6 +1005,23 @@ select:focus-visible {
   }
 }
 
+/* Écosystème — dernière étape de la trajectoire, une fois la frise tracée */
+@keyframes trajectory-node-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.trajectory-node-ping {
+  animation: trajectory-node-ping 2.4s cubic-bezier(0.22, 1, 0.36, 1) 1.6s infinite both;
+}
+
 /* Respecter prefers-reduced-motion pour l'accessibilité */
 @media (prefers-reduced-motion: reduce) {
   *,

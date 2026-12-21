@@ -11,7 +11,7 @@ const TRAJECTORY = [
 
 function EcosystemCTA() {
   const { language } = useLanguage()
-  const { elementRef } = useScrollAnimation({ threshold: 0.15 })
+  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.3 })
 
   return (
     <section
@@ -90,7 +90,9 @@ function EcosystemCTA() {
 
                 <ol data-stagger className="relative mt-8">
                   <span
-                    className="pointer-events-none absolute bottom-5 left-[0.9375rem] top-5 w-px bg-gradient-to-b from-brand-400/60 via-brand-400/30 to-accent-400/70"
+                    className={`pointer-events-none absolute bottom-5 left-[0.9375rem] top-5 w-px origin-top bg-gradient-to-b from-brand-400/60 via-brand-400/30 to-accent-400/70 transition-transform delay-300 duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isVisible ? 'scale-y-100' : 'scale-y-0'
+                    }`}
                     aria-hidden="true"
                   />
                   {TRAJECTORY.map((step, index) => {
@@ -104,6 +106,12 @@ function EcosystemCTA() {
                               : 'bg-[#0A1426] text-brand-300 ring-1 ring-brand-400/50'
                           }`}
                         >
+                          {isLast && isVisible && (
+                            <span
+                              className="trajectory-node-ping pointer-events-none absolute inset-0 rounded-full ring-2 ring-accent-400/60"
+                              aria-hidden="true"
+                            />
+                          )}
                           {step.n}
                         </span>
                         <span className={`text-sm font-medium md:text-[0.95rem] ${isLast ? 'text-white' : 'text-white/75'}`}>

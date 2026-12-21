@@ -6,6 +6,7 @@ import { formatEcosystemStatValue, getProgrammeStats } from '../../../data/ecosy
 import { useEcosystemStats } from '../../../hooks/useEcosystemStats'
 import { Button } from '../../ui/Button'
 import { OptimizedImage } from '../../OptimizedImage'
+import { CountUp } from '../../motion/CountUp'
 /** Images d’origine de la page Programmes */
 const PROGRAMME_IMAGES: Record<string, string[]> = {
   freelances: [
@@ -195,7 +196,7 @@ function EcosystemPrograms() {
                       }`}
                     >
                       <OptimizedImage
-                        data-parallax={imgIndex === 0 ? '-6' : '-4'}
+                        data-parallax={imgIndex === 0 ? '-5' : '-4'}
                         src={imageUrl}
                         alt={`${title} — ${imgIndex + 1}`}
                         width={800}
@@ -281,7 +282,7 @@ function EcosystemPrograms() {
                               isNight ? 'text-white' : 'text-brand-600'
                             }`}
                           >
-                            {formatEcosystemStatValue(stat, language)}
+                            <CountUp value={formatEcosystemStatValue(stat, language)} />
                           </p>
                           <p
                             className={`mt-1 break-words text-[0.58rem] font-semibold uppercase leading-tight tracking-[0.06em] sm:text-[0.7rem] sm:tracking-[0.18em] md:text-xs ${
