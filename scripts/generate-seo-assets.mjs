@@ -3,9 +3,8 @@
  * - og-image.png (1200×630) — aperçus de liens Facebook, LinkedIn, WhatsApp, etc.
  * - apple-touch-icon.png (180×180)
  * - favicon.ico (copie PNG pour les crawlers qui demandent .ico)
- * - kobe-bee-loader.png (mascotte réduite pour le loader / splash)
  */
-import { access, stat } from 'node:fs/promises'
+import { access } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
@@ -14,10 +13,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const publicDir = path.resolve(__dirname, '../public')
 const logoPath = path.join(publicDir, 'logo', 'full.png')
 const faviconPngPath = path.join(publicDir, 'logo', 'icon.png')
-const mascotPath = path.join(publicDir, 'assets', 'brand', 'kobe-bee-mascot-original.png')
-const beeLoaderPath = path.join(publicDir, 'assets', 'brand', 'kobe-bee-loader.png')
-const BEE_LOADER_WIDTH = 240
-
 const OG_WIDTH = 1200
 const OG_HEIGHT = 630
 const LOGO_SIZE = 280
@@ -101,19 +96,6 @@ async function ensureFaviconIco() {
   console.log('✓ favicon.ico (48×48)')
 }
 
-async function generateBeeLoader() {
-  if (!(await exists(mascotPath))) return
-  if (await exists(beeLoaderPath)) {
-    const [src, out] = await Promise.all([stat(mascotPath), stat(beeLoaderPath)])
-    if (out.mtimeMs >= src.mtimeMs) return
-  }
-  await sharp(mascotPath)
-    .resize({ width: BEE_LOADER_WIDTH })
-    .png({ compressionLevel: 9 })
-    .toFile(beeLoaderPath)
-  console.log(`✓ kobe-bee-loader.png (${BEE_LOADER_WIDTH}px)`)
-}
-
 async function main() {
   if (!(await exists(logoPath))) {
     throw new Error(`Logo introuvable: ${logoPath}`)
@@ -122,7 +104,6 @@ async function main() {
   await generateOgImage()
   await generateAppleTouchIcon()
   await ensureFaviconIco()
-  await generateBeeLoader()
   console.log('Assets SEO Meta/Google générés.')
 }
 
