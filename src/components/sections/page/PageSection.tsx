@@ -32,7 +32,7 @@ export function PageSection({
   return (
     <section
       id={id}
-      className={`relative isolate scroll-mt-24 overflow-hidden py-14 md:py-24 ${toneClass} ${className}`}
+      className={`relative isolate scroll-mt-24 overflow-clip py-14 md:py-24 ${toneClass} ${className}`}
     >
       {tone === 'night' && <NightDecor glowRight={glowRight} />}
       {tone === 'paper' && (
