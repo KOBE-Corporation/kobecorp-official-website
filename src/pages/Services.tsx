@@ -1,15 +1,6 @@
+import { ArrowDownIcon, ArrowRightIcon } from '@heroicons/react/24/outline'
 import { useLanguage } from '../contexts/LanguageContext'
 import { services, process } from '../data/siteContent'
-import {
-  ChartBarIcon,
-  AcademicCapIcon,
-  CheckIcon,
-  ArrowRightIcon,
-  ShieldCheckIcon,
-  ClockIcon,
-  RocketLaunchIcon,
-} from '@heroicons/react/24/outline'
-import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import SEO from '../components/SEO'
 import { getSEOData } from '../data/seoData'
 import {
@@ -18,78 +9,50 @@ import {
   sectionIdMap,
   type ServiceDetail,
 } from '../data/servicesPageContent'
-import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { OptimizedImage } from '../components/OptimizedImage'
 import { SaaSPricing } from '../components/sections/SaaSPricing'
-import { PageHero } from '../components/sections/PageHero'
+import { PageScrollPolish } from '../components/motion/PageScrollPolish'
+import { SectionRail } from '../components/navigation/SectionRail'
+import { BRAND_MASCOT_SERVICES_PATH } from '../constants/brand'
+import { scrollToSection } from '../utils/scrollToSection'
+import { INTRO_PRIMARY_BUTTON, INTRO_SECONDARY_BUTTON, PageIntro } from '../components/sections/page/PageIntro'
+import { CardGlow, IconChip, LIGHT_CARD, PageSection } from '../components/sections/page/PageSection'
+import { Accent, SectionHeading } from '../components/sections/page/SectionHeading'
+import { MarkedList } from '../components/sections/page/ListMark'
+import { CTA_PRIMARY_BUTTON, CTA_SECONDARY_LINK, PageCTA } from '../components/sections/page/PageCTA'
 
-function MethodologyStep({
-  step,
-  index,
-  language,
-}: {
-  step: (typeof process)[number]
-  index: number
-  language: 'fr' | 'en'
-}) {
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.2 })
-  const isEven = index % 2 === 0
+const RAIL_SECTIONS = [
+  ['hero', 'home'],
+  ['forfait-saas', 'saasPlans'],
+  ['development', 'development'],
+  ['hosting', 'hosting'],
+  ['consultation', 'consultation'],
+  ['training', 'training'],
+  ['methodology', 'methodology'],
+  ['cta', 'contact'],
+] as const
 
-  return (
-    <div
-      ref={elementRef}
-      className={`relative flex items-center ${
-        'justify-center lg:justify-start'
-      } ${!isEven ? 'lg:justify-end' : ''}`}
-    >
-      {/* Point de connexion - masqué sur mobile */}
-      <div
-        className={`absolute left-1/2 top-1/2 z-10 hidden h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-white bg-brand-500 text-white shadow-lg transition-all duration-500 group-hover/step:scale-125 group-hover/step:rotate-180 lg:flex ${
-          isVisible ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
-        }`}
-        style={{ transitionDelay: `${index * 100 + 500}ms` }}
-      >
-        <span className="font-display text-lg font-bold">{step.step}</span>
-      </div>
+function sectionIdOf(slug: string) {
+  return sectionIdMap[slug] || slug
+}
 
-      {/* Contenu */}
-      <Card
-        elevation="md"
-        className={`group relative w-full lg:w-[calc(50%-40px)] ${
-          isVisible
-            ? 'translate-y-0 opacity-100'
-            : 'translate-y-8 opacity-0'
-        }`}
-        style={{ transitionDelay: `${index * 150}ms` }}
-      >
-        <div className="relative">
-          <div className="mb-4 flex items-center gap-4">
-            {/* Badge numéro d'étape */}
-            <div className="relative">
-              <div className="absolute inset-0 rounded-2xl bg-brand-400/30 blur-xl opacity-0 transition-opacity duration-500 group-hover:opacity-50" />
-              <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-xl transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-brand-600">
-                <span className="font-display text-2xl font-bold">{step.step}</span>
-              </div>
-            </div>
-            
-            <div className="flex-1">
-              <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-brand-600">
-                {language === 'fr' ? 'Étape' : 'Step'} {step.step}
-              </div>
-              <h3 className="text-xl font-semibold text-ink transition-colors duration-300 group-hover:text-brand-600 md:text-2xl">
-                {language === 'fr' ? step.title : step.titleEn}
-              </h3>
-            </div>
-          </div>
-          
-          <p className="text-sm leading-relaxed text-neutral-600 md:text-base">
-            {language === 'fr' ? step.description : step.descriptionEn}
-          </p>
-        </div>
-      </Card>
-    </div>
-  )
+function listsOf(detail: ServiceDetail, fr: boolean, slug: string) {
+  const lists: Array<{ label: string; items: string[]; tone: 'brand' | 'accent' }> = []
+  if (detail.features) lists.push({ label: fr ? 'Caractéristiques premium' : 'Premium features', items: detail.features, tone: 'brand' })
+  if (detail.services) lists.push({ label: fr ? 'Services inclus' : 'Services included', items: detail.services, tone: 'brand' })
+  if (detail.deliverables) lists.push({ label: fr ? 'Livrables' : 'Deliverables', items: detail.deliverables, tone: 'brand' })
+  if (detail.programs) lists.push({ label: fr ? 'Programmes de formation' : 'Training programs', items: detail.programs, tone: 'brand' })
+  if (detail.formats) lists.push({ label: fr ? 'Formats disponibles' : 'Available formats', items: detail.formats, tone: 'brand' })
+  if (detail.guarantees) {
+    const commitments = slug === 'hebergement-infrastructure'
+    lists.push({
+      label: commitments ? (fr ? 'Nos engagements' : 'Our commitments') : fr ? 'Nos garanties' : 'Our guarantees',
+      items: detail.guarantees,
+      tone: 'accent',
+    })
+  }
+  return lists
 }
 
 function ServiceDetailSection({
@@ -97,416 +60,189 @@ function ServiceDetailSection({
   detail,
   images,
   index,
-  language,
+  fr,
 }: {
   service: (typeof services)[number]
   detail: ServiceDetail
   images: readonly string[]
   index: number
-  language: 'fr' | 'en'
+  fr: boolean
 }) {
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.2 })
-  const sectionId = sectionIdMap[service.slug] || service.slug
+  const isNight = index % 2 === 1
+  const reverse = index % 2 === 1
+  const title = fr ? service.title : service.titleEn
 
   return (
-    <section id={sectionId} ref={elementRef} className="scroll-mt-20">
-      <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
-        {/* Contenu avec animations variées */}
-        <div className={`space-y-8 transition-all duration-1000 ${
-          isVisible
-            ? 'translate-x-0 opacity-100'
-            : index % 2 === 0 ? '-translate-x-12 opacity-0 scale-95' : 'translate-x-12 opacity-0 scale-95'
-        } ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
-          {/* Badge avec animation de bounce */}
-          <div 
-            className={`inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-50 to-brand-100 px-4 py-2 text-xs font-semibold text-brand-600 shadow-sm transition-all duration-500 hover:shadow-md hover:scale-105 ${
-              isVisible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-6 opacity-0 scale-90'
-            }`}
-            style={{ transitionDelay: '100ms' }}
-          >
-            <div className="transition-transform duration-300 hover:rotate-12 hover:scale-110">
-              {service.icon}
-            </div>
-            <span>{language === 'fr' ? service.title : service.titleEn}</span>
-          </div>
+    <PageSection id={sectionIdOf(service.slug)} tone={isNight ? 'night' : 'paper'} glowRight={reverse}>
+      <div
+        data-home-panel
+        className={`relative grid items-stretch overflow-hidden rounded-[1.75rem] lg:grid-cols-12 ${
+          isNight
+            ? 'border border-white/[0.08] bg-[#0A1426] shadow-[0_40px_100px_-45px_rgba(0,113,252,0.6)]'
+            : 'border border-brand-100/90 bg-white shadow-[0_20px_50px_-28px_rgba(0,113,252,0.35)]'
+        }`}
+      >
+        {isNight && (
+          <span
+            className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/70 to-transparent"
+            aria-hidden="true"
+          />
+        )}
 
-          {/* Titre avec animation de fade et scale */}
-          <h2 
-            className={`font-display text-3xl leading-tight text-ink transition-all duration-1000 ease-out md:text-4xl lg:text-5xl ${
-              isVisible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-8 opacity-0 scale-95'
-            }`}
-            style={{ transitionDelay: '200ms' }}
-          >
-            {detail.title}
-          </h2>
-
-          {/* Description avec animation de slide */}
-          <p 
-            className={`text-lg leading-relaxed text-neutral-600 transition-all duration-1000 ease-out ${
-              isVisible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-            }`}
-            style={{ transitionDelay: '300ms' }}
-          >
-            {detail.description}
-          </p>
-
-          {/* Contenu spécifique selon le service */}
-          {service.slug === 'developpement-logiciel' && (
-            <div 
-              className={`space-y-6 transition-all duration-1000 ${
-                isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-              }`}
-              style={{ transitionDelay: '400ms' }}
-            >
-              {detail.sections?.map((section, idx) => (
-                <Card
-                  key={idx}
-                  elevation="md"
-                  className={`group transition-all duration-700 ${
-                    isVisible 
-                      ? 'translate-y-0 opacity-100 scale-100' 
-                      : 'translate-y-10 opacity-0 scale-95'
-                  }`}
-                  style={{ transitionDelay: `${500 + idx * 150}ms` }}
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-brand-50 transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-100">
-                      {section.icon}
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="mb-2 font-semibold text-ink transition-colors duration-300 group-hover:text-brand-600">
-                        {section.subtitle}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-neutral-600">
-                        {section.content}
-                      </p>
-                    </div>
-                  </div>
-                </Card>
-              ))}
-              
-              {/* Garanties */}
-              <Card 
-                elevation="md" 
-                className={`transition-all duration-700 ${
-                  isVisible 
-                    ? 'translate-y-0 opacity-100 scale-100' 
-                    : 'translate-y-10 opacity-0 scale-95'
-                }`}
-                style={{ transitionDelay: `${800 + (detail.sections?.length || 0) * 150}ms` }}
-              >
-                <div className="mb-4 flex items-center gap-3">
-                  <ShieldCheckIcon className="h-6 w-6 text-brand-500" />
-                  <h3 className="font-semibold text-ink">
-                    {language === 'fr' ? 'Nos Garanties' : 'Our Guarantees'}
-                  </h3>
-                </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {detail.guarantees?.map((guarantee, idx) => (
-                    <div 
-                      key={idx} 
-                      className={`group flex items-start gap-2 transition-all duration-500 hover:translate-x-1 ${
-                        isVisible 
-                          ? 'translate-x-0 opacity-100' 
-                          : 'translate-x-6 opacity-0'
-                      }`}
-                      style={{ transitionDelay: `${900 + idx * 100}ms` }}
-                    >
-                      <CheckIcon className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-500 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" />
-                      <span className="text-sm text-neutral-600">{guarantee}</span>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-            </div>
-          )}
-
-          {service.slug === 'hebergement-infrastructure' && (
-            <div className="space-y-6 transition-all duration-1000 delay-300">
-              <Card elevation="md">
-                <div className="mb-4 flex items-center gap-3">
-                  <ShieldCheckIcon className="h-6 w-6 text-brand-500" />
-                  <h3 className="font-semibold text-ink">
-                    {language === 'fr' ? 'Caractéristiques Premium' : 'Premium Features'}
-                  </h3>
-                </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {detail.features?.map((feature, idx) => (
-                    <div key={idx} className="flex items-start gap-2">
-                      <CheckIcon className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-500" />
-                      <span className="text-sm text-neutral-600">{feature}</span>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-              
-              <Card elevation="md">
-                <h3 className="mb-4 font-semibold text-ink">
-                  {language === 'fr' ? 'Plans d\'hébergement' : 'Hosting Plans'}
-                </h3>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {detail.plans?.map((plan, idx) => (
-                    <div
-                      key={idx}
-                      className="group relative overflow-hidden rounded-xl border-2 border-neutral-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-lg"
-                    >
-                      {/* Gradient au hover */}
-                      <div className="absolute inset-0 bg-gradient-to-br from-brand-50/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                      
-                      <div className="relative">
-                        <p className="mb-1 font-display text-xl font-semibold text-ink">
-                          {plan.name}
-                        </p>
-                        <p className="mb-3 text-xs text-neutral-500">
-                          {plan.desc}
-                        </p>
-                        {plan.features && (
-                          <ul className="space-y-1">
-                            {plan.features.map((feat, i) => (
-                              <li key={i} className="flex items-center gap-1.5 text-xs text-neutral-600">
-                                <div className="h-1 w-1 rounded-full bg-brand-500" />
-                                {feat}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-              
-              {/* Garanties */}
-              <Card elevation="md">
-                <div className="mb-4 flex items-center gap-3">
-                  <ShieldCheckIcon className="h-6 w-6 text-brand-500" />
-                  <h3 className="font-semibold text-ink">
-                    {language === 'fr' ? 'Nos Engagements' : 'Our Commitments'}
-                  </h3>
-                </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {detail.guarantees?.map((guarantee, idx) => (
-                    <div 
-                      key={idx} 
-                      className={`group flex items-start gap-2 transition-all duration-500 hover:translate-x-1 ${
-                        isVisible 
-                          ? 'translate-x-0 opacity-100' 
-                          : 'translate-x-6 opacity-0'
-                      }`}
-                      style={{ transitionDelay: `${900 + idx * 100}ms` }}
-                    >
-                      <CheckIcon className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-500 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" />
-                      <span className="text-sm text-neutral-600">{guarantee}</span>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-            </div>
-          )}
-
-          {service.slug === 'consultation-audit' && (
-            <div className="space-y-6 transition-all duration-1000 delay-300">
-              <Card elevation="md">
-                <div className="mb-4 flex items-center gap-3">
-                  <ChartBarIcon className="h-6 w-6 text-brand-500" />
-                  <h3 className="font-semibold text-ink">
-                    {language === 'fr' ? 'Services Inclus' : 'Services Included'}
-                  </h3>
-                </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {detail.services?.map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2">
-                      <CheckIcon className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-500" />
-                      <span className="text-sm text-neutral-600">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-              
-              <Card elevation="md">
-                <div className="mb-4 flex items-center gap-3">
-                  <RocketLaunchIcon className="h-6 w-6 text-brand-500" />
-                  <h3 className="font-semibold text-ink">
-                    {language === 'fr' ? 'Livrables' : 'Deliverables'}
-                  </h3>
-                </div>
-                <div className="space-y-3">
-                  {detail.deliverables?.map((deliverable, idx) => (
-                    <div key={idx} className="flex items-start gap-2">
-                      <CheckIcon className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-500" />
-                      <span className="text-sm text-neutral-600">{deliverable}</span>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-              
-              {/* Garanties */}
-              <Card elevation="md">
-                <div className="mb-4 flex items-center gap-3">
-                  <ShieldCheckIcon className="h-6 w-6 text-brand-500" />
-                  <h3 className="font-semibold text-ink">
-                    {language === 'fr' ? 'Nos Garanties' : 'Our Guarantees'}
-                  </h3>
-                </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {detail.guarantees?.map((guarantee, idx) => (
-                    <div 
-                      key={idx} 
-                      className={`group flex items-start gap-2 transition-all duration-500 hover:translate-x-1 ${
-                        isVisible 
-                          ? 'translate-x-0 opacity-100' 
-                          : 'translate-x-6 opacity-0'
-                      }`}
-                      style={{ transitionDelay: `${900 + idx * 100}ms` }}
-                    >
-                      <CheckIcon className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-500 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" />
-                      <span className="text-sm text-neutral-600">{guarantee}</span>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-            </div>
-          )}
-
-          {service.slug === 'formation-bootcamp' && (
-            <div className="space-y-6 transition-all duration-1000 delay-300">
-              <Card elevation="md">
-                <div className="mb-4 flex items-center gap-3">
-                  <AcademicCapIcon className="h-6 w-6 text-brand-500" />
-                  <h3 className="font-semibold text-ink">
-                    {language === 'fr' ? 'Programmes de Formation' : 'Training Programs'}
-                  </h3>
-                </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {detail.programs?.map((program, idx) => (
-                    <div key={idx} className="flex items-start gap-2">
-                      <CheckIcon className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-500" />
-                      <span className="text-sm text-neutral-600">{program}</span>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-              
-              <Card elevation="md">
-                <div className="mb-4 flex items-center gap-3">
-                  <ClockIcon className="h-6 w-6 text-brand-500" />
-                  <h3 className="font-semibold text-ink">
-                    {language === 'fr' ? 'Formats Disponibles' : 'Available Formats'}
-                  </h3>
-                </div>
-                <div className="space-y-3">
-                  {detail.formats?.map((format, idx) => (
-                    <div key={idx} className="flex items-start gap-2">
-                      <CheckIcon className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-500" />
-                      <span className="text-sm text-neutral-600">{format}</span>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-              
-              {/* Garanties */}
-              <Card elevation="md">
-                <div className="mb-4 flex items-center gap-3">
-                  <ShieldCheckIcon className="h-6 w-6 text-brand-500" />
-                  <h3 className="font-semibold text-ink">
-                    {language === 'fr' ? 'Nos Garanties' : 'Our Guarantees'}
-                  </h3>
-                </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {detail.guarantees?.map((guarantee, idx) => (
-                    <div 
-                      key={idx} 
-                      className={`group flex items-start gap-2 transition-all duration-500 hover:translate-x-1 ${
-                        isVisible 
-                          ? 'translate-x-0 opacity-100' 
-                          : 'translate-x-6 opacity-0'
-                      }`}
-                      style={{ transitionDelay: `${900 + idx * 100}ms` }}
-                    >
-                      <CheckIcon className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-500 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" />
-                      <span className="text-sm text-neutral-600">{guarantee}</span>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-            </div>
-          )}
-
-          {/* CTA pour ce service */}
-          <div className="pt-4 transition-all duration-1000 delay-500">
-            <Button
-              to="/contact"
-              variant="primary"
-              size="md"
-              icon={<ArrowRightIcon className="h-4 w-4" />}
-              iconPosition="right"
-            >
-              {language === 'fr' ? 'Discuter de ce service' : 'Discuss this service'}
-            </Button>
-          </div>
-        </div>
-
-        {/* Images avec animations variées */}
-        <div
-          className={`space-y-6 transition-all duration-1000 ${
-            isVisible
-              ? 'translate-x-0 opacity-100'
-              : index % 2 === 0 ? 'translate-x-12 opacity-0 scale-95' : '-translate-x-12 opacity-0 scale-95'
-          } ${index % 2 === 1 ? 'lg:order-1' : ''}`}
-          style={{ transitionDelay: '600ms' }}
-        >
+        <div className={`relative flex flex-col gap-3 p-3 sm:p-4 lg:col-span-5 lg:gap-4 lg:p-5 ${reverse ? 'lg:order-2' : ''}`}>
           {images.map((imageUrl, imgIndex) => (
             <div
-              key={imgIndex}
-              className={`group relative overflow-hidden rounded-3xl transition-all duration-700 hover:shadow-2xl hover:-translate-y-2 ${
-                imgIndex === 0 ? 'lg:h-80' : 'lg:h-72'
-              } ${
-                isVisible 
-                  ? 'translate-y-0 opacity-100 scale-100 rotate-0' 
-                  : imgIndex % 2 === 0 
-                    ? 'translate-y-12 opacity-0 scale-90 rotate-2' 
-                    : 'translate-y-12 opacity-0 scale-90 -rotate-2'
+              key={imageUrl}
+              className={`relative overflow-hidden rounded-2xl ${isNight ? 'ring-1 ring-white/10' : ''} ${
+                imgIndex === 0
+                  ? 'min-h-[168px] flex-1 sm:min-h-[200px] lg:min-h-[260px]'
+                  : 'min-h-[132px] flex-[0.85] sm:min-h-[160px] lg:min-h-[200px]'
               }`}
-              style={{ transitionDelay: `${700 + imgIndex * 200}ms` }}
             >
-              {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 z-10" />
-              
-              {/* Image avec animation de zoom */}
               <OptimizedImage
+                data-parallax={imgIndex === 0 ? '-5' : '-4'}
                 src={imageUrl}
-                alt={`${detail.title} - ${language === 'fr' ? 'Illustration' : 'Illustration'} ${imgIndex + 1}`}
+                alt={`${detail.title} — ${imgIndex + 1}`}
                 width={800}
                 height={600}
                 priority="low"
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-115 group-hover:rotate-1"
+                className="absolute inset-x-0 -top-[6%] h-[112%] w-full object-cover"
               />
-              
-              {/* Badge sur l'image */}
-              <div className="absolute bottom-4 left-4 right-4 z-20 opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0 translate-y-4">
-                <div className="rounded-xl bg-white/95 backdrop-blur-sm px-4 py-2 shadow-lg">
-                  <p className="text-xs font-semibold text-ink">
-                    {language === 'fr' ? 'Solution Professionnelle' : 'Professional Solution'}
-                  </p>
+              <div
+                className={`pointer-events-none absolute inset-0 bg-gradient-to-t to-transparent ${
+                  isNight ? 'from-[#050914]/75 via-[#050914]/10' : 'from-ink/40 via-transparent'
+                }`}
+                aria-hidden="true"
+              />
+              {imgIndex === 0 && (
+                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                  <span className="font-display text-4xl leading-none text-white/85 drop-shadow-[0_4px_16px_rgba(0,0,0,0.45)] md:text-5xl">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl border backdrop-blur-sm [&_svg]:h-6 [&_svg]:w-6 [&_svg]:text-current ${
+                      isNight ? 'border-white/20 bg-white/10 text-white' : 'border-white/40 bg-white/90 text-brand-600'
+                    }`}
+                  >
+                    {service.icon}
+                  </span>
                 </div>
-              </div>
+              )}
             </div>
           ))}
         </div>
+
+        <div className={`flex flex-col justify-center p-5 sm:p-8 md:p-10 lg:col-span-7 lg:p-12 xl:p-14 ${reverse ? 'lg:order-1' : ''}`}>
+          <div data-home-header>
+            <p className={`text-xs font-semibold uppercase tracking-[0.28em] ${isNight ? 'text-accent-400' : 'text-brand-600'}`}>
+              {title}
+            </p>
+            <h2
+              className={`mt-3 text-balance font-display text-[1.45rem] leading-snug sm:text-2xl md:text-4xl md:leading-tight ${
+                isNight ? 'text-white' : 'text-ink'
+              }`}
+            >
+              {detail.title}
+            </h2>
+            <p className={`mt-4 max-w-2xl text-base leading-relaxed md:text-lg ${isNight ? 'text-white/70' : 'text-neutral-600'}`}>
+              {detail.description}
+            </p>
+          </div>
+
+          {detail.sections && (
+            <ul data-stagger className="mt-8 grid gap-3">
+              {detail.sections.map((section) => (
+                <li
+                  key={section.subtitle}
+                  className={`group flex items-start gap-4 rounded-2xl border p-4 transition-colors duration-300 ${
+                    isNight
+                      ? 'border-white/[0.08] bg-white/[0.03] hover:border-brand-400/30'
+                      : 'border-brand-100 bg-brand-50/40 hover:border-brand-200 hover:bg-white'
+                  }`}
+                >
+                  <IconChip isNight={isNight}>{section.icon}</IconChip>
+                  <div>
+                    <h3 className={`font-semibold ${isNight ? 'text-white' : 'text-ink'}`}>{section.subtitle}</h3>
+                    <p className={`mt-1 text-sm leading-relaxed ${isNight ? 'text-white/65' : 'text-neutral-600'}`}>
+                      {section.content}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {detail.plans && (
+            <div className="mt-8">
+              <p className={`text-xs font-semibold uppercase tracking-[0.22em] ${isNight ? 'text-white/45' : 'text-neutral-500'}`}>
+                {fr ? "Plans d'hébergement" : 'Hosting plans'}
+              </p>
+              <ul data-stagger className="mt-4 grid gap-3 sm:grid-cols-2">
+                {detail.plans.map((plan) => (
+                  <li
+                    key={plan.name}
+                    className={`rounded-2xl border p-4 transition-colors duration-300 ${
+                      isNight
+                        ? 'border-white/[0.08] bg-white/[0.03] hover:border-brand-400/30'
+                        : 'border-brand-100 bg-white hover:border-brand-200'
+                    }`}
+                  >
+                    <p className={`font-display text-lg ${isNight ? 'text-white' : 'text-ink'}`}>{plan.name}</p>
+                    <p className={`mt-0.5 text-xs ${isNight ? 'text-white/55' : 'text-neutral-500'}`}>{plan.desc}</p>
+                    {plan.features && (
+                      <ul className="mt-3 space-y-1">
+                        {plan.features.map((feature) => (
+                          <li
+                            key={feature}
+                            className={`flex items-center gap-2 text-xs ${isNight ? 'text-white/75' : 'text-neutral-600'}`}
+                          >
+                            <span className={`h-1 w-1 rounded-full ${isNight ? 'bg-brand-300' : 'bg-brand-500'}`} aria-hidden="true" />
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {listsOf(detail, fr, service.slug).map((list) => (
+            <div key={list.label} className="mt-8">
+              <MarkedList label={list.label} items={list.items} tone={list.tone} isNight={isNight} />
+            </div>
+          ))}
+
+          <div className="mt-8 sm:mt-10">
+            <Button
+              to="/contact"
+              variant="primary"
+              size="lg"
+              className="w-full justify-center !rounded-2xl !border-0 !bg-accent-400 !px-6 !py-3.5 !text-sm !text-ink shadow-[0_14px_36px_-12px_rgba(253,192,2,0.55)] hover:!bg-accent-300 sm:w-auto sm:!rounded-full sm:!px-8"
+              icon={<ArrowRightIcon className="h-5 w-5" />}
+              iconPosition="right"
+            >
+              {fr ? 'Discuter de ce service' : 'Discuss this service'}
+            </Button>
+          </div>
+        </div>
       </div>
-    </section>
+    </PageSection>
   )
 }
 
 function Services() {
-  const { language } = useLanguage()
+  const { language, t } = useLanguage()
+  const fr = language === 'fr'
   const seo = getSEOData('/services', language)
   const serviceDetails = getServiceDetails(language)
+  const railSections = RAIL_SECTIONS.map(([id, key]) => ({ id, label: t(`nav.sections.${key}`) }))
   const servicesStructuredData = [
     {
       '@context': 'https://schema.org',
       '@type': 'OfferCatalog',
-      name: language === 'fr' ? 'Forfaits SaaS KOBE Corporation' : 'KOBE Corporation SaaS Plans',
+      name: fr ? 'Forfaits SaaS KOBE Corporation' : 'KOBE Corporation SaaS Plans',
       url: `https://www.kobecorporation.com/${language}/services#forfait-saas`,
       itemListElement: [
         {
@@ -541,20 +277,20 @@ function Services() {
       mainEntity: [
         {
           '@type': 'Question',
-          name: language === 'fr' ? 'Où voir tous les détails des forfaits SaaS ?' : 'Where can I see full SaaS plan details?',
+          name: fr ? 'Où voir tous les détails des forfaits SaaS ?' : 'Where can I see full SaaS plan details?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: language === 'fr'
+            text: fr
               ? 'Tous les détails des offres Pro, Good Deal et Ultra sont disponibles sur la page https://pricing.kobecorporation.com.'
               : 'Full details for Pro, Good Deal and Ultra plans are available at https://pricing.kobecorporation.com.',
           },
         },
         {
           '@type': 'Question',
-          name: language === 'fr' ? 'Les prix affichés sont-ils mensuels ?' : 'Are the displayed prices monthly?',
+          name: fr ? 'Les prix affichés sont-ils mensuels ?' : 'Are the displayed prices monthly?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: language === 'fr'
+            text: fr
               ? 'Oui, les prix affichés sur la section Forfait SaaS sont mensuels et hors taxes.'
               : 'Yes, prices shown in the SaaS plans section are monthly and tax excluded.',
           },
@@ -565,151 +301,190 @@ function Services() {
 
   return (
     <>
-      <SEO
-        title={seo.title}
-        description={seo.description}
-        keywords={seo.keywords}
-        structuredData={servicesStructuredData}
-      />
-    <div className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 md:pb-20 lg:px-8">
-      <PageHero
-        badge={language === 'fr' ? 'Offre clients' : 'Client services'}
-        badgeIcon={<ClockIcon className="h-4 w-4 animate-pulse" />}
-        title={language === 'fr' ? 'Nos Services' : 'Our Services'}
-        subtitle={
-          language === 'fr'
+      <SEO title={seo.title} description={seo.description} keywords={seo.keywords} structuredData={servicesStructuredData} />
+      <PageScrollPolish skipIds={[]} bandSelectors={[]} />
+      <SectionRail sections={railSections} />
+
+      <PageIntro
+        eyebrow={fr ? 'Offre clients' : 'Client services'}
+        title={
+          fr ? (
+            <>
+              Nos <Accent>services</Accent>
+            </>
+          ) : (
+            <>
+              Our <Accent>services</Accent>
+            </>
+          )
+        }
+        lead={
+          fr
             ? 'Développement, hébergement, consultation et formation — pour vos projets d’entreprise.'
             : 'Development, hosting, consulting and training — for your business projects.'
         }
         description={
-          language === 'fr'
+          fr
             ? 'Des prestations concrètes pour concevoir, héberger et faire évoluer vos solutions. L’écosystème talent (freelances, étudiants…) est présenté à part.'
             : 'Concrete services to design, host and evolve your solutions. Our talent ecosystem (freelancers, students…) is presented separately.'
         }
-      />
+        mascotSrc={BRAND_MASCOT_SERVICES_PATH}
+        actions={
+          <>
+            <Button
+              to="/contact"
+              variant="primary"
+              size="md"
+              className={INTRO_PRIMARY_BUTTON}
+              icon={<ArrowRightIcon className="h-4 w-4" />}
+              iconPosition="right"
+            >
+              {fr ? 'Parler de votre projet' : 'Discuss your project'}
+            </Button>
+            <a
+              href="#forfait-saas"
+              onClick={(event) => {
+                if (scrollToSection('forfait-saas')) event.preventDefault()
+              }}
+              className={INTRO_SECONDARY_BUTTON}
+            >
+              {fr ? 'Voir les forfaits' : 'See the plans'}
+              <ArrowDownIcon className="h-4 w-4 text-brand-500 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </a>
+          </>
+        }
+      >
+        <ul data-stagger className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-6">
+          {services.map((service, index) => {
+            const id = sectionIdOf(service.slug)
+            return (
+              <li key={service.slug} className="flex">
+                <a
+                  href={`#${id}`}
+                  onClick={(event) => {
+                    if (scrollToSection(id)) event.preventDefault()
+                  }}
+                  className={`${LIGHT_CARD} flex w-full flex-col p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 md:p-6`}
+                >
+                  <CardGlow />
+                  <div className="relative flex items-center justify-between">
+                    <IconChip>{service.icon}</IconChip>
+                    <span className="font-display text-sm text-brand-500/50">{String(index + 1).padStart(2, '0')}</span>
+                  </div>
+                  <h2 className="relative mt-5 font-display text-lg text-ink md:text-xl">{fr ? service.title : service.titleEn}</h2>
+                  <p className="relative mt-2 text-sm leading-relaxed text-neutral-600">{fr ? service.desc : service.descEn}</p>
+                  <span className="relative mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">
+                    {fr ? 'Découvrir' : 'Explore'}
+                    <ArrowDownIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+                  </span>
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      </PageIntro>
 
-      {/* Forfait SaaS - Tarification */}
       <SaaSPricing />
 
-      {/* Services Détaillés avec animations */}
-      <div className="space-y-32">
-        {services.map((service, index) => (
-          <ServiceDetailSection
-            key={service.slug}
-            service={service}
-            detail={serviceDetails[index]}
-            images={serviceImages[service.slug as keyof typeof serviceImages] || []}
-            index={index}
-            language={language}
-          />
-        ))}
-      </div>
+      {services.map((service, index) => (
+        <ServiceDetailSection
+          key={service.slug}
+          service={service}
+          detail={serviceDetails[index]}
+          images={serviceImages[service.slug as keyof typeof serviceImages] || []}
+          index={index}
+          fr={fr}
+        />
+      ))}
 
-      {/* Timeline Méthodologie */}
-      <section className="mt-32">
-        <div className="mb-16 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-4 py-1.5 text-xs font-semibold text-brand-600 shadow-sm mb-4">
-            <ClockIcon className="h-4 w-4" />
-            <span>{language === 'fr' ? 'Méthodologie' : 'Methodology'}</span>
-          </div>
-          <h2 className="mb-4 font-display text-3xl text-ink md:text-4xl">
-            {language === 'fr' ? 'Notre Méthodologie' : 'Our Methodology'}
-          </h2>
-          <p className="mx-auto max-w-2xl text-neutral-600">
-            {language === 'fr'
+      <PageSection id="methodology" tone="white">
+        <SectionHeading
+          eyebrow={fr ? 'Méthodologie' : 'Methodology'}
+          title={
+            fr ? (
+              <>
+                Notre <Accent>méthodologie</Accent>
+              </>
+            ) : (
+              <>
+                Our <Accent>methodology</Accent>
+              </>
+            )
+          }
+          description={
+            fr
               ? 'Un processus clair pour avancer étape par étape, avec des points de validation réguliers'
-              : 'A clear process to move step by step, with regular validation checkpoints'}
-          </p>
-        </div>
-        
-        {/* Timeline Container */}
-        <div className="relative">
-          {/* Ligne verticale centrale (lg et plus seulement) */}
-          <div className="absolute left-1/2 top-0 hidden h-full w-1 -translate-x-1/2 lg:block">
-            {/* Ligne de base */}
-            <div className="absolute inset-0 bg-neutral-200 opacity-30" />
-            
-            {/* Ligne animée qui se remplit */}
-            <div 
-              className="absolute top-0 left-0 w-full bg-brand-500 transition-all duration-2000"
-              style={{
-                height: '100%',
-                transitionDelay: '300ms',
-              }}
-            />
-            
-            {/* Particules animées le long de la ligne */}
-            {process.map((_, i) => (
-              <div
-                key={i}
-                className="absolute left-1/2 h-4 w-4 -translate-x-1/2 rounded-full bg-brand-500 shadow-lg animate-pulse"
-                style={{
-                  top: `${(i / (process.length - 1)) * 100}%`,
-                  animationDelay: `${i * 0.3}s`,
-                  animationDuration: '2s',
-                }}
-              />
-            ))}
-          </div>
+              : 'A clear process to move step by step, with regular validation checkpoints'
+          }
+        />
+        <ol data-stagger className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-3 lg:gap-6">
+          {process.map((step) => (
+            <li key={step.step} className={`${LIGHT_CARD} p-6 md:p-7`}>
+              <CardGlow />
+              <div className="relative flex items-baseline justify-between gap-3">
+                <span className="font-display text-5xl leading-none text-brand-500/15 transition-colors duration-300 group-hover:text-brand-500/30">
+                  {String(step.step).padStart(2, '0')}
+                </span>
+                <span className="text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-brand-600">
+                  {fr ? 'Étape' : 'Step'} {step.step}/{process.length}
+                </span>
+              </div>
+              <h3 className="relative mt-5 font-display text-xl text-ink md:text-2xl">{fr ? step.title : step.titleEn}</h3>
+              <p className="relative mt-2 text-sm leading-relaxed text-neutral-600 md:text-base">
+                {fr ? step.description : step.descriptionEn}
+              </p>
+              <div className="relative mt-6 h-1 overflow-hidden rounded-full bg-brand-50" aria-hidden="true">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-brand-500 to-accent-400"
+                  style={{ width: `${(step.step / process.length) * 100}%` }}
+                />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </PageSection>
 
-          {/* Étapes de la timeline */}
-          <div className="space-y-8 lg:space-y-16">
-            {process.map((step, index) => (
-              <MethodologyStep
-                key={step.step}
-                step={step}
-                index={index}
-                language={language}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Final amélioré */}
-      <div className="mt-32">
-        <Card elevation="lg" className="group relative mx-auto max-w-4xl p-10 md:p-16">
-          {/* Gradient animé */}
-          <div className="absolute inset-0 bg-white" />
-          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-brand-200/20 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-          
-          {/* Particules décoratives */}
-          <div className="absolute inset-0 opacity-20">
-            <div className="absolute top-10 left-10 h-2 w-2 rounded-full bg-brand-400 animate-pulse" style={{ animationDelay: '0s' }} />
-            <div className="absolute top-20 right-20 h-1.5 w-1.5 rounded-full bg-brand-300 animate-pulse" style={{ animationDelay: '1s' }} />
-            <div className="absolute bottom-20 left-20 h-2.5 w-2.5 rounded-full bg-brand-500 animate-pulse" style={{ animationDelay: '2s' }} />
-          </div>
-          
-          <div className="relative text-center">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-brand-50 px-4 py-1.5 text-xs font-semibold text-brand-600 shadow-sm">
-              <RocketLaunchIcon className="h-4 w-4 animate-pulse" />
-              <span>{language === 'fr' ? 'Prêt à commencer ?' : 'Ready to start?'}</span>
-            </div>
-            
-            <h2 className="mb-6 font-display text-3xl text-ink transition-colors duration-300 group-hover:text-brand-600 md:text-4xl">
-              {language === 'fr'
-                ? 'Prêt à Démarrer Votre Projet ?'
-                : 'Ready to Start Your Project?'}
-            </h2>
-            <p className="mb-10 text-lg leading-relaxed text-neutral-600">
-              {language === 'fr'
-                ? 'Contactez-nous dès aujourd\'hui pour discuter de vos besoins. Notre équipe d\'experts est prête à vous accompagner dans votre transformation digitale.'
-                : 'Contact us today to discuss your needs. Our team of experts is ready to accompany you in your digital transformation.'}
-            </p>
-            
+      <PageCTA
+        eyebrow="KOBE · Services"
+        title={fr ? 'Prêt à démarrer votre projet ?' : 'Ready to start your project?'}
+        description={
+          fr
+            ? "Contactez-nous dès aujourd'hui pour discuter de vos besoins. Notre équipe d'experts est prête à vous accompagner dans votre transformation digitale."
+            : 'Contact us today to discuss your needs. Our team of experts is ready to accompany you in your digital transformation.'
+        }
+        actions={
+          <>
             <Button
               to="/contact"
               variant="primary"
               size="lg"
+              className={CTA_PRIMARY_BUTTON}
               icon={<ArrowRightIcon className="h-5 w-5" />}
               iconPosition="right"
             >
-              {language === 'fr' ? 'Commencer maintenant' : 'Get started now'}
+              {fr ? 'Commencer maintenant' : 'Get started now'}
             </Button>
-          </div>
-        </Card>
-      </div>
-    </div>
+            <a
+              href="#forfait-saas"
+              onClick={(event) => {
+                if (scrollToSection('forfait-saas')) event.preventDefault()
+              }}
+              className={CTA_SECONDARY_LINK}
+            >
+              {fr ? 'Revoir les forfaits' : 'Review the plans'}
+              <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </a>
+          </>
+        }
+        steps={{
+          eyebrow: fr ? 'Méthodologie' : 'Methodology',
+          title: fr ? 'De la découverte à la maintenance.' : 'From discovery to maintenance.',
+          description: fr
+            ? 'Six étapes, avec des points de validation réguliers.'
+            : 'Six steps, with regular validation checkpoints.',
+          items: process.map((step) => ({ n: String(step.step).padStart(2, '0'), label: fr ? step.title : step.titleEn })),
+        }}
+      />
     </>
   )
 }

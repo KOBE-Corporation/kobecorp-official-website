@@ -24,6 +24,12 @@ export const BRAND_MASCOT_PATH = '/assets/brand/kobe-bee-mascot-original.png'
  */
 /** Mascotte « écosystème talent » (toque + laptop) — page Programmes, source : assets-src/bee-ecosystem-magenta.jpg */
 export const BRAND_MASCOT_ECOSYSTEM_PATH = '/assets/brand/kobe-bee-ecosystem.png'
+/** Mascottes des pages internes — sources : assets-src/bee-<page>-magenta.jpg, détourées par scripts/key-magenta.mjs */
+export const BRAND_MASCOT_SERVICES_PATH = '/assets/brand/kobe-bee-services.png'
+export const BRAND_MASCOT_ABOUT_PATH = '/assets/brand/kobe-bee-about.png'
+export const BRAND_MASCOT_CONTACT_PATH = '/assets/brand/kobe-bee-contact.png'
+export const BRAND_MASCOT_PORTFOLIO_PATH = '/assets/brand/kobe-bee-portfolio.png'
+export const BRAND_MASCOT_404_PATH = '/assets/brand/kobe-bee-404.png'
 
 export const BRAND_MASCOT_WELCOME_WEBM_PATH = '/assets/brand/hero/bee-welcome.webm'
 

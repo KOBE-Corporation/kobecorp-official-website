@@ -1,4 +1,4 @@
-import { CheckIcon, ArrowRightIcon } from '@heroicons/react/24/outline'
+import { ArrowRightIcon } from '@heroicons/react/24/outline'
 import { useLanguage } from '../../../contexts/LanguageContext'
 import { programmes } from '../../../data/siteContent'
 import { programmeDetails } from '../../../data/programmesPageContent'
@@ -7,6 +7,8 @@ import { useEcosystemStats } from '../../../hooks/useEcosystemStats'
 import { Button } from '../../ui/Button'
 import { OptimizedImage } from '../../OptimizedImage'
 import { CountUp } from '../../motion/CountUp'
+import { NightDecor } from '../page/NightDecor'
+import { ListMark } from '../page/ListMark'
 /** Images d’origine de la page Programmes */
 const PROGRAMME_IMAGES: Record<string, string[]> = {
   freelances: [
@@ -53,45 +55,6 @@ const PROGRAMME_CTA: Record<
   },
 }
 
-/** Fond nuit sobre : un halo bleu côté visuels, une touche ambrée opposée, une trame de points estompée. */
-function NightDecor({ visualsRight }: { visualsRight: boolean }) {
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <div className="absolute inset-0 bg-[#050914]" />
-      <div
-        className={`absolute top-1/2 h-[46rem] w-[46rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(0,113,252,0.2),transparent_62%)] ${
-          visualsRight ? '-right-56' : '-left-56'
-        }`}
-      />
-      <div
-        className={`absolute -bottom-48 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(253,192,2,0.07),transparent_62%)] ${
-          visualsRight ? '-left-32' : '-right-32'
-        }`}
-      />
-      <div className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_72%)]" />
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-    </div>
-  )
-}
-
-/** Pastille ronde des listes Avantages / Garanties */
-function ListMark({ tone, isNight }: { tone: 'brand' | 'accent'; isNight: boolean }) {
-  const styles =
-    tone === 'brand'
-      ? isNight
-        ? 'bg-brand-500/15 text-brand-300 ring-brand-400/30'
-        : 'bg-brand-50 text-brand-600 ring-brand-200'
-      : isNight
-        ? 'bg-accent-400/10 text-accent-300 ring-accent-400/30'
-        : 'bg-accent-400/15 text-[#A67C00] ring-accent-400/40'
-  return (
-    <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ring-1 ${styles}`}>
-      <CheckIcon className="h-3 w-3" strokeWidth={2.5} />
-    </span>
-  )
-}
-
 function EcosystemPrograms() {
   const { language } = useLanguage()
   const statsPayload = useEcosystemStats()
@@ -128,7 +91,7 @@ function EcosystemPrograms() {
               <div id="programs" className="absolute -top-24 h-px w-px" aria-hidden="true" />
             )}
             {isNight ? (
-              <NightDecor visualsRight={reverse} />
+              <NightDecor glowRight={reverse} />
             ) : (
               <div className="pointer-events-none absolute inset-0" aria-hidden="true">
                 <OptimizedImage

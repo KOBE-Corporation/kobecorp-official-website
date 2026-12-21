@@ -5,160 +5,113 @@ import { getSEOData } from '../data/seoData'
 import { getContactFaqs, type FAQEntry } from '../data/contactFaqs'
 import { companyInfo, contactInfo } from '../data/siteContent'
 import {
+  ArrowDownIcon,
+  ArrowTopRightOnSquareIcon,
   PaperClipIcon,
   CheckCircleIcon,
   XCircleIcon,
   RocketLaunchIcon,
   ChevronDownIcon,
-  QuestionMarkCircleIcon,
+  ClockIcon,
 } from '@heroicons/react/24/outline'
-import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { WhatsAppIcon, FacebookIcon, LinkedInIcon, InstagramIcon, XIcon } from '../components/icons/SocialIcons'
-import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
-import { PageHero } from '../components/sections/PageHero'
+import { PageScrollPolish } from '../components/motion/PageScrollPolish'
+import { SectionRail } from '../components/navigation/SectionRail'
+import { BRAND_MASCOT_CONTACT_PATH } from '../constants/brand'
+import { scrollToSection } from '../utils/scrollToSection'
 import { sendContactEmail } from '../utils/contactEmail'
 import { buildWhatsAppChatUrl } from '../utils/whatsapp'
+import { INTRO_PRIMARY_BUTTON, INTRO_SECONDARY_BUTTON, PageIntro } from '../components/sections/page/PageIntro'
+import { CardGlow, IconChip, LIGHT_CARD, PageSection } from '../components/sections/page/PageSection'
+import { NightDecor } from '../components/sections/page/NightDecor'
+import { Accent, SectionHeading } from '../components/sections/page/SectionHeading'
 
-// Composant pour les informations de contact
-function ContactInfoCard({ info, index, language }: { info: any; index: number; language: 'fr' | 'en' }) {
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.1 })
-  
-  return (
-    <Card
-      ref={elementRef}
-      elevation="md"
-      className={`group flex items-start gap-3 ${
-        isVisible
-          ? 'translate-y-0 opacity-100'
-          : 'translate-y-8 opacity-0'
-      }`}
-      style={{ transitionDelay: `${index * 100}ms` }}
-    >
-      <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-500 transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
-        {info.icon}
-      </div>
-      <div className="flex-1">
-        <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-neutral-500">
-          {language === 'fr' ? info.label : info.labelEn}
-        </p>
-        {info.link ? (
-          <a
-            href={info.link}
-            className="text-sm font-semibold text-ink transition-colors duration-300 hover:text-brand-600 focus:outline-none"
-            aria-label={language === 'fr' ? `Contact ${info.label}` : `Contact ${info.labelEn}`}
-          >
-            {info.value}
-          </a>
-        ) : (
-          <p className="text-sm font-semibold text-ink">
-            {info.value}
-          </p>
-        )}
-      </div>
-    </Card>
-  )
-}
+const RAIL_SECTIONS = [
+  ['hero', 'contact'],
+  ['form', 'form'],
+  ['faq', 'faq'],
+] as const
 
-// Composant pour un item FAQ individuel
-function FAQItem({ faq, index, isOpen, onToggle }: { faq: { question: string; answer: string }; index: number; isOpen: boolean; onToggle: () => void }) {
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.1 })
-  
+const FIELD_CLASS =
+  'w-full rounded-2xl border border-neutral-200 bg-[#f8fafd] px-4 py-3 text-sm text-ink transition-[border-color,background-color,box-shadow] duration-300 placeholder:text-neutral-400 hover:border-neutral-300 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-500/10'
+
+const LABEL_CLASS =
+  'mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500 transition-colors duration-300 group-focus-within/field:text-brand-600'
+
+function FAQItem({ faq, index, isOpen, onToggle }: { faq: FAQEntry; index: number; isOpen: boolean; onToggle: () => void }) {
+  const panelId = `faq-panel-${index}`
   return (
-    <div
-      ref={elementRef}
-      className={`group/faq relative overflow-hidden rounded-xl border-2 transition-all duration-500 ${
+    <li
+      className={`overflow-hidden rounded-2xl border transition-[border-color,box-shadow,background-color] duration-300 ${
         isOpen
-          ? 'border-brand-300 bg-gradient-to-br from-brand-50/80 to-white shadow-lg'
-          : 'border-neutral-200 bg-white hover:border-brand-200 hover:shadow-md'
-      } ${
-        isVisible
-          ? 'translate-y-0 opacity-100'
-          : 'translate-y-4 opacity-0'
+          ? 'border-brand-200 bg-white shadow-[0_20px_44px_-28px_rgba(0,113,252,0.45)]'
+          : 'border-brand-100/80 bg-white/80 hover:border-brand-200 hover:bg-white'
       }`}
-      style={{ transitionDelay: `${index * 50}ms` }}
     >
-      {/* Ligne décorative animée */}
-      <div className={`absolute top-0 left-0 h-1 bg-gradient-to-r from-brand-500 to-brand-300 transition-all duration-500 ${
-        isOpen ? 'w-full' : 'w-0'
-      }`} />
-      
-      {/* Gradient au hover */}
-      <div className="absolute inset-0 bg-gradient-to-br from-brand-500/5 via-transparent to-brand-100/10 opacity-0 transition-opacity duration-500 group-hover/faq:opacity-100" />
-      
       <button
+        type="button"
         onClick={onToggle}
-        className="relative flex w-full items-center justify-between gap-4 p-4 text-left transition-all duration-300 hover:bg-brand-50/30"
         aria-expanded={isOpen}
+        aria-controls={panelId}
+        className="flex w-full items-start gap-4 p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500/40 md:p-6"
       >
-        <div className="flex flex-1 items-start gap-3">
-          <div className={`mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg font-display text-sm font-bold shadow-sm transition-all duration-300 ${
-            isOpen
-              ? 'bg-gradient-to-br from-brand-500 to-brand-600 text-white scale-110 rotate-6'
-              : 'bg-brand-50 text-brand-600 group-hover/faq:bg-brand-100 group-hover/faq:scale-105'
-          }`}>
-            {index + 1}
-          </div>
-          <h4 className={`flex-1 font-semibold leading-snug transition-all duration-300 ${
-            isOpen ? 'text-brand-700 text-base' : 'text-ink text-sm'
-          }`}>
-            {faq.question}
-          </h4>
-        </div>
-        <div className={`flex-shrink-0 rounded-lg p-1 transition-all duration-300 ${
-          isOpen ? 'bg-brand-100 rotate-180' : 'bg-white border border-neutral-200 group-hover/faq:bg-brand-50'
-        }`}>
-          <ChevronDownIcon className={`h-5 w-5 transition-colors duration-300 ${
-            isOpen ? 'text-brand-600' : 'text-neutral-600'
-          }`} />
-        </div>
+        <span
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-display text-xs transition-colors duration-300 ${
+            isOpen ? 'bg-brand-500 text-white' : 'bg-brand-50 text-brand-600 ring-1 ring-brand-100'
+          }`}
+        >
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <span className={`flex-1 pt-1 font-semibold leading-snug ${isOpen ? 'text-brand-700' : 'text-ink'}`}>{faq.question}</span>
+        <ChevronDownIcon
+          className={`mt-1 h-5 w-5 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-brand-600' : 'text-neutral-400'}`}
+        />
       </button>
-      
-      {/* Contenu de la réponse */}
-      <div className={`overflow-hidden transition-all duration-500 ${
-        isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-      }`}>
-        <div className="px-4 pb-4 pt-0">
-          <p className="text-sm leading-relaxed text-neutral-600">
-            {faq.answer}
-          </p>
+      <div
+        id={panelId}
+        className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+      >
+        <div className="overflow-hidden">
+          <p className="px-5 pb-6 pl-[4.25rem] text-sm leading-relaxed text-neutral-600 md:px-6 md:pl-[4.5rem]">{faq.answer}</p>
         </div>
       </div>
-    </div>
+    </li>
   )
 }
 
 function FAQAccordion({ faqs }: { faqs: FAQEntry[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index)
-  }
-
   return (
-    <div className="space-y-3">
+    <ul data-stagger className="space-y-3">
       {faqs.map((faq, index) => (
         <FAQItem
-          key={index}
+          key={faq.question}
           faq={faq}
           index={index}
           isOpen={openIndex === index}
-          onToggle={() => toggleFAQ(index)}
+          onToggle={() => setOpenIndex(openIndex === index ? null : index)}
         />
       ))}
-    </div>
+    </ul>
   )
 }
 
 function Contact() {
-  const { language } = useLanguage()
+  const { language, t } = useLanguage()
+  const fr = language === 'fr'
   const seo = getSEOData('/contact', language)
   const faqs = getContactFaqs(language)
+  const railSections = RAIL_SECTIONS.map(([id, key]) => ({ id, label: t(`nav.sections.${key}`) }))
+  const whatsappUrl = buildWhatsAppChatUrl(
+    companyInfo.contact.phone,
+    fr ? 'Bonjour KOBE Corporation, je souhaite parler d’un projet.' : 'Hello KOBE Corporation, I would like to discuss a project.',
+  )
   const contactStructuredData = [
     {
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
-      name: language === 'fr' ? 'Contact KOBE Corporation' : 'KOBE Corporation Contact',
+      name: fr ? 'Contact KOBE Corporation' : 'KOBE Corporation Contact',
       url: `https://www.kobecorporation.com/${language}/contact`,
       description: seo.description,
       inLanguage: language,
@@ -181,7 +134,7 @@ function Contact() {
       })),
     },
   ]
-  
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -218,9 +171,15 @@ function Contact() {
     { value: 'discuss', label: 'À discuter', labelEn: 'To discuss' },
   ]
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
+  const socials = [
+    { href: whatsappUrl, label: fr ? 'WhatsApp — discuter' : 'WhatsApp — chat', Icon: WhatsAppIcon, tone: 'hover:bg-[#25D366]' },
+    { href: companyInfo.social.facebook, label: 'Facebook', Icon: FacebookIcon, tone: 'hover:bg-[#1877F2]' },
+    { href: companyInfo.social.linkedin, label: 'LinkedIn', Icon: LinkedInIcon, tone: 'hover:bg-[#0A66C2]' },
+    { href: companyInfo.social.instagram, label: 'Instagram', Icon: InstagramIcon, tone: 'hover:bg-[#E4405F]' },
+    { href: companyInfo.social.x, label: 'X (Twitter)', Icon: XIcon, tone: 'hover:bg-white hover:!text-ink' },
+  ]
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target
     if (type === 'checkbox') {
       const checked = (e.target as HTMLInputElement).checked
@@ -282,425 +241,419 @@ function Contact() {
 
   return (
     <>
-      <SEO
-        title={seo.title}
-        description={seo.description}
-        keywords={seo.keywords}
-        structuredData={contactStructuredData}
-      />
-    <div className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 md:pb-20 lg:px-8">
-      <PageHero
-        badge={language === 'fr' ? 'Contactez-Nous' : 'Contact Us'}
-        badgeIcon={<RocketLaunchIcon className="h-4 w-4 animate-pulse" />}
-        title={language === 'fr' ? 'Contactez-Nous' : 'Contact Us'}
-        subtitle={
-          language === 'fr'
+      <SEO title={seo.title} description={seo.description} keywords={seo.keywords} structuredData={contactStructuredData} />
+      <PageScrollPolish skipIds={[]} bandSelectors={[]} />
+      <SectionRail sections={railSections} />
+
+      <PageIntro
+        eyebrow={fr ? 'Contactez-nous' : 'Contact us'}
+        title={
+          fr ? (
+            <>
+              Parlons de votre <Accent>projet</Accent>
+            </>
+          ) : (
+            <>
+              Let’s talk about your <Accent>project</Accent>
+            </>
+          )
+        }
+        lead={
+          fr
             ? 'Parlons de votre projet : nous répondons rapidement et vous accompagnons de l’idée à la mise en ligne.'
             : 'Let’s talk about your project: we respond quickly and support you from idea to launch.'
         }
         description={
-          language === 'fr'
-            ? 'Discutons de votre projet, explorons vos besoins et découvrons ensemble comment nous pouvons vous accompagner vers le succès. Notre équipe d\'experts est prête à écouter vos défis et à proposer des solutions sur mesure qui correspondent à vos objectifs.'
-            : 'Let\'s discuss your project, explore your needs and discover together how we can support you towards success. Our team of experts is ready to listen to your challenges and propose tailor-made solutions that match your objectives.'
+          fr
+            ? 'Discutons de votre projet, explorons vos besoins et découvrons ensemble comment nous pouvons vous accompagner vers le succès.'
+            : 'Let’s discuss your project, explore your needs and discover together how we can support you towards success.'
         }
-      />
-
-      {/* Layout principal : Formulaire + Informations */}
-      <div className="grid gap-12 lg:grid-cols-3 mb-16">
-        {/* Formulaire de Contact amélioré - Prend plus d'espace */}
-        <div className="lg:col-span-2">
-          <Card elevation="lg" className="group relative p-8 md:p-10">
-
-            <div className="relative">
-              <h2 className="mb-6 font-display text-2xl text-ink md:text-3xl">
-                {language === 'fr' ? 'Envoyez-nous un message' : 'Send us a message'}
-              </h2>
-
-              {/* Message de succès amélioré */}
-              {submitStatus === 'success' && (
-                <div className="mb-6 flex items-center gap-3 rounded-xl bg-green-50 p-4 text-sm text-green-800 shadow-sm transition-all duration-500">
-                  <CheckCircleIcon className="h-5 w-5 flex-shrink-0 text-green-600" />
-                  <div>
-                    <p className="font-semibold">
-                      {language === 'fr'
-                        ? 'Message envoyé avec succès !'
-                        : 'Message sent successfully!'}
-                    </p>
-                    <p className="text-xs text-green-700">
-                      {language === 'fr'
-                        ? 'Nous vous répondrons sous 24h.'
-                        : 'We will respond within 24h.'}
-                    </p>
-                  </div>
+        mascotSrc={BRAND_MASCOT_CONTACT_PATH}
+        actions={
+          <>
+            <a
+              href="#form"
+              onClick={(event) => {
+                if (scrollToSection('form')) event.preventDefault()
+              }}
+              className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold ${INTRO_PRIMARY_BUTTON}`}
+            >
+              {fr ? 'Écrire un message' : 'Write a message'}
+              <ArrowDownIcon className="h-4 w-4" />
+            </a>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={INTRO_SECONDARY_BUTTON}>
+              <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+              {fr ? 'Discuter sur WhatsApp' : 'Chat on WhatsApp'}
+            </a>
+          </>
+        }
+      >
+        <ul data-stagger className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-6">
+          {contactInfo.map((info) => {
+            const label = fr ? info.label : info.labelEn
+            const content = (
+              <>
+                <CardGlow />
+                <IconChip>{info.icon}</IconChip>
+                <div className="relative min-w-0">
+                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-neutral-500">{label}</p>
+                  <p className="mt-1 break-words text-sm font-semibold text-ink">{info.value}</p>
                 </div>
-              )}
+              </>
+            )
+            return (
+              <li key={info.label} className="flex">
+                {info.link ? (
+                  <a
+                    href={info.link}
+                    target={info.link.startsWith('http') ? '_blank' : undefined}
+                    rel={info.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    aria-label={`${label} : ${info.value}`}
+                    className={`${LIGHT_CARD} flex w-full items-center gap-4 p-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40`}
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div className={`${LIGHT_CARD} flex w-full items-center gap-4 p-5`}>{content}</div>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      </PageIntro>
 
-              {/* Message d'erreur */}
-              {submitStatus === 'error' && (
-                <div className="mb-6 flex items-center gap-3 rounded-xl bg-red-50 p-4 text-sm text-red-900 shadow-sm">
-                  <XCircleIcon className="h-5 w-5 flex-shrink-0 text-red-600" />
-                  <div>
-                    <p className="font-semibold">
-                      {submitErrorKind === 'not_configured'
-                        ? language === 'fr'
-                          ? 'Envoi non configuré pour le moment'
-                          : 'Sending is not configured yet'
-                        : language === 'fr'
-                          ? 'Envoi impossible'
-                          : 'Could not send message'}
-                    </p>
-                    <p className="text-xs text-red-800">
-                      {language === 'fr'
-                        ? 'Réessayez plus tard, ou contactez-nous par email / WhatsApp.'
-                        : 'Please try again later, or reach us by email / WhatsApp.'}
-                    </p>
-                  </div>
+      <PageSection id="form" tone="white">
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+          <div
+            data-home-panel
+            className="relative overflow-hidden rounded-[1.75rem] border border-brand-100/90 bg-white p-6 shadow-[0_20px_50px_-28px_rgba(0,113,252,0.35)] sm:p-8 md:p-10 lg:col-span-8"
+          >
+            <SectionHeading
+              align="left"
+              eyebrow={fr ? 'Formulaire' : 'Form'}
+              title={
+                fr ? (
+                  <>
+                    Envoyez-nous un <Accent>message</Accent>
+                  </>
+                ) : (
+                  <>
+                    Send us a <Accent>message</Accent>
+                  </>
+                )
+              }
+            />
+
+            {submitStatus === 'success' && (
+              <div role="status" className="mt-6 flex items-center gap-3 rounded-2xl bg-green-50 p-4 text-sm text-green-800 ring-1 ring-green-200">
+                <CheckCircleIcon className="h-5 w-5 flex-shrink-0 text-green-600" />
+                <div>
+                  <p className="font-semibold">{fr ? 'Message envoyé avec succès !' : 'Message sent successfully!'}</p>
+                  <p className="text-xs text-green-700">{fr ? 'Nous vous répondrons sous 24h.' : 'We will respond within 24h.'}</p>
                 </div>
-              )}
+              </div>
+            )}
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Honeypot anti-spam — invisible pour les humains */}
-                <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true">
-                  <label htmlFor="website">Website</label>
+            {submitStatus === 'error' && (
+              <div role="alert" className="mt-6 flex items-center gap-3 rounded-2xl bg-red-50 p-4 text-sm text-red-900 ring-1 ring-red-200">
+                <XCircleIcon className="h-5 w-5 flex-shrink-0 text-red-600" />
+                <div>
+                  <p className="font-semibold">
+                    {submitErrorKind === 'not_configured'
+                      ? fr
+                        ? 'Envoi non configuré pour le moment'
+                        : 'Sending is not configured yet'
+                      : fr
+                        ? 'Envoi impossible'
+                        : 'Could not send message'}
+                  </p>
+                  <p className="text-xs text-red-800">
+                    {fr
+                      ? 'Réessayez plus tard, ou contactez-nous par email / WhatsApp.'
+                      : 'Please try again later, or reach us by email / WhatsApp.'}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="relative mt-8 space-y-5">
+              {/* Honeypot anti-spam — invisible pour les humains */}
+              <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true">
+                <label htmlFor="website">Website</label>
+                <input
+                  type="text"
+                  id="website"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.website}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <div className="grid gap-5 md:grid-cols-2">
+                <div className="group/field">
+                  <label htmlFor="name" className={LABEL_CLASS}>
+                    {fr ? 'Nom complet' : 'Full name'} *
+                  </label>
                   <input
                     type="text"
-                    id="website"
-                    name="website"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={formData.website}
-                    onChange={handleChange}
-                  />
-                </div>
-
-                <div className="grid gap-6 md:grid-cols-2">
-                  <div className="group/field">
-                    <label
-                      htmlFor="name"
-                      className="mb-2 block text-sm font-medium text-ink transition-colors duration-300 group-focus-within/field:text-brand-600"
-                    >
-                      {language === 'fr' ? 'Nom complet' : 'Full name'} *
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      className="w-full rounded-xl border-2 border-neutral-200 bg-white px-4 py-3 text-sm text-ink transition-all duration-300 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 group-hover/field:border-neutral-300"
-                      placeholder={language === 'fr' ? 'Votre nom' : 'Your name'}
-                    />
-                  </div>
-                  <div className="group/field">
-                    <label
-                      htmlFor="email"
-                      className="mb-2 block text-sm font-medium text-ink transition-colors duration-300 group-focus-within/field:text-brand-600"
-                    >
-                      Email *
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      className="w-full rounded-xl border-2 border-neutral-200 bg-white px-4 py-3 text-sm text-ink transition-all duration-300 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 group-hover/field:border-neutral-300"
-                      placeholder="votre@email.com"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid gap-6 md:grid-cols-2">
-                  <div className="group/field">
-                    <label
-                      htmlFor="phone"
-                      className="mb-2 block text-sm font-medium text-ink transition-colors duration-300 group-focus-within/field:text-brand-600"
-                    >
-                      {language === 'fr' ? 'Téléphone' : 'Phone'}
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className="w-full rounded-xl border-2 border-neutral-200 bg-white px-4 py-3 text-sm text-ink transition-all duration-300 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 group-hover/field:border-neutral-300"
-                      placeholder="+237 XXX XXX XXX"
-                    />
-                  </div>
-                  <div className="group/field">
-                    <label
-                      htmlFor="company"
-                      className="mb-2 block text-sm font-medium text-ink transition-colors duration-300 group-focus-within/field:text-brand-600"
-                    >
-                      {language === 'fr' ? 'Entreprise' : 'Company'}
-                    </label>
-                    <input
-                      type="text"
-                      id="company"
-                      name="company"
-                      value={formData.company}
-                      onChange={handleChange}
-                      className="w-full rounded-xl border-2 border-neutral-200 bg-white px-4 py-3 text-sm text-ink transition-all duration-300 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 group-hover/field:border-neutral-300"
-                      placeholder={language === 'fr' ? 'Nom de votre entreprise' : 'Company name'}
-                    />
-                  </div>
-                </div>
-
-                <div className="grid gap-6 md:grid-cols-2">
-                  <div className="group/field">
-                    <label
-                      htmlFor="projectType"
-                      className="mb-2 block text-sm font-medium text-ink transition-colors duration-300 group-focus-within/field:text-brand-600"
-                    >
-                      {language === 'fr' ? 'Type de projet' : 'Project type'}
-                    </label>
-                    <select
-                      id="projectType"
-                      name="projectType"
-                      value={formData.projectType}
-                      onChange={handleChange}
-                      className="w-full rounded-xl border-2 border-neutral-200 bg-white px-4 py-3 text-sm text-ink transition-all duration-300 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 group-hover/field:border-neutral-300"
-                    >
-                      <option value="">
-                        {language === 'fr' ? 'Sélectionner...' : 'Select...'}
-                      </option>
-                      {projectTypes.map((type) => (
-                        <option key={type.value} value={type.value}>
-                          {language === 'fr' ? type.label : type.labelEn}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="group/field">
-                    <label
-                      htmlFor="budget"
-                      className="mb-2 block text-sm font-medium text-ink transition-colors duration-300 group-focus-within/field:text-brand-600"
-                    >
-                      {language === 'fr' ? 'Budget estimé' : 'Estimated budget'}
-                    </label>
-                    <select
-                      id="budget"
-                      name="budget"
-                      value={formData.budget}
-                      onChange={handleChange}
-                      className="w-full rounded-xl border-2 border-neutral-200 bg-white px-4 py-3 text-sm text-ink transition-all duration-300 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 group-hover/field:border-neutral-300"
-                    >
-                      <option value="">
-                        {language === 'fr' ? 'Sélectionner...' : 'Select...'}
-                      </option>
-                      {budgetRanges.map((range) => (
-                        <option key={range.value} value={range.value}>
-                          {language === 'fr' ? range.label : range.labelEn}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="group/field">
-                  <label
-                    htmlFor="message"
-                    className="mb-2 block text-sm font-medium text-ink transition-colors duration-300 group-focus-within/field:text-brand-600"
-                  >
-                    {language === 'fr' ? 'Message' : 'Message'} *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
+                    id="name"
+                    name="name"
                     required
-                    rows={6}
-                    value={formData.message}
+                    autoComplete="name"
+                    value={formData.name}
                     onChange={handleChange}
-                    className="w-full rounded-xl border-2 border-neutral-200 bg-white px-4 py-3 text-sm text-ink transition-all duration-300 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 group-hover/field:border-neutral-300 resize-none"
-                    placeholder={language === 'fr' ? 'Décrivez votre projet...' : 'Describe your project...'}
+                    className={FIELD_CLASS}
+                    placeholder={fr ? 'Votre nom' : 'Your name'}
                   />
                 </div>
-
                 <div className="group/field">
-                  <label
-                    htmlFor="attachment"
-                    className="mb-2 flex items-center gap-2 text-sm font-medium text-ink transition-colors duration-300 group-focus-within/field:text-brand-600"
-                  >
-                    <PaperClipIcon className="h-4 w-4" />
-                    {language === 'fr'
-                      ? 'Pièce jointe (optionnel)'
-                      : 'Attachment (optional)'}
+                  <label htmlFor="email" className={LABEL_CLASS}>
+                    Email *
                   </label>
-                  <div className="relative">
-                    <input
-                      type="file"
-                      id="attachment"
-                      name="attachment"
-                      onChange={handleFileChange}
-                      className="w-full rounded-xl border-2 border-neutral-200 bg-white px-4 py-3 text-sm text-ink transition-all duration-300 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 group-hover/field:border-neutral-300 file:mr-4 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand-600 hover:file:bg-brand-100"
-                    />
-                    {formData.attachment && (
-                      <p className="mt-2 text-xs text-neutral-600">
-                        {language === 'fr' ? 'Fichier sélectionné :' : 'Selected file:'} {formData.attachment.name}
-                      </p>
-                    )}
-                    <p className="mt-2 text-xs text-neutral-500">
-                      {language === 'fr'
-                        ? 'Le nom du fichier est transmis avec le message ; pour envoyer le fichier, utilisez email ou WhatsApp.'
-                        : 'The file name is sent with the message; to send the file itself, use email or WhatsApp.'}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
                   <input
-                    type="checkbox"
-                    id="consent"
-                    name="consent"
+                    type="email"
+                    id="email"
+                    name="email"
                     required
-                    checked={formData.consent}
+                    autoComplete="email"
+                    value={formData.email}
                     onChange={handleChange}
-                    className="mt-1 h-4 w-4 rounded border-neutral-300 text-brand-500 transition-all duration-300 focus:ring-2 focus:ring-brand-500/20"
+                    className={FIELD_CLASS}
+                    placeholder="votre@email.com"
                   />
-                  <label
-                    htmlFor="consent"
-                    className="text-sm leading-relaxed text-neutral-600"
-                  >
-                    {language === 'fr' ? (
-                      <>
-                        J'accepte que mes données soient utilisées pour me
-                        recontacter *
-                      </>
-                    ) : (
-                      <>I agree that my data be used to contact me back *</>
-                    )}
-                  </label>
                 </div>
+              </div>
 
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="lg"
-                  className="w-full"
-                  disabled={isSubmitting}
-                  icon={!isSubmitting ? <RocketLaunchIcon className="h-4 w-4" /> : undefined}
-                  iconPosition="right"
+              <div className="grid gap-5 md:grid-cols-2">
+                <div className="group/field">
+                  <label htmlFor="phone" className={LABEL_CLASS}>
+                    {fr ? 'Téléphone' : 'Phone'}
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    autoComplete="tel"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className={FIELD_CLASS}
+                    placeholder="+237 XXX XXX XXX"
+                  />
+                </div>
+                <div className="group/field">
+                  <label htmlFor="company" className={LABEL_CLASS}>
+                    {fr ? 'Entreprise' : 'Company'}
+                  </label>
+                  <input
+                    type="text"
+                    id="company"
+                    name="company"
+                    autoComplete="organization"
+                    value={formData.company}
+                    onChange={handleChange}
+                    className={FIELD_CLASS}
+                    placeholder={fr ? 'Nom de votre entreprise' : 'Company name'}
+                  />
+                </div>
+              </div>
+
+              <div className="grid gap-5 md:grid-cols-2">
+                <div className="group/field">
+                  <label htmlFor="projectType" className={LABEL_CLASS}>
+                    {fr ? 'Type de projet' : 'Project type'}
+                  </label>
+                  <select id="projectType" name="projectType" value={formData.projectType} onChange={handleChange} className={FIELD_CLASS}>
+                    <option value="">{fr ? 'Sélectionner...' : 'Select...'}</option>
+                    {projectTypes.map((type) => (
+                      <option key={type.value} value={type.value}>
+                        {fr ? type.label : type.labelEn}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="group/field">
+                  <label htmlFor="budget" className={LABEL_CLASS}>
+                    {fr ? 'Budget estimé' : 'Estimated budget'}
+                  </label>
+                  <select id="budget" name="budget" value={formData.budget} onChange={handleChange} className={FIELD_CLASS}>
+                    <option value="">{fr ? 'Sélectionner...' : 'Select...'}</option>
+                    {budgetRanges.map((range) => (
+                      <option key={range.value} value={range.value}>
+                        {fr ? range.label : range.labelEn}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="group/field">
+                <label htmlFor="message" className={LABEL_CLASS}>
+                  Message *
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows={6}
+                  value={formData.message}
+                  onChange={handleChange}
+                  className={`${FIELD_CLASS} resize-none`}
+                  placeholder={fr ? 'Décrivez votre projet...' : 'Describe your project...'}
+                />
+              </div>
+
+              <div className="group/field">
+                <label htmlFor="attachment" className={`${LABEL_CLASS} flex items-center gap-2`}>
+                  <PaperClipIcon className="h-4 w-4" />
+                  {fr ? 'Pièce jointe (optionnel)' : 'Attachment (optional)'}
+                </label>
+                <input
+                  type="file"
+                  id="attachment"
+                  name="attachment"
+                  onChange={handleFileChange}
+                  className={`${FIELD_CLASS} file:mr-4 file:rounded-full file:border-0 file:bg-brand-50 file:px-4 file:py-1.5 file:text-sm file:font-semibold file:text-brand-600 hover:file:bg-brand-100`}
+                />
+                {formData.attachment && (
+                  <p className="mt-2 text-xs text-neutral-600">
+                    {fr ? 'Fichier sélectionné :' : 'Selected file:'} {formData.attachment.name}
+                  </p>
+                )}
+                <p className="mt-2 text-xs text-neutral-500">
+                  {fr
+                    ? 'Le nom du fichier est transmis avec le message ; pour envoyer le fichier, utilisez email ou WhatsApp.'
+                    : 'The file name is sent with the message; to send the file itself, use email or WhatsApp.'}
+                </p>
+              </div>
+
+              <label
+                htmlFor="consent"
+                className="flex cursor-pointer items-start gap-3 rounded-2xl border border-neutral-200 bg-[#f8fafd] p-4 transition-colors duration-300 hover:border-brand-200"
+              >
+                <input
+                  type="checkbox"
+                  id="consent"
+                  name="consent"
+                  required
+                  checked={formData.consent}
+                  onChange={handleChange}
+                  className="mt-0.5 h-4 w-4 rounded border-neutral-300 text-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                />
+                <span className="text-sm leading-relaxed text-neutral-600">
+                  {fr ? "J'accepte que mes données soient utilisées pour me recontacter *" : 'I agree that my data be used to contact me back *'}
+                </span>
+              </label>
+
+              <Button
+                type="submit"
+                variant="primary"
+                size="lg"
+                className="w-full justify-center !rounded-2xl !border-0 !bg-accent-400 !text-ink shadow-[0_14px_36px_-12px_rgba(253,192,2,0.6)] hover:!bg-accent-300 disabled:opacity-70"
+                disabled={isSubmitting}
+                icon={!isSubmitting ? <RocketLaunchIcon className="h-4 w-4" /> : undefined}
+                iconPosition="right"
+              >
+                {isSubmitting ? (
+                  <>
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-ink border-t-transparent" />
+                    {fr ? 'Envoi en cours...' : 'Sending...'}
+                  </>
+                ) : fr ? (
+                  'Envoyer le message'
+                ) : (
+                  'Send message'
+                )}
+              </Button>
+            </form>
+          </div>
+
+          <aside className="lg:col-span-4">
+            <div
+              data-home-panel
+              className="relative overflow-hidden rounded-[1.75rem] border border-white/[0.08] p-6 text-white shadow-[0_40px_90px_-40px_rgba(0,60,180,0.7)] sm:p-8 lg:sticky lg:top-28"
+            >
+              <NightDecor />
+              <div className="relative">
+                <p className="inline-flex items-center gap-3 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-accent-400">
+                  <span className="h-px w-7 bg-accent-400" aria-hidden="true" />
+                  {fr ? 'Suivez-nous' : 'Follow us'}
+                </p>
+                <p className="mt-4 font-display text-2xl leading-snug">
+                  {fr ? 'Restez au fil de nos actualités.' : 'Keep up with our news.'}
+                </p>
+
+                <ul className="mt-6 flex flex-wrap gap-2.5">
+                  {socials.map(({ href, label, Icon, tone }) => (
+                    <li key={label}>
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={label}
+                        title={label}
+                        className={`flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-transparent hover:shadow-lg ${tone}`}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href={companyInfo.social.whatsappChannel}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent-400 transition-colors hover:text-accent-300"
                 >
-                  {isSubmitting ? (
+                  {fr ? 'Suivre le canal WhatsApp (annonces)' : 'Follow the WhatsApp channel (announcements)'}
+                  <ArrowTopRightOnSquareIcon className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+
+                <div className="mt-8 flex items-start gap-3 border-t border-white/[0.08] pt-6">
+                  <ClockIcon className="mt-0.5 h-5 w-5 shrink-0 text-brand-300" />
+                  <p className="text-sm leading-relaxed text-white/70">
+                    {fr
+                      ? 'Réponse sous 24 h en règle générale, avec un suivi prioritaire selon l’urgence de votre demande.'
+                      : 'Response within 24 hours as a rule, with priority follow-up based on the urgency of your request.'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </PageSection>
+
+      <PageSection id="faq" tone="paper">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <SectionHeading
+                align="left"
+                eyebrow="FAQ"
+                title={
+                  fr ? (
                     <>
-                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                      {language === 'fr' ? 'Envoi en cours...' : 'Sending...'}
+                      Questions <Accent>fréquentes</Accent>
                     </>
                   ) : (
-                    language === 'fr' ? 'Envoyer le message' : 'Send message'
-                  )}
-                </Button>
-              </form>
-            </div>
-          </Card>
-        </div>
-
-        {/* Informations de Contact avec animations - Colonne droite */}
-        <div className="space-y-6">
-          <div>
-            <h2 className="mb-6 font-display text-2xl text-ink md:text-3xl">
-              {language === 'fr' ? 'Informations de Contact' : 'Contact Information'}
-            </h2>
-            <div className="space-y-4">
-              {contactInfo.map((info, index) => (
-                <ContactInfoCard key={index} info={info} index={index} language={language} />
-              ))}
+                    <>
+                      Frequently asked <Accent>questions</Accent>
+                    </>
+                  )
+                }
+                description={
+                  fr ? 'Une autre question ? Écrivez-nous via le formulaire ou WhatsApp.' : 'Another question? Write to us via the form or WhatsApp.'
+                }
+              />
             </div>
           </div>
-
-          {/* Réseaux Sociaux améliorés */}
-          <div>
-            <h3 className="mb-4 text-sm font-semibold text-ink">
-              {language === 'fr' ? 'Suivez-Nous' : 'Follow Us'}
-            </h3>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={buildWhatsAppChatUrl(
-                  companyInfo.contact.phone,
-                  language === 'fr'
-                    ? 'Bonjour KOBE Corporation, je souhaite parler d’un projet.'
-                    : 'Hello KOBE Corporation, I would like to discuss a project.',
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/social flex h-12 w-12 items-center justify-center rounded-xl bg-[#25D366]/10 text-[#25D366] transition-all duration-300 hover:scale-110 hover:bg-[#25D366] hover:text-white hover:shadow-lg"
-                aria-label={language === 'fr' ? 'WhatsApp — discuter' : 'WhatsApp — chat'}
-                title={language === 'fr' ? 'Discuter sur WhatsApp' : 'Chat on WhatsApp'}
-              >
-                <WhatsAppIcon className="h-6 w-6 transition-transform duration-300 group-hover/social:scale-110" />
-              </a>
-              <a
-                href={companyInfo.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/social flex h-12 w-12 items-center justify-center rounded-xl bg-[#1877F2]/10 text-[#1877F2] transition-all duration-300 hover:scale-110 hover:bg-[#1877F2] hover:text-white hover:shadow-lg"
-                aria-label="Facebook"
-              >
-                <FacebookIcon className="h-6 w-6 transition-transform duration-300 group-hover/social:scale-110" />
-              </a>
-              <a
-                href={companyInfo.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/social flex h-12 w-12 items-center justify-center rounded-xl bg-[#0A66C2]/10 text-[#0A66C2] transition-all duration-300 hover:scale-110 hover:bg-[#0A66C2] hover:text-white hover:shadow-lg"
-                aria-label="LinkedIn"
-              >
-                <LinkedInIcon className="h-6 w-6 transition-transform duration-300 group-hover/social:scale-110" />
-              </a>
-              <a
-                href={companyInfo.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/social flex h-12 w-12 items-center justify-center rounded-xl bg-[#E4405F]/10 text-[#E4405F] transition-all duration-300 hover:scale-110 hover:bg-[#E4405F] hover:text-white hover:shadow-lg"
-                aria-label="Instagram"
-              >
-                <InstagramIcon className="h-6 w-6 transition-transform duration-300 group-hover/social:scale-110" />
-              </a>
-              <a
-                href={companyInfo.social.x}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/social flex h-12 w-12 items-center justify-center rounded-xl bg-neutral-900/10 text-neutral-900 transition-all duration-300 hover:scale-110 hover:bg-neutral-900 hover:text-white hover:shadow-lg"
-                aria-label="X (Twitter)"
-                title="X (Twitter)"
-              >
-                <XIcon className="h-6 w-6 transition-transform duration-300 group-hover/social:scale-110" />
-              </a>
-            </div>
-            <a
-              href={companyInfo.social.whatsappChannel}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex text-xs font-medium text-brand-600 underline-offset-2 hover:underline"
-            >
-              {language === 'fr'
-                ? 'Suivre le canal WhatsApp (annonces)'
-                : 'Follow the WhatsApp channel (announcements)'}
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* FAQ Interactive avec accordéon - En bas verticalement sur grands écrans */}
-      <section className="mt-16">
-        <Card elevation="lg" className="group relative p-8 md:p-12">
-          <div className="relative">
-            <div className="mb-8 flex items-center gap-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 text-white shadow-lg">
-                <QuestionMarkCircleIcon className="h-6 w-6" />
-              </div>
-              <h2 className="font-display text-2xl text-ink md:text-3xl">
-                {language === 'fr' ? 'Questions Fréquentes' : 'Frequently Asked Questions'}
-              </h2>
-            </div>
+          <div className="lg:col-span-8">
             <FAQAccordion faqs={faqs} />
           </div>
-        </Card>
-      </section>
-    </div>
+        </div>
+      </PageSection>
     </>
   )
 }
