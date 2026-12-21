@@ -102,7 +102,7 @@ function EcosystemPrograms() {
             } ${
               isNight
                 ? 'bg-night-bg text-[#f3f6fa]'
-                : 'section-band-paper bg-white text-ink'
+                : 'bg-[#f4f8fc] text-ink'
             }`}
           >
             {showIntro && (
@@ -111,10 +111,14 @@ function EcosystemPrograms() {
             {isNight ? (
               <NightDecor idPrefix={`eco-prog-${programme.id}-hex`} />
             ) : (
-              <div
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_0%_0%,rgba(0,113,252,0.07),transparent_45%),radial-gradient(ellipse_at_100%_100%,rgba(253,192,2,0.05),transparent_40%)]"
-                aria-hidden="true"
-              />
+              <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+                <OptimizedImage
+                  src="/assets/brand/missions/missions-section-bg.jpg"
+                  alt=""
+                  skipDerivedFormats
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
             )}
 
             <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -40,12 +40,16 @@ function EcosystemNarrative() {
   return (
     <section
       id="overview"
-      className="section-band section-band-paper relative scroll-mt-24 overflow-hidden bg-white pb-12 pt-8 md:pb-24 md:pt-14"
+      className="section-band relative scroll-mt-24 overflow-hidden bg-[#f4f8fc] pb-12 pt-8 md:pb-24 md:pt-14"
     >
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_0%_0%,rgba(0,113,252,0.08),transparent_45%),radial-gradient(ellipse_at_100%_20%,rgba(253,192,2,0.06),transparent_40%)]"
-        aria-hidden="true"
-      />
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <OptimizedImage
+          src="/assets/brand/missions/missions-section-bg.jpg"
+          alt=""
+          skipDerivedFormats
+          className="h-full w-full object-cover object-center"
+        />
+      </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div

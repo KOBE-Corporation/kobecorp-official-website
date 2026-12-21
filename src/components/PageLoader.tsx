@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useLanguage } from '../contexts/LanguageContext'
+import { BeeLoader } from './BeeLoader'
 
 interface PageLoaderProps {
   isLoading: boolean
@@ -6,6 +8,7 @@ interface PageLoaderProps {
 }
 
 export function PageLoader({ isLoading, onComplete }: PageLoaderProps) {
+  const { language } = useLanguage()
   const [isVisible, setIsVisible] = useState(false)
   const [shouldRender, setShouldRender] = useState(false)
 
@@ -43,32 +46,9 @@ export function PageLoader({ isLoading, onComplete }: PageLoaderProps) {
         WebkitBackfaceVisibility: 'hidden',
       }}
       aria-hidden={!isLoading}
-      aria-label="Chargement de la page"
     >
-      <div className="flex flex-col items-center gap-4 rounded-2xl border border-white/70 bg-white/80 px-6 py-5 shadow-soft">
-        {/* Spinner principal */}
-        <div className="relative h-16 w-16">
-          <div
-            className="absolute inset-0 animate-spin rounded-full border-4 border-brand-200 border-t-transparent"
-            style={{
-              animationDuration: '0.8s',
-              willChange: 'transform',
-            }}
-          />
-          <div
-            className="absolute inset-0 animate-spin rounded-full border-4 border-transparent border-t-brand-500"
-            style={{
-              animationDuration: '1.2s',
-              animationDirection: 'reverse',
-              willChange: 'transform',
-            }}
-          />
-        </div>
-        
-        {/* Texte de chargement optionnel */}
-        <p className="text-sm font-medium text-neutral-600 animate-pulse-soft">
-          Chargement...
-        </p>
+      <div className="rounded-3xl border border-white/70 bg-white/85 px-6 py-5 shadow-soft">
+        <BeeLoader size="sm" label={language === 'fr' ? 'Chargement de la page' : 'Loading page'} />
       </div>
     </div>
   )

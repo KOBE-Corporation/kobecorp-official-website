@@ -15,6 +15,9 @@ export const BRAND_FAVICON_PATH = '/favicon.png'
 /** Mascotte abeille officielle — Hero et moments de marque */
 export const BRAND_MASCOT_PATH = '/assets/brand/kobe-bee-mascot-original.png'
 
+/** Mascotte réduite (240px) — loader et splash, générée par scripts/generate-seo-assets.mjs */
+export const BRAND_MASCOT_LOADER_PATH = '/assets/brand/kobe-bee-loader.png'
+
 /** Visuel Mission — interface tech / Afrique (Home) */
 export const BRAND_MISSION_IMAGE_PATH = '/assets/brand/mission-africa-tech.jpg'
 

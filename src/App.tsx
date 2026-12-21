@@ -7,7 +7,11 @@ import ScrollToTop from './components/ScrollToTop'
 import CookieConsent from './components/CookieConsent'
 import AnalyticsConsent from './components/AnalyticsConsent'
 import { PageLoader } from './components/PageLoader'
+import { BeeLoader } from './components/BeeLoader'
+import { LoaderPreviewFab } from './components/dev/LoaderPreviewFab'
 import { useNavigation } from './contexts/NavigationContext'
+import { useLanguage } from './contexts/LanguageContext'
+import { hideBootSplash } from './utils/bootSplash'
 import { getPreferredLocale, isSupportedLocale, localizePath } from './utils/locale'
 import { LOCALIZED_PAGE_SEGMENTS } from './config/localizedRoutes'
 import type { LocalizedPageSegment } from './config/localizedRoutes'
@@ -77,8 +81,17 @@ const legacyPaths = [
   ...LOCALIZED_PAGE_SEGMENTS.map((segment) => `/${segment}`),
 ]
 
+/** Monté uniquement quand le contenu suspendu est prêt (frère de <Routes> dans le même Suspense). */
+function BootSplashDismiss() {
+  useEffect(() => {
+    hideBootSplash()
+  }, [])
+  return null
+}
+
 function AppContent() {
   const { isNavigating } = useNavigation()
+  const { language } = useLanguage()
 
   useEffect(() => {
     const nav = navigator as Navigator & {
@@ -113,13 +126,13 @@ function AppContent() {
         <Suspense
           fallback={
             <div className="pointer-events-none fixed inset-0 z-[95] flex items-center justify-center bg-gradient-to-b from-white/55 via-white/35 to-white/55 backdrop-blur-[1px]">
-              <div className="flex flex-col items-center gap-3 rounded-2xl border border-white/70 bg-white/80 px-6 py-5 shadow-soft">
-                <div className="h-10 w-10 animate-spin rounded-full border-4 border-brand-200 border-t-brand-500" />
-                <p className="text-sm font-medium text-neutral-600">Chargement...</p>
+              <div className="rounded-3xl border border-white/70 bg-white/85 px-6 py-5 shadow-soft">
+                <BeeLoader size="sm" label={language === 'fr' ? 'Chargement…' : 'Loading…'} />
               </div>
             </div>
           }
         >
+          <BootSplashDismiss />
           <Routes>
             <Route path="/" element={<RootRedirect />} />
 
@@ -172,6 +185,7 @@ function AppContent() {
       <Footer />
       <CookieConsent />
       <AnalyticsConsent />
+      {import.meta.env.DEV && <LoaderPreviewFab />}
     </div>
   )
 }
