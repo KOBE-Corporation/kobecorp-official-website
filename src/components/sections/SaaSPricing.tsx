@@ -1,5 +1,7 @@
+import { NavLink } from 'react-router-dom'
 import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline'
 import { useLanguage } from '../../contexts/LanguageContext'
+import { useLocalizedPath } from '../../hooks/useLocalizedPath'
 import { pricingPlans, type PricingPlan } from '../../data/pricingPlans'
 import { ListMark } from './page/ListMark'
 import { PageSection } from './page/PageSection'
@@ -101,6 +103,7 @@ function PricingCard({ plan, t }: { plan: PricingPlan; t: (path: string) => stri
 export function SaaSPricing() {
   const { t, language } = useLanguage()
   const fr = language === 'fr'
+  const localize = useLocalizedPath()
 
   return (
     <PageSection id="forfait-saas" tone="white">
@@ -136,6 +139,13 @@ export function SaaSPricing() {
         >
           pricing.kobecorporation.com
         </a>
+        <br />
+        <NavLink
+          to={localize('/contact?type=saas#form')}
+          className="mt-2 inline-block font-semibold text-brand-600 underline-offset-4 hover:underline"
+        >
+          {fr ? 'Une question sur un forfait ? Écrivez-nous' : 'A question about a plan? Write to us'}
+        </NavLink>
       </p>
     </PageSection>
   )

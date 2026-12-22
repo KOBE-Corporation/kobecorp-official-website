@@ -1,9 +1,12 @@
 import { useState, type FormEvent } from 'react'
+import { NavLink } from 'react-router-dom'
 import { useLanguage } from '../../contexts/LanguageContext'
+import { useLocalizedPath } from '../../hooks/useLocalizedPath'
 import { sendNewsletterEmail } from '../../utils/contactEmail'
 
 export function NewsletterSubscribe({ compact = false }: { compact?: boolean }) {
   const { language } = useLanguage()
+  const localize = useLocalizedPath()
   const [email, setEmail] = useState('')
   const [consent, setConsent] = useState(false)
   const [honeypot, setHoneypot] = useState('')
@@ -125,8 +128,16 @@ export function NewsletterSubscribe({ compact = false }: { compact?: boolean }) 
               className="cursor-pointer text-xs leading-relaxed text-night-muted"
             >
               {language === 'fr'
-                ? 'J’accepte de m’abonner à la newsletter KOBE et de recevoir des emails d’actualité. *'
-                : 'I agree to subscribe to the KOBE newsletter and receive news emails. *'}
+                ? 'J’accepte de m’abonner à la newsletter KOBE conformément à la '
+                : 'I agree to subscribe to the KOBE newsletter in accordance with the '}
+              <NavLink
+                to={localize('/privacy')}
+                onClick={(e) => e.stopPropagation()}
+                className="font-semibold text-accent-400 underline-offset-4 hover:underline"
+              >
+                {language === 'fr' ? 'Politique de confidentialité' : 'Privacy Policy'}
+              </NavLink>
+              {' *'}
             </label>
           </div>
         </form>

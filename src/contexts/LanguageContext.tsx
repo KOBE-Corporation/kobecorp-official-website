@@ -9,6 +9,8 @@ import {
   isSupportedLocale,
   switchLocaleInPath,
 } from '../utils/locale'
+import { canUsePreferenceStorage, LANGUAGE_STORAGE_KEY } from '../utils/cookieStorage'
+import { useCookies } from './CookieContext'
 
 interface LanguageContextType {
   language: Language
@@ -18,29 +20,10 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
-const canUseStorage = (): boolean => {
-  try {
-    const consent = localStorage.getItem('kobe-cookie-consent')
-    const prefs = localStorage.getItem('kobe-cookie-preferences')
-
-    if (consent === 'true' && prefs) {
-      try {
-        const parsed = JSON.parse(prefs)
-        return parsed.preferences === true
-      } catch {
-        return false
-      }
-    }
-    return false
-  } catch {
-    return false
-  }
-}
-
 function persistLanguage(lang: Language) {
-  if (!canUseStorage()) return
+  if (!canUsePreferenceStorage()) return
   try {
-    localStorage.setItem('kobe-language', lang)
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang)
   } catch {
     // ignore
   }
@@ -57,25 +40,24 @@ function getInitialLanguage(): Language {
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const location = useLocation()
   const navigate = useNavigate()
-  const [language, setLanguageState] = useState<Language>(getInitialLanguage)
+  const { hasConsented, preferences } = useCookies()
+  const [fallbackLanguage, setFallbackLanguage] = useState<Language>(getInitialLanguage)
 
-  // Sync langue ↔ URL + attribut html lang
+  const fromUrl = getLocaleFromPath(location.pathname)
+  const language: Language = fromUrl ?? fallbackLanguage
+
+  // Synchronise <html lang="..."> et persiste uniquement si la catégorie « Préférences » est acceptée
   useEffect(() => {
-    const fromUrl = getLocaleFromPath(location.pathname)
-    if (!fromUrl) return
-
-    setLanguageState((prev) => {
-      if (prev === fromUrl) return prev
-      persistLanguage(fromUrl)
-      return fromUrl
-    })
-    document.documentElement.lang = fromUrl
-  }, [location.pathname])
+    document.documentElement.lang = language
+    if (hasConsented && preferences.preferences) {
+      persistLanguage(language)
+    }
+  }, [language, hasConsented, preferences.preferences])
 
   const setLanguage = (lang: Language) => {
     if (!isSupportedLocale(lang) || lang === language) return
 
-    setLanguageState(lang)
+    setFallbackLanguage(lang)
     persistLanguage(lang)
     document.documentElement.lang = lang
 
@@ -97,6 +79,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useLanguage() {
   const context = useContext(LanguageContext)
   if (context === undefined) {

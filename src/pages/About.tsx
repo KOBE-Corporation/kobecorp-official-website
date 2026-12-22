@@ -38,6 +38,7 @@ import { CardGlow, IconChip, LIGHT_CARD, NIGHT_CARD, PageSection } from '../comp
 import { Accent, SectionHeading } from '../components/sections/page/SectionHeading'
 import { MarkedList } from '../components/sections/page/ListMark'
 import { CTA_PRIMARY_BUTTON, CTA_SECONDARY_LINK, PageCTA } from '../components/sections/page/PageCTA'
+import { ConsentMapEmbed } from '../components/ConsentMapEmbed'
 
 const RAIL_SECTIONS = [
   ['hero', 'home'],
@@ -700,16 +701,11 @@ function About() {
         />
         <div data-home-panel className="mt-10 grid gap-5 md:mt-14 lg:grid-cols-12 lg:gap-6">
           <div className="overflow-hidden rounded-[1.75rem] border border-white/[0.08] bg-[#0A1426] p-2 shadow-[0_40px_100px_-45px_rgba(0,113,252,0.6)] lg:col-span-7">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.8!2d11.5021!3d3.8480!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM8KwNTAnNTIuOCJOIDExwrAzMCcwNy42IkU!5e0!3m2!1sfr!2scm!4v1234567890"
-              width="100%"
-              height="400"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+            <ConsentMapEmbed
+              embedUrl={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3979.8!2d11.5021!3d3.8480!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM8KwNTAnNTIuOCJOIDExwrAzMCcwNy42IkU!5e0!3m2!1s${language}!2scm!4v1234567890`}
+              externalUrl="https://www.google.com/maps/search/?api=1&query=3.8480,11.5021"
               title={fr ? 'Localisation KOBE Corporation' : 'KOBE Corporation Location'}
-              className="h-[320px] w-full rounded-[1.35rem] md:h-[400px]"
+              addressLabel={companyInfo.address.full}
             />
           </div>
           <div className="grid gap-5 lg:col-span-5">

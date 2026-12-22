@@ -51,7 +51,10 @@ export async function loadEcosystemStats(): Promise<EcosystemStatsPayload> {
   const endpoint = import.meta.env.VITE_ECOSYSTEM_STATS_URL?.trim()
   if (!endpoint) return localEcosystemStats
 
-  const response = await fetch(endpoint, { headers: { Accept: 'application/json' } })
+  const response = await fetch(endpoint, {
+    headers: { Accept: 'application/json' },
+    credentials: 'omit',
+  })
   if (!response.ok) {
     throw new Error(`Ecosystem stats request failed (${response.status})`)
   }

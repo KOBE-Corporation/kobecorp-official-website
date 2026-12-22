@@ -1,4 +1,5 @@
 import type { Language } from './i18n'
+import { canUsePreferenceStorage, LANGUAGE_STORAGE_KEY } from './cookieStorage'
 
 export const SUPPORTED_LOCALES: Language[] = ['fr', 'en']
 export const DEFAULT_LOCALE: Language = 'en'
@@ -51,10 +52,14 @@ export function switchLocaleInPath(
   return `${localizePath(cleanPath, newLocale)}${search}${hash}`
 }
 
-/** Langue préférée : localStorage si choisi, sinon anglais par défaut */
+/** Langue préférée : localStorage uniquement si le consentement « Préférences » est actif, sinon anglais par défaut */
 export function getPreferredLocale(): Language {
+  if (!canUsePreferenceStorage()) {
+    return DEFAULT_LOCALE
+  }
+
   try {
-    const saved = localStorage.getItem('kobe-language')
+    const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY)
     if (isSupportedLocale(saved)) return saved
   } catch {
     // ignore

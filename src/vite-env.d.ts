@@ -10,6 +10,8 @@ interface ImportMetaEnv {
   readonly VITE_EMAILJS_NEWSLETTER_TEMPLATE_ID?: string
   /** URL backend des stats écosystème (JSON `EcosystemStatsPayload`) */
   readonly VITE_ECOSYSTEM_STATS_URL?: string
+  /** Identifiant Google Analytics 4 (ex. G-XXXXXXXXXX) — chargé uniquement après consentement */
+  readonly VITE_GA_MEASUREMENT_ID?: string
 }
 
 interface ImportMeta {

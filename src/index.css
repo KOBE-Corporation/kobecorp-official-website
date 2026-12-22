@@ -1027,6 +1027,15 @@ select:focus-visible {
   text-decoration: underline;
 }
 
+.legal-prose code {
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.4rem;
+  background: #eff5fc;
+  color: theme('colors.brand.700');
+  font-size: 0.82em;
+  font-weight: 600;
+}
+
 /* Écosystème — dernière étape de la trajectoire, une fois la frise tracée */
 @keyframes trajectory-node-ping {
   0% {

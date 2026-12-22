@@ -9,6 +9,7 @@ import {
   sectionIdMap,
   type ServiceDetail,
 } from '../data/servicesPageContent'
+import { SERVICE_SLUG_TO_PROJECT_TYPE } from '../data/contactFormOptions'
 import { Button } from '../components/ui/Button'
 import { OptimizedImage } from '../components/OptimizedImage'
 import { SaaSPricing } from '../components/sections/SaaSPricing'
@@ -216,7 +217,7 @@ function ServiceDetailSection({
 
           <div className="mt-8 sm:mt-10">
             <Button
-              to="/contact"
+              to={`/contact?type=${SERVICE_SLUG_TO_PROJECT_TYPE[service.slug] ?? 'other'}#form`}
               variant="primary"
               size="lg"
               className="w-full justify-center !rounded-2xl !border-0 !bg-accent-400 !px-6 !py-3.5 !text-sm !text-ink shadow-[0_14px_36px_-12px_rgba(253,192,2,0.55)] hover:!bg-accent-300 sm:w-auto sm:!rounded-full sm:!px-8"

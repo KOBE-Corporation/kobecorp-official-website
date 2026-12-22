@@ -77,6 +77,9 @@ async function main() {
 
   const browser = await chromium.launch({ headless: true })
   const page = await browser.newPage()
+  await page.addInitScript(() => {
+    window.__KOBE_PRERENDER__ = true
+  })
 
   try {
     for (const route of routes) {
