@@ -30,7 +30,7 @@ export function getAboutHistory(language: 'fr' | 'en'): AboutHistoryMilestone[] 
       iconColor: 'text-yellow-600',
     },
     {
-      year: '2024',
+      year: '2025',
       icon: createElement(RocketLaunchIcon, { className: 'h-8 w-8' }),
       title: language === 'fr' ? 'Le Lancement' : 'The Launch',
       description:
@@ -41,7 +41,7 @@ export function getAboutHistory(language: 'fr' | 'en'): AboutHistoryMilestone[] 
       iconColor: 'text-blue-600',
     },
     {
-      year: '2024-2025',
+      year: '2025-2026',
       icon: createElement(StarIcon, { className: 'h-8 w-8' }),
       title: language === 'fr' ? "L'Expansion" : 'The Expansion',
       description:
