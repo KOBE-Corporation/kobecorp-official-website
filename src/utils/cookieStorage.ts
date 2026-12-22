@@ -214,12 +214,19 @@ export function readStoredConsent(): StoredConsentRecord | null {
   }
 
   const fromLocal = parseConsentRecord(rawLocal)
-  if (fromLocal) {
+  const rawCookie = readFirstPartyCookie(CONSENT_COOKIE_NAME)
+  const fromCookie = parseConsentRecord(rawCookie)
+
+  // Le cookie est partagé entre les sous-domaines KOBE : un choix plus récent fait sur un autre site l'emporte.
+  const cookieIsNewer =
+    fromLocal && fromCookie && Date.parse(fromCookie.updatedAt) > Date.parse(fromLocal.updatedAt)
+
+  if (fromLocal && !cookieIsNewer) {
     removeLegacyStorageKeys()
     return fromLocal
   }
 
-  if (rawLocal !== null) {
+  if (rawLocal !== null && !fromLocal) {
     try {
       localStorage.removeItem(CONSENT_STORAGE_KEY)
     } catch {
@@ -227,8 +234,6 @@ export function readStoredConsent(): StoredConsentRecord | null {
     }
   }
 
-  const rawCookie = readFirstPartyCookie(CONSENT_COOKIE_NAME)
-  const fromCookie = parseConsentRecord(rawCookie)
   if (fromCookie) {
     try {
       localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(fromCookie))

@@ -56,6 +56,7 @@ FROM nginx:alpine AS production
 
 # Copier la configuration nginx personnalisée
 COPY setup-front/nginx.conf /etc/nginx/conf.d/default.conf
+RUN nginx -t
 
 # Copier les fichiers buildés depuis le stage builder
 COPY --from=builder /app/dist /usr/share/nginx/html

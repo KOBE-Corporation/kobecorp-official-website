@@ -9,6 +9,8 @@ import { OptimizedImage } from '../../OptimizedImage'
 import { CountUp } from '../../motion/CountUp'
 import { NightDecor } from '../page/NightDecor'
 import { ListMark } from '../page/ListMark'
+import { PROGRAMME_TO_TENANT, TENANTS } from '../../../tenants/registry'
+import { getTenantUrl, isTenantReachable } from '../../../tenants/resolveTenant'
 /** Images d’origine de la page Programmes */
 const PROGRAMME_IMAGES: Record<string, string[]> = {
   freelances: [
@@ -29,27 +31,20 @@ const PROGRAMME_IMAGES: Record<string, string[]> = {
   ],
 }
 
-const PROGRAMME_CTA: Record<
-  string,
-  { href: string; labelFr: string; labelEn: string }
-> = {
+const PROGRAMME_CTA: Record<string, { labelFr: string; labelEn: string }> = {
   freelances: {
-    href: 'https://freelance.kobecorporation.com',
     labelFr: 'Rejoindre le programme Freelance',
     labelEn: 'Join the Freelance Program',
   },
   etudiants: {
-    href: 'https://internship.kobecorporation.com',
     labelFr: 'Postuler pour un stage',
     labelEn: 'Apply for an internship',
   },
   'open-source': {
-    href: 'https://open-source.kobecorporation.com',
     labelFr: 'Voir nos projets GitHub',
     labelEn: 'View our GitHub projects',
   },
   networking: {
-    href: 'https://community.kobecorporation.com',
     labelFr: 'Rejoindre la communauté',
     labelEn: 'Join the community',
   },
@@ -65,6 +60,9 @@ function EcosystemPrograms() {
         const details = programmeDetails[programme.id as keyof typeof programmeDetails]
         const images = PROGRAMME_IMAGES[programme.id] ?? []
         const cta = PROGRAMME_CTA[programme.id]
+        const tenantId = PROGRAMME_TO_TENANT[programme.id]
+        const siteReachable = tenantId ? isTenantReachable(tenantId) : false
+        const siteUrl = tenantId ? getTenantUrl(tenantId, `/${language}`) : undefined
         const reverse = index % 2 === 1
         /** Alterne : nuit animé → blanc → nuit → blanc */
         /** Calé sur Networking (nuit) en remontant : blanc → nuit → blanc → nuit */
@@ -314,25 +312,35 @@ function EcosystemPrograms() {
                   <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center">
                     {cta && (
                       <Button
-                        href={cta.href}
-                        disabled
+                        href={siteUrl}
+                        disabled={!siteReachable}
                         variant="primary"
                         size="lg"
-                        className="w-full justify-center whitespace-normal !rounded-2xl text-center !border-0 !bg-accent-400/80 !px-4 !py-3.5 !text-sm !leading-snug !text-ink sm:w-auto sm:!rounded-full sm:!px-8 sm:!py-4 sm:!text-base"
+                        className={`w-full justify-center whitespace-normal !rounded-2xl text-center !border-0 !px-4 !py-3.5 !text-sm !leading-snug !text-ink sm:w-auto sm:!rounded-full sm:!px-8 sm:!py-4 sm:!text-base ${
+                          siteReachable ? '!bg-accent-400 hover:!bg-[#FDCF02]' : '!bg-accent-400/80'
+                        }`}
                         icon={<ArrowRightIcon className="h-5 w-5" />}
                         iconPosition="right"
                       >
                         {language === 'fr' ? cta.labelFr : cta.labelEn}
                       </Button>
                     )}
-                    <span
-                      className={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] ${
-                        isNight ? 'text-white/40' : 'text-neutral-400'
-                      }`}
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent-400/80" aria-hidden="true" />
-                      {language === 'fr' ? 'Bientôt disponible' : 'Coming soon'}
-                    </span>
+                    {(!siteReachable || (tenantId && !TENANTS[tenantId].live)) && (
+                      <span
+                        className={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] ${
+                          isNight ? 'text-white/40' : 'text-neutral-400'
+                        }`}
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-accent-400/80" aria-hidden="true" />
+                        {siteReachable
+                          ? language === 'fr'
+                            ? 'Aperçu local'
+                            : 'Local preview'
+                          : language === 'fr'
+                            ? 'Bientôt disponible'
+                            : 'Coming soon'}
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>

@@ -120,6 +120,12 @@ Légende : 🔴 prioritaire (risque de fausse information) · 🟠 important · 
   `useActiveSection.ts`, `useHeroOverlap.ts`, `useParallax.ts`, `useScrollAnimation.ts`, `utils/i18n.ts`.
 - [ ] Fait
 
+### 🟠 Sites des programmes (multi-sites)
+- Voir `docs/MULTI_SITES.md`. Squelettes en local uniquement (freelance, students, opensource, community).
+- À faire : contenus propres à chaque site, DNS Cloudflare, build par site, nginx multi-sites,
+  client API Spring Boot, puis passage à `live: true`.
+- [ ] Fait
+
 ### 🟡 Dossier `setup-front/`
 - Contient un fichier `.env` dont l'usage n'a pas été vérifié. À clarifier, et ne jamais publier
   de clés dans le dépôt.

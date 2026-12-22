@@ -12,6 +12,8 @@ interface ImportMetaEnv {
   readonly VITE_ECOSYSTEM_STATS_URL?: string
   /** Identifiant Google Analytics 4 (ex. G-XXXXXXXXXX) — chargé uniquement après consentement */
   readonly VITE_GA_MEASUREMENT_ID?: string
+  /** Dev uniquement : force le site affiché (`kobe`, `freelance`, `students`, `opensource`, `community`). Vide : détection par sous-domaine. */
+  readonly VITE_DEV_TENANT?: string
 }
 
 interface ImportMeta {
